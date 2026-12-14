@@ -14,3 +14,4 @@
 ## Aurélien
 
 - Création du HTML et du CSS
+- Gestion visuelle du site
