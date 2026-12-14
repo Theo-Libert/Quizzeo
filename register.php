@@ -22,6 +22,7 @@ session_start();
     <?php elseif(select('role') == 'entreprise'): ?>
         <label for="company_name">Nom de l'entreprise :</label>
         <input type="text" id="company_name" name="company_name" required><br>
+    <?php endif; ?>
     <input type="submit">
 </form>
 <?php require_once __DIR__ . '/templates/footer.php'; ?>
