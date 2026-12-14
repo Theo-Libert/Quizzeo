@@ -16,34 +16,6 @@
         <option value="ecole">École</option>
         <option value="entreprise">Entreprise</option>
     </select><br>
-
-    <div id="champ-ecole" hidden>
-        <label for="school_name">Nom de l'école :</label>
-        <input type="text" id="school_name" name="school_name" disabled><br>
-    </div>
-
-    <div id="champ-entreprise" hidden>
-        <label for="company_name">Nom de l'entreprise :</label>
-        <input type="text" id="company_name" name="company_name" disabled><br>
-    </div>
-
     <input type="submit" value="S'inscrire">
 </form>
-
-<script>
-const role = document.getElementById('role');
-const blocs = {
-    ecole: { bloc: document.getElementById('champ-ecole'), input: document.getElementById('school_name') },
-    entreprise: { bloc: document.getElementById('champ-entreprise'), input: document.getElementById('company_name') }
-};
-
-role.addEventListener('change', () => {
-    for (const [valeur, { bloc, input }] of Object.entries(blocs)) {
-        const actif = role.value === valeur;
-        bloc.hidden = !actif;
-        input.disabled = !actif;
-        input.required = actif;
-    }
-});
-</script>
 <?php require_once __DIR__ . '/templates/footer.php'; ?>
