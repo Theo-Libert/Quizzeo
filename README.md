@@ -1,4 +1,4 @@
-# Quizeo
+# Quizzeo
 
 Théo Libert, Aurélien Pouplier, Hugo Michel
 
