@@ -23,6 +23,7 @@ Un utilisateur lambda peut répondre à un quiz
 - id_quiz (clé)
 - nb_questions
 - nb réponses
+- catégorie
 
 ## Admin
 
