@@ -1,46 +1,12 @@
 # Quizzeo
 
-Théo Libert, Aurélien Pouplier, Hugo Michel
+Création de quiz en ligne, avec lien d'accès pour y répondre.
 
-## Authentification et roles
+Équipe : Théo Libert, Aurélien Pouplier, Hugo Michel.
 
-- [ ] Créer les 4 rôles
+Rôles : administrateur, école, entreprise, simple utilisateur.
 
-### Admin
+## Suivi
 
-- [ ] Accès aux utilisateurs créés
-- [ ] Accès aux quiz créés
-- [ ] Gestion des quiz réalisés
-- [ ] Gestion des utilisateurs
-- [ ] *Visualistion des utilisateurs connectés*
-
-### Ecole
-
-- [ ] Créer des quizs
-- [ ] Statut du quiz
-- [ ] Nb de questions/réponses au quiz
-- [ ] Formulaire création de quiz
-- [ ] Visu des noms et notes de ceux qui ont répondu
-
-### Entreprise
-
-- [ ] Créer des quizs
-- [ ] Statut du quiz
-- [ ] Nb de questions/réponses au quiz
-- [ ] Formulaire création de quiz
-- [ ] Noms et pourcentages de réponses
-
-### Utilisateur
-
-- [ ] Réponse au quiz
-- [ ] Visu sur les quiz déjà réalisés
-- [ ] Info personnelles
-
-## Formulaire de crétion des quiz
-
-- [ ] Nom quizz
-- [ ] Personne qui l'a créé
-- [ ] Créer des questions
-- [ ] sélectionner les réponses
-- [ ] Statut
-- [ ] Publication
+- [`suivi-projet/SUIVI.md`](suivi-projet/SUIVI.md) : tâches et rendu
+- [`suivi-projet/database/basedb.md`](suivi-projet/database/basedb.md) : base de données
