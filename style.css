@@ -1,10 +1,10 @@
 header {
   background-color: rgb(179, 168, 203);
-  padding: 12px;
+  padding: 12px 20px;
   border-radius: 12px;
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 30px;
 }
 footer {
   background-color: rgb(179, 168, 203);
@@ -14,16 +14,57 @@ footer {
 }
 .logo_quizzeo {
   border-radius: 24px;
+  display: block;
 }
-.texte-head {
+.texte-entete {
   text-align: center;
   text-decoration: none;
   color: rgb(246, 208, 142);
   font-size: 140%;
-  padding: 32px;
-  margin-bottom: 12px;
+  padding: 8px 16px;
 }
-.user-img {
-  margin-right: auto;
-  display: flex;
+.menu-utilisateur {
+  position: relative;
+  margin-left: auto;
+}
+.image-utilisateur {
+  cursor: pointer;
+  display: block;
+}
+.menu-deroulant {
+  display: none;
+  position: absolute;
+  top: 45px;
+  right: 0;
+  background-color: white;
+  border-radius: 12px;
+  padding: 8px;
+  list-style: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 140px;
+}
+.ouvert {
+  display: block;
+}
+.lien-menu {
+  display: block;
+  text-decoration: none;
+  color: black;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+.lien-menu:hover {
+  background-color: #f0f0f0;
+}
+.connexion {
+  text-decoration: none;
+  color: black;
+  background-color: rgb(250, 204, 204);
+  border-radius: 8px;
+}
+.inscription {
+  text-decoration: none;
+  color: black;
+  background-color: rgb(250, 204, 204);
+  border-radius: 8px;
 }
