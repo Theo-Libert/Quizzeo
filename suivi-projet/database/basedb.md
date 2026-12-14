@@ -1,10 +1,12 @@
 # Base pour merise
 
 ## Utilisateur
+
 Un utilisateur doit avoir un un id, nom, un email, un mot de passe, un statut (activé ou désactivé), un rôle.
 Date de création du compte
 
 ## Quiz
+
 Un Quiz doit avoir un nom de quiz, un statut (activé / désactivé), un id, un état d'avancement (en cours d'écriture / lancé / terminé)
 
 Le nombre de réponses et le nombres de questions sont calculés dynamiquement en fonction des relations
@@ -17,7 +19,6 @@ Une question a un titre et un index (numéro de question) et est reliée a un qu
 ### Réponse
 
 Une reponse a un contenu, si c'est la bonne réponse ou pas (un boléen) , un index (question a b c) et est relié a une question
-
 
 L'administrateur doit pouvoir gérer les comptes créés et les quizs
 Une école peut voir ceux qui ont répondus, et les notes de ceux qui ont répondu à ses quizs
