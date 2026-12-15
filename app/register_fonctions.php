@@ -35,28 +35,17 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreur['captcha'] = "Le code de vérification est incorrect";
     }
     unset($_SESSION['captcha']);
-    if(count($erreur) === 0){
-        $mdp = password_hash($mdp, PASSWORD_BCRYPT);
-        $newuser = match($role){
-            'ecole' => "ecole",
-            'entreprise' => "entreprise",
-            'user' => "user",
-            default => throw new ValueError('Type de compte invalide')
-        };
-        try{
-            $pdo = Database::getConnexion();
-            $stmt = $pdo->prepare('INSERT INTO users (nom, prenom, email, role, mdp) VALUES (:nom, :prenom, :email, :role, :mdp)');
-            $stmt->execute([
-                'nom' => $nom,
-                'prenom' => $prenom,
-                'email' => $email,
-                'role' => $newuser,
-                'mdp' => $mdp,
-            ]);
-            header('Location: ../index.php');
-            exit();
-        }
-        catch (PDOException $e){
+    if (count($erreur) === 0) {
+        try {
+            if (Utilisateur::trouverParMail($email) !== null) {
+                $erreur['email'] = "Compte déjà créé";
+            } else {
+                Utilisateur::creer($nom, $prenom, $email, $mdp, $role);
+                header('Location: login.php');
+                exit;
+            }
+        } 
+        catch (PDOException $e) {
             error_log($e->getMessage());
             $erreur['insertion'] = "Une erreur est survenue lors de l'insertion";
         }
