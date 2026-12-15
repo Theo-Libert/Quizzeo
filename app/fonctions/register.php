@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/fonctions.php';
+require_once __DIR__ . '/commun.php';
 
 if($_SERVER['REQUEST_METHOD'] === 'POST') {
     $erreur = [];
@@ -11,7 +11,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $prenom = trim($_POST['prenom']);
     $longueur = strlen($prenom);
-    if($longueur < 3 || $longueur > 50) {
+    if($longueur !== 0 && ($longueur < 3 || $longueur > 50)) {
        $erreur['prenom'] = "Le prénom doit contenir entre 3 et 50 caractères";
     }
     $email = trim($_POST['email']);
@@ -35,27 +35,17 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreur['captcha'] = "Le code de vérification est incorrect";
     }
     unset($_SESSION['captcha']);
-    if(count($erreur) === 0){
-        $mdp = password_hash($mdp, PASSWORD_BCRYPT);
-        $newuser = match($role){
-            'ecole' => "ecole",
-            'entreprise' => "entreprise",
-            'user' => "user",
-            default => throw new ValueError('Type de compte invalide')
-        };
-        try{
-            $pdo = Database::getConnexion();
-            $stmt = $pdo->prepare('INSERT INTO users (nom, prenom, email, role) VALUES (:nom, :prenom, :email, :role)');
-            $stmt->execute([
-                'nom' => $nom,
-                'prenom' => $prenom,
-                'email' => $email,
-                'role' => $newuser
-            ]);
-            header('Location: ../index.php');
-            exit();
-        }
-        catch (PDOException $e){
+    if (count($erreur) === 0) {
+        try {
+            if (Utilisateur::trouverParMail($email) !== null) {
+                $erreur['email'] = "Compte déjà créé";
+            } else {
+                Utilisateur::creer($nom, $prenom, $email, $mdp, $role);
+                header('Location: login.php');
+                exit;
+            }
+        } 
+        catch (PDOException $e) {
             error_log($e->getMessage());
             $erreur['insertion'] = "Une erreur est survenue lors de l'insertion";
         }
