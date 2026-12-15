@@ -67,7 +67,7 @@ Colonne « Qui » : le responsable, rempli au fur et à mesure. Colonne « Fait 
 | Entreprise : QCM (pas de points)                                                  |     |      |
 | États : en cours d'écriture / lancé / terminé                                     |     |      |
 | Publication du quiz                                                               |     |      |
-| Catégorie du quiz dans le formulaire (obligatoire en base)                        |     |      |
+| Catégorie du quiz dans le formulaire (facultative)                                |     |      |
 | Lien d'accès direct (id non devinable)                                            |     |      |
 | Quiz désactivé : visible par son propriétaire, indisponible pour les utilisateurs |     |      |
 
@@ -101,7 +101,7 @@ Colonne « Qui » : le responsable, rempli au fur et à mesure. Colonne « Fait 
 | Petites animations (demandées, pas obligatoires)          |     |      |
 | Liste des utilisateurs connectés côté admin (optionnelle) |     |      |
 | Entreprise : réponse libre en plus du QCM                 |     |      |
-| Réserver le quiz a certains utilisateur                                                          |     |      |
+| Réserver le quiz à certains utilisateurs                  |     |      |
 
 ## Nos idées
 
