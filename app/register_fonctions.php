@@ -45,12 +45,13 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         };
         try{
             $pdo = Database::getConnexion();
-            $stmt = $pdo->prepare('INSERT INTO users (nom, prenom, email, role) VALUES (:nom, :prenom, :email, :role)');
+            $stmt = $pdo->prepare('INSERT INTO users (nom, prenom, email, role, mdp) VALUES (:nom, :prenom, :email, :role, :mdp)');
             $stmt->execute([
                 'nom' => $nom,
                 'prenom' => $prenom,
                 'email' => $email,
-                'role' => $newuser
+                'role' => $newuser,
+                'mdp' => $mdp,
             ]);
             header('Location: ../index.php');
             exit();
