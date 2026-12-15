@@ -101,6 +101,7 @@ Colonne « Qui » : le responsable, rempli au fur et à mesure. Colonne « Fait 
 | Petites animations (demandées, pas obligatoires)          |     |      |
 | Liste des utilisateurs connectés côté admin (optionnelle) |     |      |
 | Entreprise : réponse libre en plus du QCM                 |     |      |
+| Réserver le quiz a certains utilisateur                                                          |     |      |
 
 ## Nos idées
 
