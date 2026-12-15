@@ -1,7 +1,10 @@
 <?php
+require_once __DIR__ . '/../classes/Utilisateur.php';
+
 $utilisateurObjet = new Utilisateur($pdo);
-$mesParticipant = $utilisateurObjet->getQuizRepondus($_SESSION['$id_utilisateur']);
+$mesParticipant = $utilisateurObjet->getQuizRepondus($_SESSION['id_utilisateur']);
 ?>
+
 <main>
     <div class="dashboard-header">
         <h1>Mon tableau de bord</h1>
