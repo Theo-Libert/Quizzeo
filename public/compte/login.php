@@ -34,4 +34,5 @@ require_once __DIR__ . '/../../app/templates/header.php';
     <?php endif; ?>
     <button type="submit">Se connecter</button>
 </form>
+<p>Vous n'avez pas de compte ? <a href="register.php">Inscrivez-vous ici.</a>.</p>
 <?php require_once __DIR__ . '/../../app/templates/footer.php'; ?>

@@ -60,4 +60,5 @@ require_once __DIR__ . '/../../app/templates/header.php';
     <?php endif; ?>
 
 </form>
+<p>Vous avez déjà un compte ? <a href="login.php">Connectez-vous ici.</a></p>
 <?php require_once __DIR__ . '/../../app/templates/footer.php'; ?>
