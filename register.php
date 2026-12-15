@@ -11,10 +11,10 @@
 
     <label for="role">Rôle :</label>
     <select name="role" id="role" required>
-        <option value="" disabled selected>Choisissez un rôle</option>
-        <option value="user">Utilisateur</option>
+        <option value="" disabled selected>Choisissez un type de compte</option>
         <option value="ecole">École</option>
         <option value="entreprise">Entreprise</option>
+        <option value="user">Autre</option>
     </select><br>
     <input type="submit" value="S'inscrire">
 </form>
