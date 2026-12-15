@@ -18,7 +18,7 @@ class Utilisateur
     public function getMail(): string { return $this->mail; }
     public function getRole(): string { return $this->role; }
     public function estActif(): bool { return $this->compteActif; }
-    //Crée une nouvelle ligne dans la BDD pour récupérer les données d'un utiliateur
+    //Récupère une ligne et crée un objet Utilisateur
     public static function depuisLigne(array $ligne): Utilisateur
     {
         $classe = match ($ligne['role']) {
@@ -46,7 +46,7 @@ class Utilisateur
 
         return $ligne ? self::depuisLigne($ligne) : null;
     }
-    //Créer un nouvel utilisateur avec un prepare pour éviter les injections
+    //Créer un nouvel utilisateur avec un prepare pour éviter les injections, fais un hash du mdp et créer un id unique
     public static function creer(string $nom, ?string $prenom, string $mail, string $mdp, string $role): Utilisateur
     {
         $id = uniqid('u_', true); 
