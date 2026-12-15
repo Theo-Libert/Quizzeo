@@ -26,7 +26,9 @@ Colonne « Qui » : le responsable, rempli au fur et à mesure. Colonne « Fait 
 | Note sur les identifiants uniques                                     | Théo                 | ✅   |
 | Revue du schéma : décisions prises (voir `basedb.md`)                 | Théo                 | ✅   |
 | Changements du schéma appliqués dans Looping                          | Théo, Hugo           | ✅   |
-| Créer les tables dans phpMyAdmin + script `.sql` dans le dépôt        |                      |      |
+| Captures E/A et MLD dans le dépôt                                     | Théo                 | ✅   |
+| Script `schema.sql` dans le dépôt                                     | Théo                 | ✅   |
+| Créer les tables dans phpMyAdmin avec `schema.sql`                    |                      |     |
 | Fichier de connexion à la base (sans vrai mot de passe)               |                      |      |
 | Compte admin (mot de passe haché) + comptes de test par rôle          |                      |      |
 
@@ -75,6 +77,7 @@ Colonne « Qui » : le responsable, rempli au fur et à mesure. Colonne « Fait 
 
 | Tâche                                   | Qui | Fait |
 | --------------------------------------- | --- | ---- |
+| Page Jouer : champ pour rejoindre un quiz avec son lien ou son id | Aurélien | ✅    |
 | Page de réponse via le lien             |     |      |
 | Enregistrement des réponses             |     |      |
 | Note (école), pourcentages (entreprise) |     |      |
