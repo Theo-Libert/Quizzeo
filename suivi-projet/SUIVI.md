@@ -93,7 +93,7 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Idée                                                                                 | Qui  | Fait |
 | ------------------------------------------------------------------------------------ | ---- | ---- |
 | Regarder l'arborescence des fichiers et la remettre au propre                        | Théo | ✅   |
-| Bonus, tout à la fin : héberger le site sur un LXC Proxmox avec un tunnel Cloudflare |      |      |
+| Héberger le site sur un LXC Proxmox avec un tunnel Cloudflare | Théo     | ✅     |
 
 ## À demander
 
