@@ -14,8 +14,8 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Ajout du PDF de consignes dans le dépôt                                                                             | Théo       | ✅   |
 | Fichiers de suivi                                                                                                   | Théo       | ✅   |
 | Première répartition des tâches                                                                                     | Théo, Hugo | ✅   |
-| Lister les pages nécessaires                                    | Théo       | ✅     |
-| Lister les formulaires qui déclenchent des actions (inscription, connexion, création de quiz)                       | Théo       | ✅     |
+| Lister les pages nécessaires                                                                                        | Théo       | ✅   |
+| Lister les formulaires qui déclenchent des actions (inscription, connexion, création de quiz)                       | Théo       | ✅   |
 | Réfléchir à la façon de répondre à un quiz : formulaire ? quelles balises HTML pour les questions et les réponses ? |            |      |
 
 ### Base de données
@@ -39,9 +39,9 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---- |
 | Formulaires d'inscription et de connexion (HTML de base)                                                                                                        | Hugo     | ✅   |
 | Page « Jouer » : champ pour rejoindre un quiz avec son lien ou son id                                                                                           | Aurélien | ✅   |
-| Inscription d'une école (`register.php`) : vérifier mot de passe = confirmation et email libre, hacher le mot de passe, enregistrer en base avec le rôle choisi | Hugo |      |
+| Inscription d'une école (`register.php`) : vérifier mot de passe = confirmation et email libre, hacher le mot de passe, enregistrer en base avec le rôle choisi | Hugo     |      |
 | Captcha à l'inscription et à la connexion                                                                                                                       | Hugo     | ✅   |
-| Connexion (`login.php`) : vérifier email et mot de passe, ouvrir la session, rediriger selon le rôle                                                            |          |      |
+| Connexion (`login.php`) : vérifier le captcha, l'email et le mot de passe, ouvrir la session, rediriger selon le rôle                                           |          |      |
 | Pages protégées : connexion obligatoire sur tout le site, déconnexion                                                                                           |          |      |
 | Dashboard école : liste de ses quiz et bouton « Nouveau quiz »                                                                                                  |          |      |
 | Créer un quiz en brouillon et le rouvrir (`cree.php`) : titre, catégorie facultative, état « en cours d'écriture », id non devinable                            |          |      |
@@ -53,7 +53,7 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Tâche                                                                                                            | Qui | Fait |
 | ---------------------------------------------------------------------------------------------------------------- | --- | ---- |
 | Compte utilisateur simple : inscription et connexion, et retour au quiz après la connexion si on vient d'un lien |     |      |
-| Ouvrir le lien (`quizz.php`), répondre et enregistrer les réponses                                               |     |      |
+| Ouvrir le lien (`jouer.php`), répondre et enregistrer les réponses                                               |     |      |
 | Dashboard utilisateur : liste des quiz déjà répondus                                                             |     |      |
 | Dashboard école : état de chaque quiz et nombre de réponses                                                      |     |      |
 | Clôturer un quiz (état « terminé ») et voir les noms avec les notes                                              |     |      |
@@ -69,15 +69,15 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 
 ### Tout au long du projet
 
-| Tâche                                                       | Qui      | Fait |
-| ----------------------------------------------------------- | -------- | ---- |
-| Templates header, footer, index                             | Théo     | ✅   |
-| Header, footer, logo, CSS de base                           | Aurélien | ✅   |
-| Mentions légales                                            | Aurélien | ✅   |
-| Style cohérent avec le logo                                 | Aurélien |      |
-| HTML et CSS de toutes les pages                             | Aurélien |      |
-| Menu selon le rôle (liens `user.php` / `compte.php` cassés) |          |      |
-| Test complet, un compte par rôle                            |          |      |
+| Tâche                             | Qui      | Fait |
+| --------------------------------- | -------- | ---- |
+| Templates header, footer, index   | Théo     | ✅   |
+| Header, footer, logo, CSS de base | Aurélien | ✅   |
+| Mentions légales                  | Aurélien | ✅   |
+| Style cohérent avec le logo       | Aurélien |      |
+| HTML et CSS de toutes les pages   | Aurélien |      |
+| Menu selon le rôle                |          |      |
+| Test complet, un compte par rôle  |          |      |
 
 ## Bonus demandés par le projet
 
@@ -90,10 +90,10 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 
 ## Nos idées
 
-| Idée                                                                                 | Qui | Fait |
-| ------------------------------------------------------------------------------------ | --- | ---- |
-| Regarder l'arborescence des fichiers et la remettre au propre                        |     |      |
-| Bonus, tout à la fin : héberger le site sur un LXC Proxmox avec un tunnel Cloudflare |     |      |
+| Idée                                                                                 | Qui  | Fait |
+| ------------------------------------------------------------------------------------ | ---- | ---- |
+| Regarder l'arborescence des fichiers et la remettre au propre                        | Théo | ✅   |
+| Bonus, tout à la fin : héberger le site sur un LXC Proxmox avec un tunnel Cloudflare |      |      |
 
 ## À demander
 
