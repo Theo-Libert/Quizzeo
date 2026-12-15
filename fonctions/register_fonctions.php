@@ -59,4 +59,20 @@ if($_SERVER['REQUEST_METHOD' === 'POST']) {
             $erreur['insertion'] = "Une erreur est survenue lors de l'insertion";
         }
     }
+    $_SESSION['erreurs'] = $erreur;
+    $_SESSION['anciennes_valeurs'] = [
+        'nom' => $nom,
+        'prenom' => $prenom,
+        'role'   => $role,
+        'email' => $email,
+        'mdp' => $mdp,
+        'confirmermdp' => $confirmermdp,
+    ];
+    header('Location: register.php');
+    exit;
 }
+
+$erreur = $_SESSION['erreurs'] ?? [];
+$old    = $_SESSION['anciennes_valeurs'] ?? [];
+unset($_SESSION['erreurs'], $_SESSION['anciennes_valeurs']);
+?>
