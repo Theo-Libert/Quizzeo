@@ -2,6 +2,7 @@
 
 class Utilisateur
 {
+    // Crée des variables pour le stockage des infos de l'utilisateur -> protected sert à transmettre ses infos aux classes ecole et entreprise
     public function __construct(
         protected string $id,
         protected string $nom,
@@ -10,14 +11,14 @@ class Utilisateur
         protected string $role,
         protected bool $compteActif = true,
     ) {}
-
+    // Fonctions pour récupérer les infos
     public function getId(): string { return $this->id; }
     public function getNom(): string { return $this->nom; }
     public function getPrenom(): ?string { return $this->prenom; }
     public function getMail(): string { return $this->mail; }
     public function getRole(): string { return $this->role; }
     public function estActif(): bool { return $this->compteActif; }
-
+    //Crée une nouvelle ligne dans la BDD pour récupérer les données d'un utiliateur
     public static function depuisLigne(array $ligne): Utilisateur
     {
         $classe = match ($ligne['role']) {
@@ -35,7 +36,7 @@ class Utilisateur
             (bool) $ligne['compte_actif'],
         );
     }
-
+    //Recherche d'un utilisateur pour son mail -> vérifier si l'email est déjà utilisé (inscription)
     public static function trouverParMail(string $mail): ?Utilisateur
     {
         $pdo = Database::getConnexion();
@@ -45,7 +46,7 @@ class Utilisateur
 
         return $ligne ? self::depuisLigne($ligne) : null;
     }
-
+    //Créer un nouvel utilisateur avec un prepare pour éviter les injections
     public static function creer(string $nom, ?string $prenom, string $mail, string $mdp, string $role): Utilisateur
     {
         $id = uniqid('u_', true); 
@@ -72,7 +73,7 @@ class Utilisateur
             'compte_actif'   => 1,
         ]);
     }
-
+    //Connexion d'un utilisateur -> vérifie si le mail et le mot de passe sont corrects et si le compte est actif
     public static function connecter(string $mail, string $mdp): ?Utilisateur
     {
         $pdo = Database::getConnexion();
