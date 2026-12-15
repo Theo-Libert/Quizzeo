@@ -1,4 +1,11 @@
-<?php require_once __DIR__ . '/templates/header.php'; ?>
+<?php
+session_start();
+$a = random_int(1, 9);
+$b = random_int(1, 9);
+$_SESSION['captcha'] = $a + $b;
+
+require_once __DIR__ . '/templates/header.php';
+?>
 <form action="register.php" method="post">
     <label for="nom">Nom :</label>
     <input type="text" id="username" name="username" required><br>
@@ -16,6 +23,8 @@
         <option value="entreprise">Entreprise</option>
         <option value="user">Autre</option>
     </select><br>
+    <label for="captcha">Combien font <?= $a ?> + <?= $b ?> ?</label>
+    <input type="number" id="captcha" name="captcha" required><br>
     <button type="submit">S'inscrire</button>
 </form>
 <?php require_once __DIR__ . '/templates/footer.php'; ?>
