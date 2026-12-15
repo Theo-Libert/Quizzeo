@@ -1,9 +1,6 @@
 # Suivi Quizzeo
 
-Liste des tâches de l'équipe. Colonne « Qui » : le responsable. Colonne « Fait » : on copie-colle l'emoji ✅ quand la tâche est finie.
-Dans chaque tableau, les tâches à faire sont en haut et les tâches faites en bas.
-Sections : tâches, bonus du projet, nos idées, questions à poser, blocages, ce qu'il faut rendre.
-Le détail de la base de données est dans `database/basedb.md`.
+Colonne « Qui » : le responsable, rempli au fur et à mesure. Colonne « Fait » : on copie-colle ✅.
 
 ## Tâches
 
@@ -11,45 +8,45 @@ Le détail de la base de données est dans `database/basedb.md`.
 
 | Tâche                                                                                                               | Qui        | Fait |
 | ------------------------------------------------------------------------------------------------------------------- | ---------- | ---- |
-| Répartir les tâches                                                                                                 |            |      |
-| Lister les pages nécessaires et faire des petits dessins papier de chaque visuel                                    |            |      |
-| Lister les formulaires qui déclenchent des actions (inscription, connexion, création de quiz)                       |            |      |
-| Réfléchir à la façon de répondre à un quiz : formulaire ? quelles balises HTML pour les questions et les réponses ? |            |      |
 | Création du dépôt GitHub avec les trois membres collaborateurs                                                      | Théo       | ✅   |
 | Push direct sur `main` bloqué (PR approuvées, travail par branches)                                                 | Théo       | ✅   |
 | Ajout du PDF de consignes dans le dépôt                                                                             | Théo       | ✅   |
 | Fichiers de suivi                                                                                                   | Théo       | ✅   |
 | Première répartition des tâches                                                                                     | Théo, Hugo | ✅   |
+| Lister les pages nécessaires et faire des petits dessins papier de chaque visuel                                    |            |      |
+| Lister les formulaires qui déclenchent des actions (inscription, connexion, création de quiz)                       |            |      |
+| Réfléchir à la façon de répondre à un quiz : formulaire ? quelles balises HTML pour les questions et les réponses ? |            |      |
 
 ### Base de données
 
 | Tâche                                                                 | Qui                  | Fait |
 | --------------------------------------------------------------------- | -------------------- | ---- |
-| Créer les tables dans phpMyAdmin + script `.sql` dans le dépôt        |                      |      |
-| Fichier de connexion à la base (sans vrai mot de passe)               |                      |      |
-| Compte admin (mot de passe haché) + comptes de test par rôle          |                      |      |
 | Recherche des données pour le Looping                                 | Théo, Hugo, Aurélien | ✅   |
 | MCD/MLD v1 dans Looping (avec catégorie de quiz et dernière activité) | Hugo                 | ✅   |
 | Note sur les identifiants uniques                                     | Théo                 | ✅   |
 | Revue du schéma : décisions prises (voir `basedb.md`)                 | Théo                 | ✅   |
 | Changements du schéma appliqués dans Looping                          | Théo, Hugo           | ✅   |
+| Créer les tables dans phpMyAdmin + script `.sql` dans le dépôt        |                      |      |
+| Fichier de connexion à la base (sans vrai mot de passe)               |                      |      |
+| Compte admin (mot de passe haché) + comptes de test par rôle          |                      |      |
 
 ### Interface
 
 | Tâche                                                       | Qui      | Fait |
 | ----------------------------------------------------------- | -------- | ---- |
+| Templates header, footer, index                             | Théo     | ✅   |
+| Header, footer, logo, CSS de base                           | Aurélien | ✅   |
+| Mentions légales                                            | Aurélien | ✅   |
 | Style cohérent avec le logo                                 |          |      |
 | Création du HTML et du CSS de toutes les pages              | Aurélien |      |
 | Gestion visuelle du site                                    | Aurélien |      |
 | Menu selon le rôle (liens `user.php` / `compte.php` cassés) |          |      |
-| Templates header, footer, index                             | Théo     | ✅   |
-| Header, footer, logo, CSS de base                           | Aurélien | ✅   |
-| Mentions légales                                            | Aurélien | ✅   |
 
 ### Inscription / connexion
 
 | Tâche                                                       | Qui  | Fait |
 | ----------------------------------------------------------- | ---- | ---- |
+| Formulaires d'inscription et de connexion (base)            | Hugo | ✅   |
 | Créer les 4 rôles (admin, école, entreprise, utilisateur)   |      |      |
 | Inscription : nom, email, mot de passe + confirmation, rôle |      |      |
 | Captcha                                                     |      |      |
@@ -59,7 +56,7 @@ Le détail de la base de données est dans `database/basedb.md`.
 | Pages protégées (connexion obligatoire)                     |      |      |
 | Rejet des comptes désactivés                                |      |      |
 | Redirection selon le rôle                                   |      |      |
-| Formulaires d'inscription et de connexion (base)            | Hugo | ✅   |
+| Lien de quiz sans être connecté : retour au quiz après la connexion |      |      |
 
 ### Création de quiz
 
