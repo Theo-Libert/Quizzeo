@@ -9,6 +9,9 @@ $mesParticipant = $utilisateurObjet->getQuizRepondus($_SESSION['$id_utilisateur'
     </div>
     <section class="historique">
         <h2>Quizz dejà repondu</h2>
+        <?php if (empty($mesParticipant)): ?>
+            <p>Vous n'avez repondu a aucun questionnaire pour l'instant...</p>
+            <?php else: ?>
         <table>
             <thead>
                 <tr>
@@ -18,12 +21,15 @@ $mesParticipant = $utilisateurObjet->getQuizRepondus($_SESSION['$id_utilisateur'
                 </tr>
             </thead>
             <tbody>
+                <?php foreach ($mesParticipant as $quiz): ?>
                 <tr>
-                    <td>Évaluation PHP & SQL</td>
-                    <td>15/12/2026</td>
-                    <td>16/20</td>
+                    <td><?= htmlspecialchars($quiz['titre_quiz']) ?></td>
+                    <td><?= htmlspecialchars($quiz['date_participation']) ?></td>
+                    <td><?= htmlspecialchars($quiz['etat_quiz']) ?></td>
                 </tr>
+                <?php endforeach ?>
             </tbody>
         </table>
+        <?php endif; ?>
     </section>
 </main>
