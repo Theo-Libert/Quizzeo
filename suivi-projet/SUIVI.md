@@ -44,7 +44,7 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Connexion (`login.php`) : vérifier le captcha, l'email et le mot de passe, ouvrir la session, rediriger selon le rôle                                           | Hugo         | ✅     |
 | Pages protégées : connexion obligatoire sur tout le site, déconnexion                                                                                           |          |      |
 | Dashboard école : liste de ses quiz et bouton « Nouveau quiz »                                                                                                  |          |      |
-| Créer un quiz en brouillon et le rouvrir (`cree.php`) : titre, catégorie facultative, état « en cours d'écriture », id non devinable                            | Hugo         |      |
+| Créer un quiz en brouillon et le rouvrir (`cree.php`) : titre, catégorie facultative, état « en cours d'écriture », id non devinable                            |          |      |
 | Ajouter une question : QCM, points, bonne réponse, liste des questions déjà créées                                                                              | Hugo         |      |
 | Lancer le quiz (état « lancé ») et générer le lien de participation                                                                                             |          |      |
 
