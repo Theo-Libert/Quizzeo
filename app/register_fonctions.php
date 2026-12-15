@@ -11,7 +11,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     $prenom = trim($_POST['prenom']);
     $longueur = strlen($prenom);
-    if($longueur < 3 || $longueur > 50) {
+    if($longueur !== 0 && ($longueur < 3 || $longueur > 50)) {
        $erreur['prenom'] = "Le prénom doit contenir entre 3 et 50 caractères";
     }
     $email = trim($_POST['email']);

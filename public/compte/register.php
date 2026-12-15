@@ -14,7 +14,7 @@ require_once __DIR__ . '/../../app/templates/header.php';
     <?php endif; ?>
 
     <label for="prenom">Prenom :</label>
-    <input type="text" id="prenom" name="prenom" value="<?= e($old['prenom'] ?? '') ?>" required minlength="3" maxlength="50"><br>
+    <input type="text" id="prenom" name="prenom" value="<?= e($old['prenom'] ?? '') ?>" minlength="3" maxlength="50"><br>
     <?php if(isset($erreur['prenom'])): ?>
         <p class="erreur"><?= $erreur['prenom'] ?></p>
     <?php endif; ?>
