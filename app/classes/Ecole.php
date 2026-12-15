@@ -21,11 +21,22 @@ class Ecole {
         $stmt->execute(['id_ecole' => $id_ecole]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
-    public function getNote($id_quiz){
+    public function getNoteEleve($id_quiz){
         $sqlTotal = "SELECT SUM(points) AS total_points FROM question WHERE id_quiz = :id_quiz";
         $stmtTotal = $this->pdo->prepare($sqlTotal);
         $stmtTotal->execute(['id_quiz' => $id_quiz]);
         $totalPoints = $stmtTotal->fetchColumn() ? : 1;
+        $sqlNotes = "SELECT utilisateur.nom, utilisateur.prenom, SUM(CASE WHEN reponse.bonne_reponse = 1 THEN question.points ELSE 0 END) AS points_obtenus FROM repondre rep 
+        INNER JOIN utilisateur ON rep.id_utilisateur = utilisateur.id_utilisateur
+        INNER JOIN reponse ON rep.id_reponse = reponse.id_reponse
+        INNER JOIN question ON reponse.id_question = question.id_question
+        WHERE question.id_quiz = :id_quiz
+        GROUP BY utilisateur.id_utilisateur, utilisateur.nom, utilisateur.prenom";
+
+
+        $stmtNotes = $this->pdo->prepare($sqlNotes);
+        $stmtNotes->execute(['id_quiz' => $id_quiz]);
+
     }
 }
 ?>
