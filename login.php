@@ -6,8 +6,8 @@ session_start();
 <form action="login.php" method="post">
     <label for="email">Email :</label>
     <input type="email" id="email" name="email" required><br>
-    <label for="password">Mot de passe :</label>
-    <input type="password" id="password" name="password" required><br>
+    <label for="mdp">Mot de passe :</label>
+    <input type="password" id="mdp" name="mdp" required><br>
     <input type="submit">
 </form>
 <?php require_once __DIR__ . '/templates/footer.php'; ?>
