@@ -8,12 +8,13 @@ require_once __DIR__ . '/templates/header.php';
 ?>
 <form action="register.php" method="post">
     <label for="nom">Nom :</label>
-    <input type="text" id="username" name="username" required><br>
-    <label for="prenom"></label>
+    <input type="text" id="nom" name="nom" required minlength="2" maxlength="50"><br>
+    <label for="prenom">Prenom :</label>
+    <input type="text" id="prenom" name="prenom" required minlength="3" maxlength="50"><br>
     <label for="email">Email :</label>
     <input type="email" id="email" name="email" required><br>
     <label for="mdp">Mot de passe :</label>
-    <input type="password" id="mdp" name="mdp" required><br>
+    <input type="password" id="mdp" name="mdp" required minlength="8"><br>
     <label for="confirmermdp">Confirmez le mot de passe :</label>
     <input type="password" id="confirmermdp" name="confirmermdp" required><br>
     <label for="role">Rôle :</label>
