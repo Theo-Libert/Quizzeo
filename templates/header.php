@@ -18,8 +18,8 @@
             <div class="menu-utilisateur">
                 <img id="boutonProfil" class="image-utilisateur" src="src/user.png" alt="Profil utilisateur" width="30" height="30">
                 <ul id="menuDeroulant" class="menu-deroulant">
-                    <li><a class="inscription" href="inscription.php">Inscription</a></li>
-                    <li><a class="connexion" href="connexion.php">Connexion</a></li>
+                    <li><a class="inscription" href="./register.php">Inscription</a></li>
+                    <li><a class="connexion" href="./login.php">Connexion</a></li>
                 </ul>
             </div>
         </header>
