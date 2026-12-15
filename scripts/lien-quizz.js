@@ -9,7 +9,7 @@ if (formulaire) {
       if (saisie.startsWith("http://")) {
         window.location.href = saisie;
       } else {
-        window.location.href = "quizz.php?id=" + encodeURIComponent(saisie);
+        window.location.href = "jouer.php?id=" + encodeURIComponent(saisie);
       }
     }
   });
