@@ -1,6 +1,7 @@
 # Suivi Quizzeo
 
-Colonne « Qui » : le responsable, rempli au fur et à mesure. Colonne « Fait » : on copie-colle ✅.
+Colonne « Qui » : le responsable, rempli au fur et à mesure. Colonne « Fait » : on copie-colle ✅, une fois l'étape testée.
+Les étapes 1, 2 et 3 se font dans l'ordre.
 
 ## Tâches
 
@@ -13,8 +14,8 @@ Colonne « Qui » : le responsable, rempli au fur et à mesure. Colonne « Fait 
 | Ajout du PDF de consignes dans le dépôt                                                                             | Théo       | ✅   |
 | Fichiers de suivi                                                                                                   | Théo       | ✅   |
 | Première répartition des tâches                                                                                     | Théo, Hugo | ✅   |
-| Lister les pages nécessaires et faire des petits dessins papier de chaque visuel                                    | Théo           |      |
-| Lister les formulaires qui déclenchent des actions (inscription, connexion, création de quiz)                       | Théo           |      |
+| Lister les pages nécessaires et faire des petits dessins papier de chaque visuel                                    | Théo       |      |
+| Lister les formulaires qui déclenchent des actions (inscription, connexion, création de quiz)                       | Théo       |      |
 | Réfléchir à la façon de répondre à un quiz : formulaire ? quelles balises HTML pour les questions et les réponses ? |            |      |
 
 ### Base de données
@@ -28,74 +29,55 @@ Colonne « Qui » : le responsable, rempli au fur et à mesure. Colonne « Fait 
 | Changements du schéma appliqués dans Looping                          | Théo, Hugo           | ✅   |
 | Captures E/A et MLD dans le dépôt                                     | Théo                 | ✅   |
 | Script `schema.sql` dans le dépôt                                     | Théo                 | ✅   |
-| Créer les tables dans phpMyAdmin avec `schema.sql`                    | Théo, Hugo, Aurélien                     |     |
-| Fichier de connexion à la base (sans vrai mot de passe)               | Théo                     |      |
+| Créer les tables dans phpMyAdmin avec `schema.sql`                    | Théo, Hugo, Aurélien |      |
+| Fichier de connexion à la base (sans vrai mot de passe)               | Théo                 |      |
 | Compte admin (mot de passe haché) + comptes de test par rôle          |                      |      |
 
-### Interface
+### 1. Créer et partager un quiz
+
+| Tâche                                                                                                                                                           | Qui      | Fait |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---- |
+| Formulaires d'inscription et de connexion (HTML de base)                                                                                                        | Hugo     | ✅   |
+| Page « Jouer » : champ pour rejoindre un quiz avec son lien ou son id                                                                                           | Aurélien | ✅   |
+| Inscription d'une école (`register.php`) : vérifier mot de passe = confirmation et email libre, hacher le mot de passe, enregistrer en base avec le rôle choisi | Aurélien |      |
+| Captcha à l'inscription                                                                                                                                         | Hugo     |      |
+| Connexion (`login.php`) : vérifier email et mot de passe, ouvrir la session, rediriger selon le rôle                                                            |          |      |
+| Pages protégées : connexion obligatoire sur tout le site, déconnexion                                                                                           |          |      |
+| Dashboard école : liste de ses quiz et bouton « Nouveau quiz »                                                                                                  |          |      |
+| Créer un quiz en brouillon et le rouvrir (`cree.php`) : titre, catégorie facultative, état « en cours d'écriture », id non devinable                            |          |      |
+| Ajouter une question : QCM, points, bonne réponse, liste des questions déjà créées                                                                              |          |      |
+| Lancer le quiz (état « lancé ») et générer le lien de participation                                                                                             |          |      |
+
+### 2. Répondre et consulter les résultats
+
+| Tâche                                                                                                            | Qui | Fait |
+| ---------------------------------------------------------------------------------------------------------------- | --- | ---- |
+| Compte utilisateur simple : inscription et connexion, et retour au quiz après la connexion si on vient d'un lien |     |      |
+| Ouvrir le lien (`quizz.php`), répondre et enregistrer les réponses                                               |     |      |
+| Dashboard utilisateur : liste des quiz déjà répondus                                                             |     |      |
+| Dashboard école : état de chaque quiz et nombre de réponses                                                      |     |      |
+| Clôturer un quiz (état « terminé ») et voir les noms avec les notes                                              |     |      |
+
+### 3. Compléter les autres fonctionnalités
+
+| Tâche                                                                                                                                 | Qui | Fait |
+| ------------------------------------------------------------------------------------------------------------------------------------- | --- | ---- |
+| Profil utilisateur : modifier nom, prénom, email, mot de passe                                                                        |     |      |
+| Entreprise : dashboard, créer un questionnaire QCM (sans points), voir les noms et le pourcentage par réponse                         |     |      |
+| Admin : listes des utilisateurs et des quiz avec leur statut, activer / désactiver comptes et quiz                                    |     |      |
+| Compte désactivé : message de rejet à la connexion. Quiz désactivé : visible par son propriétaire, indisponible pour les utilisateurs |     |      |
+
+### Tout au long du projet
 
 | Tâche                                                       | Qui      | Fait |
 | ----------------------------------------------------------- | -------- | ---- |
 | Templates header, footer, index                             | Théo     | ✅   |
 | Header, footer, logo, CSS de base                           | Aurélien | ✅   |
 | Mentions légales                                            | Aurélien | ✅   |
-| Style cohérent avec le logo                                 | Aurélien         |      |
-| Création du HTML et du CSS de toutes les pages              | Aurélien |      |
-| Gestion visuelle du site                                    | Aurélien |      |
+| Style cohérent avec le logo                                 | Aurélien |      |
+| HTML et CSS de toutes les pages                             | Aurélien |      |
 | Menu selon le rôle (liens `user.php` / `compte.php` cassés) |          |      |
-
-### Inscription / connexion
-
-| Tâche                                                       | Qui  | Fait |
-| ----------------------------------------------------------- | ---- | ---- |
-| Formulaires d'inscription et de connexion (base)            | Hugo | ✅   |
-| Créer les 4 rôles (admin, école, entreprise, utilisateur)   | Aurélien     |      |
-| Inscription : nom, email, mot de passe + confirmation, rôle | Aurélien     |      |
-| Captcha                                                     | Hugo     |      |
-| Email déjà utilisé : « compte déjà créé »                   |      |      |
-| Mot de passe haché / vérifié                                |      |      |
-| Connexion, déconnexion, sessions                            |      |      |
-| Pages protégées (connexion obligatoire)                     |      |      |
-| Rejet des comptes désactivés                                |      |      |
-| Redirection selon le rôle                                   |      |      |
-| Lien de quiz sans être connecté : retour au quiz après la connexion |      |      |
-
-### Création de quiz
-
-| Tâche                                                                             | Qui | Fait |
-| --------------------------------------------------------------------------------- | --- | ---- |
-| Formulaire : nom, questions, réponses, avec la liste des questions déjà créées    |     |      |
-| École : points + bonne réponse                                                    |     |      |
-| Entreprise : QCM (pas de points)                                                  |     |      |
-| États : en cours d'écriture / lancé / terminé                                     |     |      |
-| Publication du quiz                                                               |     |      |
-| Catégorie du quiz dans le formulaire (facultative)                                |     |      |
-| Lien d'accès direct (id non devinable)                                            |     |      |
-| Quiz désactivé : visible par son propriétaire, indisponible pour les utilisateurs |     |      |
-
-### Répondre à un quiz
-
-| Tâche                                   | Qui | Fait |
-| --------------------------------------- | --- | ---- |
-| Page Jouer : champ pour rejoindre un quiz avec son lien ou son id | Aurélien | ✅    |
-| Page de réponse via le lien             |     |      |
-| Enregistrement des réponses             |     |      |
-| Note (école), pourcentages (entreprise) |     |      |
-
-### Dashboards
-
-| Tâche                                                                                                | Qui | Fait |
-| ---------------------------------------------------------------------------------------------------- | --- | ---- |
-| Admin : listes utilisateurs et quiz (avec statut de chaque quiz), activer/désactiver comptes et quiz |     |      |
-| École : mes quiz (état, nb réponses), nouveau quiz, noms + notes                                     |     |      |
-| Entreprise : mes quiz (état, nb réponses), nouveau quiz, noms + pourcentages                         |     |      |
-| Utilisateur : quiz répondus + profil (nom, prénom, email, mot de passe)                              |     |      |
-
-### Test
-
-| Tâche                            | Qui | Fait |
-| -------------------------------- | --- | ---- |
-| Test complet, un compte par rôle |     |      |
+| Test complet, un compte par rôle                            |          |      |
 
 ## Bonus demandés par le projet
 
