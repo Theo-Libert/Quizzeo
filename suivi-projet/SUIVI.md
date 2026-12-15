@@ -14,8 +14,8 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Ajout du PDF de consignes dans le dépôt                                                                             | Théo       | ✅   |
 | Fichiers de suivi                                                                                                   | Théo       | ✅   |
 | Première répartition des tâches                                                                                     | Théo, Hugo | ✅   |
-| Lister les pages nécessaires et faire des petits dessins papier de chaque visuel                                    | Théo       |      |
-| Lister les formulaires qui déclenchent des actions (inscription, connexion, création de quiz)                       | Théo       |      |
+| Lister les pages nécessaires                                    | Théo       | ✅     |
+| Lister les formulaires qui déclenchent des actions (inscription, connexion, création de quiz)                       | Théo       | ✅     |
 | Réfléchir à la façon de répondre à un quiz : formulaire ? quelles balises HTML pour les questions et les réponses ? |            |      |
 
 ### Base de données
