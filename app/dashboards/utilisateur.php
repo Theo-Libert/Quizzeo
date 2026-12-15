@@ -1,3 +1,7 @@
+<?php
+$utilisateurObjet = new Utilisateur($pdo);
+$mesParticipant = $utilisateurObjet->getQuizRepondus($_SESSION['$id_utilisateur']);
+?>
 <main>
     <div class="dashboard-header">
         <h1>Mon tableau de bord</h1>
@@ -23,7 +27,3 @@
         </table>
     </section>
 </main>
-
-<?php
-getQuizRepondus($id_utilisateur)
-?>
