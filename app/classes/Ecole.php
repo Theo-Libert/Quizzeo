@@ -36,6 +36,13 @@ class Ecole {
 
         $stmtNotes = $this->pdo->prepare($sqlNotes);
         $stmtNotes->execute(['id_quiz' => $id_quiz]);
+        $eleves = $stmtNotes->fetchAll(PDO::FETCH_ASSOC);
+
+        foreach ($eleves as &$eleve) {
+            $eleve['note_sur_20'] = round(($eleve['points_obtenus'] / $totalPoints) * 20, 2);
+            $eleve['total_points'] = $totalPoints;
+        }
+        return $eleves;
 
     }
 }
