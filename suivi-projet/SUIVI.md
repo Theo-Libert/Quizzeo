@@ -40,7 +40,7 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Formulaires d'inscription et de connexion (HTML de base)                                                                                                        | Hugo     | ✅   |
 | Page « Jouer » : champ pour rejoindre un quiz avec son lien ou son id                                                                                           | Aurélien | ✅   |
 | Inscription d'une école (`register.php`) : vérifier mot de passe = confirmation et email libre, hacher le mot de passe, enregistrer en base avec le rôle choisi | Aurélien |      |
-| Captcha à l'inscription                                                                                                                                         | Hugo     |      |
+| Captcha à l'inscription et à la connexion                                                                                                                                         | Hugo     | ✅     |
 | Connexion (`login.php`) : vérifier email et mot de passe, ouvrir la session, rediriger selon le rôle                                                            |          |      |
 | Pages protégées : connexion obligatoire sur tout le site, déconnexion                                                                                           |          |      |
 | Dashboard école : liste de ses quiz et bouton « Nouveau quiz »                                                                                                  |          |      |
