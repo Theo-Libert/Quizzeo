@@ -8,7 +8,7 @@ public static function getConnexion(): PDO
     if(self::$pdo == null){
         try{
             self::$pdo = new PDO(DSN, USER, PASS, OPTIONS);
-        } catch(PDOExpcetion $e) {
+        } catch(PDOException $e) {
             exit("Erreur de Connexion");
         }
     }
