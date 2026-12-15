@@ -8,6 +8,6 @@ session_start();
     <input type="email" id="email" name="email" required><br>
     <label for="mdp">Mot de passe :</label>
     <input type="password" id="mdp" name="mdp" required><br>
-    <input type="submit">
+    <button type="submit">Se connecter</button>
 </form>
 <?php require_once __DIR__ . '/templates/footer.php'; ?>
