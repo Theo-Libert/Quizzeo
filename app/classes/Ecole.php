@@ -23,6 +23,9 @@ class Ecole {
     }
     public function getNote($id_quiz){
         $sqlTotal = "SELECT SUM(points) AS total_points FROM question WHERE id_quiz = :id_quiz";
+        $stmtTotal = $this->pdo->prepare($sqlTotal);
+        $stmtTotal->execute(['id_quiz' => $id_quiz]);
+        $totalPoints = $stmtTotal->fetchColumn() ? : 1;
     }
 }
 ?>
