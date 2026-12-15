@@ -21,5 +21,8 @@ class Ecole {
         $stmt->execute(['id_ecole' => $id_ecole]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+    public function getNote($id_quiz){
+        $sqlTotal = "SELECT SUM(points) AS total_points FROM question WHERE id_quiz = :id_quiz";
+    }
 }
 ?>
