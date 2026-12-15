@@ -4,11 +4,9 @@ error_reporting(E_ALL);
 
 session_start();
 
-require_once __DIR__ . '/../app/config.php';
 require_once __DIR__ . '/../app/classes/Database.php';
 
-$db = new Database();
-$pdo = $db->getConnection();
+$pdo = Database::getConnexion();
 
 if (!isset($_SESSION['id_utilisateur']) || !isset($_SESSION['role'])) {
     header('Location: compte/login.php');
