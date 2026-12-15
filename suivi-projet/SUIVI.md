@@ -31,7 +31,7 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Script `schema.sql` dans le dépôt                                     | Théo                 | ✅   |
 | Créer les tables dans phpMyAdmin avec `schema.sql`                    | Théo, Hugo, Aurélien |      |
 | Fichier de connexion à la base (sans vrai mot de passe)               | Aurélien             | ✅   |
-| Compte admin (mot de passe haché) + comptes de test par rôle          |                      |      |
+| Compte admin (mot de passe haché) + comptes de test par rôle          | Théo                     | ✅     |
 
 ### 1. Créer et partager un quiz
 
@@ -39,13 +39,13 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---- |
 | Formulaires d'inscription et de connexion (HTML de base)                                                                                                        | Hugo     | ✅   |
 | Page « Jouer » : champ pour rejoindre un quiz avec son lien ou son id                                                                                           | Aurélien | ✅   |
-| Inscription d'une école (`register.php`) : vérifier mot de passe = confirmation et email libre, hacher le mot de passe, enregistrer en base avec le rôle choisi | Hugo     |      |
+| Inscription d'une école (`register.php`) : vérifier mot de passe = confirmation et email libre, hacher le mot de passe, enregistrer en base avec le rôle choisi | Hugo     | ✅     |
 | Captcha à l'inscription et à la connexion                                                                                                                       | Hugo     | ✅   |
-| Connexion (`login.php`) : vérifier le captcha, l'email et le mot de passe, ouvrir la session, rediriger selon le rôle                                           |          |      |
+| Connexion (`login.php`) : vérifier le captcha, l'email et le mot de passe, ouvrir la session, rediriger selon le rôle                                           | Hugo         | ✅     |
 | Pages protégées : connexion obligatoire sur tout le site, déconnexion                                                                                           |          |      |
 | Dashboard école : liste de ses quiz et bouton « Nouveau quiz »                                                                                                  |          |      |
-| Créer un quiz en brouillon et le rouvrir (`cree.php`) : titre, catégorie facultative, état « en cours d'écriture », id non devinable                            |          |      |
-| Ajouter une question : QCM, points, bonne réponse, liste des questions déjà créées                                                                              |          |      |
+| Créer un quiz en brouillon et le rouvrir (`cree.php`) : titre, catégorie facultative, état « en cours d'écriture », id non devinable                            | Hugo         |      |
+| Ajouter une question : QCM, points, bonne réponse, liste des questions déjà créées                                                                              | Hugo         |      |
 | Lancer le quiz (état « lancé ») et générer le lien de participation                                                                                             |          |      |
 
 ### 2. Répondre et consulter les résultats
