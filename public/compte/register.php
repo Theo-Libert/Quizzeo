@@ -1,9 +1,10 @@
 <?php
-require_once __DIR__ . '/app/register_fonctions.php';
+$base = '../';
+require_once __DIR__ . '/../../app/register_fonctions.php';
 $a = random_int(1, 9);
 $b = random_int(1, 9);
 $_SESSION['captcha'] = $a + $b;
-require_once __DIR__ . '/templates/header.php';
+require_once __DIR__ . '/../../app/templates/header.php';
 ?>
 <form method="post">
     <label for="nom">Nom :</label>
@@ -59,4 +60,4 @@ require_once __DIR__ . '/templates/header.php';
     <?php endif; ?>
 
 </form>
-<?php require_once __DIR__ . '/templates/footer.php'; ?>
+<?php require_once __DIR__ . '/../../app/templates/footer.php'; ?>

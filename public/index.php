@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . '/templates/header.php';
+$base = '';
+require_once __DIR__ . '/../app/templates/header.php';
 ?>
 
 <!-- Code HTML -->
@@ -8,5 +9,5 @@ require_once __DIR__ . '/templates/header.php';
 
 <p>l</p>
 <?php
-require_once __DIR__ . '/templates/footer.php';
+require_once __DIR__ . '/../app/templates/footer.php';
 ?>

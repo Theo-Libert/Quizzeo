@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . '/templates/header.php';
+$base = '../';
+require_once __DIR__ . '/../../app/templates/header.php';
 ?>
 
 <!-- Code HTML -->
@@ -8,8 +9,8 @@ require_once __DIR__ . '/templates/header.php';
     <input type="text" id="champ-lien-quizz" required>
     <button>Rejoindre</button>
 </form>
-<script src="scripts/lien-quizz.js"></script>
+<script src="<?= $base ?>assets/js/lien-quizz.js"></script>
 <?php
 
-require_once __DIR__ . '/templates/footer.php';
+require_once __DIR__ . '/../../app/templates/footer.php';
 ?>

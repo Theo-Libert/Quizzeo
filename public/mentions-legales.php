@@ -1,5 +1,6 @@
 <?php
-require_once __DIR__ . '/templates/header.php';
+$base = '';
+require_once __DIR__ . '/../app/templates/header.php';
 ?>
 
 <!-- Code HTML -->
@@ -10,5 +11,5 @@ L'ensemble des éléments figurant sur ce site (textes, images, logos, icônes, 
 Ce site est un projet fictif / de démonstration. Aucune donnée personnelle n'est collectée à des fins commerciales, revendue ou transmise à des tiers. Conformément au Règlement Général sur la Protection des Données (RGPD) </p>
 
 <?php
-require_once __DIR__ . '/templates/footer.php';
+require_once __DIR__ . '/../app/templates/footer.php';
 ?>
