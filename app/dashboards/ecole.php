@@ -1,7 +1,9 @@
 <?php
+require_once __DIR__ . '/../classes/Ecole.php';
 $ecoleObjet = new Ecole($pdo);
 $mesQuiz = $ecoleObjet->getMesQuiz($_SESSION['id_utilisateur']);
 ?>
+
 
 <main class="dashboard-container">
     <div class="dashboard-header">
