@@ -94,6 +94,7 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | ------------------------------------------------------------------------------------ | ---- | ---- |
 | Regarder l'arborescence des fichiers et la remettre au propre                        | Théo | ✅   |
 | Héberger le site sur un LXC Proxmox avec un tunnel Cloudflare | Théo     | ✅     |
+| Si un compte type utilisateur simple est sélectionné, prénom obligatoire                                                              | Hugo         |       |
 
 ## À demander
 
