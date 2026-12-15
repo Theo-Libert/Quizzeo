@@ -13,8 +13,8 @@ Colonne « Qui » : le responsable, rempli au fur et à mesure. Colonne « Fait 
 | Ajout du PDF de consignes dans le dépôt                                                                             | Théo       | ✅   |
 | Fichiers de suivi                                                                                                   | Théo       | ✅   |
 | Première répartition des tâches                                                                                     | Théo, Hugo | ✅   |
-| Lister les pages nécessaires et faire des petits dessins papier de chaque visuel                                    |            |      |
-| Lister les formulaires qui déclenchent des actions (inscription, connexion, création de quiz)                       |            |      |
+| Lister les pages nécessaires et faire des petits dessins papier de chaque visuel                                    | Théo           |      |
+| Lister les formulaires qui déclenchent des actions (inscription, connexion, création de quiz)                       | Théo           |      |
 | Réfléchir à la façon de répondre à un quiz : formulaire ? quelles balises HTML pour les questions et les réponses ? |            |      |
 
 ### Base de données
@@ -28,8 +28,8 @@ Colonne « Qui » : le responsable, rempli au fur et à mesure. Colonne « Fait 
 | Changements du schéma appliqués dans Looping                          | Théo, Hugo           | ✅   |
 | Captures E/A et MLD dans le dépôt                                     | Théo                 | ✅   |
 | Script `schema.sql` dans le dépôt                                     | Théo                 | ✅   |
-| Créer les tables dans phpMyAdmin avec `schema.sql`                    |                      |     |
-| Fichier de connexion à la base (sans vrai mot de passe)               |                      |      |
+| Créer les tables dans phpMyAdmin avec `schema.sql`                    | Théo, Hugo, Aurélien                     |     |
+| Fichier de connexion à la base (sans vrai mot de passe)               | Théo                     |      |
 | Compte admin (mot de passe haché) + comptes de test par rôle          |                      |      |
 
 ### Interface
@@ -39,7 +39,7 @@ Colonne « Qui » : le responsable, rempli au fur et à mesure. Colonne « Fait 
 | Templates header, footer, index                             | Théo     | ✅   |
 | Header, footer, logo, CSS de base                           | Aurélien | ✅   |
 | Mentions légales                                            | Aurélien | ✅   |
-| Style cohérent avec le logo                                 |          |      |
+| Style cohérent avec le logo                                 | Aurélien         |      |
 | Création du HTML et du CSS de toutes les pages              | Aurélien |      |
 | Gestion visuelle du site                                    | Aurélien |      |
 | Menu selon le rôle (liens `user.php` / `compte.php` cassés) |          |      |
@@ -49,9 +49,9 @@ Colonne « Qui » : le responsable, rempli au fur et à mesure. Colonne « Fait 
 | Tâche                                                       | Qui  | Fait |
 | ----------------------------------------------------------- | ---- | ---- |
 | Formulaires d'inscription et de connexion (base)            | Hugo | ✅   |
-| Créer les 4 rôles (admin, école, entreprise, utilisateur)   |      |      |
-| Inscription : nom, email, mot de passe + confirmation, rôle |      |      |
-| Captcha                                                     |      |      |
+| Créer les 4 rôles (admin, école, entreprise, utilisateur)   | Aurélien     |      |
+| Inscription : nom, email, mot de passe + confirmation, rôle | Aurélien     |      |
+| Captcha                                                     | Hugo     |      |
 | Email déjà utilisé : « compte déjà créé »                   |      |      |
 | Mot de passe haché / vérifié                                |      |      |
 | Connexion, déconnexion, sessions                            |      |      |
