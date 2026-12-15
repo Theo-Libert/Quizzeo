@@ -10,6 +10,7 @@
 
 - Recherche des données a ajouter dans le Looping
 - Création du MLD avec Looping
+- Base des pages login/register
 
 ## Aurélien
 
