@@ -1,11 +1,11 @@
 <?php
+require_once __DIR__ . '/app/register_fonctions.php';
 $a = random_int(1, 9);
 $b = random_int(1, 9);
 $_SESSION['captcha'] = $a + $b;
-require_once __DIR__ . '/app/register_fonctions.php';
 require_once __DIR__ . '/templates/header.php';
 ?>
-<form action="register.php" method="post">
+<form method="post">
     <label for="nom">Nom :</label>
     <input type="text" id="nom" name="nom" value="<?= e($old['nom'] ?? '') ?>" required minlength="2" maxlength="50"><br>
     <label for="prenom">Prenom :</label>

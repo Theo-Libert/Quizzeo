@@ -1,7 +1,7 @@
 <?php
 require_once __DIR__ . '/fonctions.php';
 
-if($_SERVER['REQUEST_METHOD' === 'POST']) {
+if($_SERVER['REQUEST_METHOD'] === 'POST') {
     $erreur = [];
 
     $nom = trim($_POST['nom']);
@@ -18,11 +18,11 @@ if($_SERVER['REQUEST_METHOD' === 'POST']) {
     if(!filter_var($email, FILTER_VALIDATE_EMAIL)) {
        $erreur['email'] = "L'email n'est pas valide";
     }
-    $mdp = trim($_POST['mdp']);
+    $mdp = $_POST['mdp'];
     if(strlen($mdp) < 8) {
       $erreur['mdp'] = "Le mot de passe doit contenir au moins 8 caractères";
     }
-    $confirmermdp = trim($_POST['confirmermdp']);
+    $confirmermdp = $_POST['confirmermdp'];
     if($mdp != $confirmermdp) {
       $erreur['confirmermdp'] = "Le mot de passe et la confirmation ne correspondent pas";
     }
@@ -36,6 +36,7 @@ if($_SERVER['REQUEST_METHOD' === 'POST']) {
     }
     unset($_SESSION['captcha']);
     if(count($erreur) === 0){
+        $mdp = password_hash($mdp, PASSWORD_BCRYPT);
         $newuser = match($role){
             'ecole' => "ecole",
             'entreprise' => "entreprise",
@@ -44,7 +45,7 @@ if($_SERVER['REQUEST_METHOD' === 'POST']) {
         };
         try{
             $pdo = Database::getConnexion();
-            $stmt = $pdo->prepare('INSERT INTO users (nom, prenom, email, role VALUES (:nom, :prenom, :email, :role)');
+            $stmt = $pdo->prepare('INSERT INTO users (nom, prenom, email, role) VALUES (:nom, :prenom, :email, :role)');
             $stmt->execute([
                 'nom' => $nom,
                 'prenom' => $prenom,
