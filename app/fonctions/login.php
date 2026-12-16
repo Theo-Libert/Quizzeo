@@ -1,6 +1,4 @@
 <?php
-require_once __DIR__ . '/commun.php';
-
 $erreur = [];
 $email = '';
 

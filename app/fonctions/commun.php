@@ -9,3 +9,10 @@ require_once __DIR__ . '/../classes/Database.php';
 require_once __DIR__ . '/../classes/Utilisateur.php';
 require_once __DIR__ . '/../classes/Ecole.php';
 require_once __DIR__ . '/../classes/Entreprise.php';
+
+// Toutes les pages demandent la connexion, sauf celles qui mettent
+// $pagePublique = true; avant de require_once ce fichier.
+if (!isset($pagePublique) && !isset($_SESSION['utilisateur'])) {
+    header('Location: ' . ($base ?? '') . 'compte/login.php');
+    exit();
+}
