@@ -80,6 +80,11 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Menu selon le rôle                |          |      |
 | Test complet, un compte par rôle  |          |      |
 
+## Notes
+| Note                                                     | Qui | Fait |
+| --------------------------------------------------------- | --- | ---- |
+| Faire en sorte que le titre de la page affiche le nom de la page a laquelle elle correspond<br>(En gros dans le header a la balise <title> faut metre une variable et les définir dans chaque fichier php)<br>(Voir pour metre une valeur par défaut, genre Quizzeo)                                                           |     |      |
+
 ## Bonus demandés par le projet
 
 | Bonus                                                     | Qui | Fait |
