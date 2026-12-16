@@ -1,0 +1,43 @@
+<?php
+
+class QuizRepository
+{
+    public function __construct(private PDO $pdo) {}
+
+    public function creer(string $titre, string $idUtilisateur): string
+    {
+        $idQuiz = uniqid('q_', true);
+
+        $stmt = $this->pdo->prepare(
+            'INSERT INTO quiz (id_quiz, titre_quiz, quiz_actif, etat_quiz, date_creation_quiz, id_utilisateur)
+             VALUES (:id_quiz, :titre_quiz, 1, \'en_ecriture\', NOW(), :id_utilisateur)'
+        );
+        $stmt->execute([
+            'id_quiz'        => $idQuiz,
+            'titre_quiz'     => $titre,
+            'id_utilisateur' => $idUtilisateur,
+        ]);
+
+        return $idQuiz;
+    }
+
+    public function trouver(string $idQuiz): ?Quiz
+    {
+        $stmt = $this->pdo->prepare('SELECT * FROM quiz WHERE id_quiz = :id_quiz');
+        $stmt->execute(['id_quiz' => $idQuiz]);
+        $ligne = $stmt->fetch();
+
+        if ($ligne === false) {
+            return null;
+        }
+
+        return new Quiz(
+            $ligne['id_quiz'],
+            $ligne['titre_quiz'],
+            $ligne['categorie'],
+            (bool) $ligne['quiz_actif'],
+            $ligne['etat_quiz'],
+            $ligne['id_utilisateur'],
+        );
+    }
+}
