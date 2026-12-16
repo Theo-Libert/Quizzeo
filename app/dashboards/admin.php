@@ -16,7 +16,7 @@ $mesQuiz = getMesQuiz($pdo, $_SESSION['utilisateur']['id']);
                 <p>Nombre réponses : <strong><?= $quiz['nb_reponses'] ?></strong></p>
 
                 <?php if (!$quiz['quiz_actif']): ?>
-                    <p class="alerte-rouge">QUizz non actif</p>
+                    <p class="alerte-rouge">Quizz non actif</p>
                 <?php endif; ?>
                 <?php if ($quiz['etat_quiz'] === 'termine'): ?>
                     <h3>Resultats des eleves :</h3>
