@@ -11,25 +11,25 @@ $mesParticipant = getQuizRepondus($pdo, $_SESSION['utilisateur']['id']);
         <h2>Quizz dejà repondu</h2>
         <?php if (empty($mesParticipant)): ?>
             <p>Vous n'avez repondu a aucun questionnaire pour l'instant...</p>
-            <?php else: ?>
-        <table>
-            <thead>
-                <tr>
-                    <th>Titre Quizz</th>
-                    <th>Date réponse</th>
-                    <th>Statut</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($mesParticipant as $quiz): ?>
-                <tr>
-                    <td><?= htmlspecialchars($quiz['titre_quiz']) ?></td>
-                    <td><?= htmlspecialchars($quiz['date_participation']) ?></td>
-                    <td><?= htmlspecialchars($quiz['etat_quiz']) ?></td>
-                </tr>
-                <?php endforeach ?>
-            </tbody>
-        </table>
+        <?php else: ?>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Titre Quizz</th>
+                        <th>Date réponse</th>
+                        <th>Statut</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($mesParticipant as $quiz): ?>
+                        <tr>
+                            <td><?= e($quiz['titre_quiz']) ?></td>
+                            <td><?= e($quiz['date_participation']) ?></td>
+                            <td><?= e($quiz['etat_quiz']) ?></td>
+                        </tr>
+                    <?php endforeach ?>
+                </tbody>
+            </table>
         <?php endif; ?>
     </section>
 </main>

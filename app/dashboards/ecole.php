@@ -12,8 +12,8 @@ $mesQuiz = getMesQuiz($pdo, $_SESSION['utilisateur']['id']);
     <section class="quiz-grid">
         <?php foreach ($mesQuiz as $quiz): ?>
             <article class="quiz-card">
-                <h2><?= htmlspecialchars($quiz['titre_quiz']) ?></h2>
-                <p>Statut : <strong><?= htmlspecialchars($quiz['etat_quiz']) ?></strong></p>
+                <h2><?= e($quiz['titre_quiz']) ?></h2>
+                <p>Statut : <strong><?= e($quiz['etat_quiz']) ?></strong></p>
                 <p>Nombre réponses : <strong><?= $quiz['nb_reponses'] ?></strong></p>
 
                 <?php if (!$quiz['quiz_actif']): ?>
@@ -30,8 +30,9 @@ $mesQuiz = getMesQuiz($pdo, $_SESSION['utilisateur']['id']);
                     <ul>
                         <?php foreach ($notes as $eleve): ?>
                             <li>
-                                <?= htmlspecialchars($eleve['nom'] . ' ' . $eleve['prenom']) ?> : 
-                                <strong><?= $eleve['note_sur_20'] ?>/20</strong> (<?= $eleve['points_obtenus'] ?>/<?= $eleve['total_points'] ?> pts)
+                                <?= e($eleve['nom'] . ' ' . $eleve['prenom']) ?> :
+                                <strong><?= $eleve['note_sur_20'] ?>/20</strong>
+                                (<?= $eleve['points_obtenus'] ?>/<?= $eleve['total_points'] ?> pts)
                             </li>
                         <?php endforeach; ?>
                     </ul>

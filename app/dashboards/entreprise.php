@@ -9,8 +9,8 @@ $mesQuiz = getMesQuiz($pdo, $_SESSION['utilisateur']['id']);
     <section class="quiz-grid">
         <?php foreach ($mesQuiz as $quiz): ?>
             <article class="quiz-card">
-                <h2><?= htmlspecialchars($quiz['titre_quiz']) ?></h2>
-                <p>Statut : <strong><?= htmlspecialchars($quiz['etat_quiz']) ?></strong></p>
+                <h2><?= e($quiz['titre_quiz']) ?></h2>
+                <p>Statut : <strong><?= e($quiz['etat_quiz']) ?></strong></p>
                 <p>Nombre reponses : <strong><?= $quiz['nb_reponses'] ?></strong></p>
 
                 <?php if (!$quiz['quiz_actif']): ?>
@@ -26,7 +26,7 @@ $mesQuiz = getMesQuiz($pdo, $_SESSION['utilisateur']['id']);
                     <?php $participants = getParticipants($pdo, $quiz['id_quiz']); ?>
                     <p>
                         <?php foreach ($participants as $p): ?>
-                            <span><?= htmlspecialchars($p['nom'] . ' ' . $p['prenom']) ?></span>, 
+                            <span><?= e($p['nom'] . ' ' . $p['prenom']) ?></span>,
                         <?php endforeach; ?>
                     </p>
 
@@ -35,8 +35,8 @@ $mesQuiz = getMesQuiz($pdo, $_SESSION['utilisateur']['id']);
                     <ul>
                         <?php foreach ($stats as $s): ?>
                             <li>
-                                <strong><?= htmlspecialchars($s['titre_question']) ?></strong> — 
-                                <?= htmlspecialchars($s['titre_reponse']) ?> : 
+                                <strong><?= e($s['titre_question']) ?></strong> —
+                                <?= e($s['titre_reponse']) ?> :
                                 <strong><?= $s['pourcentage'] ?>%</strong>
                             </li>
                         <?php endforeach; ?>
