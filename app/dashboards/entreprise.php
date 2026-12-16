@@ -2,6 +2,7 @@
 $mesQuiz = getMesQuiz($pdo, $_SESSION['utilisateur']['id']);
 ?>
 <main class="dashboard-container">
+    <script src="<?= $base ?>assets/js/copier-lien.js" defer></script>
     <div class="dashboard-header">
         <h1>Espace Entreprise |Q-U\I/Z\Z/E-O| Questionnaires de satisfaction</h1>
         <a href="quiz/cree.php" class="btn btn-primary">+ Nouveau Questionnaire</a>
