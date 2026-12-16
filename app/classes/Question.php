@@ -3,11 +3,11 @@
 class Question
 {
     public function __construct(
-        protected int $id,
-        protected string $titre,
-        protected int $index,
-        protected int $points,
-        protected string $idQuiz,
+        private int $id,
+        private string $titre,
+        private int $index,
+        private int $points,
+        private string $idQuiz,
     ) {}
 
     public function getId(): int { return $this->id; }

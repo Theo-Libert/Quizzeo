@@ -3,12 +3,12 @@
 class Quiz
 {
     public function __construct(
-        protected string $id,
-        protected string $titre,
-        protected ?string $categorie,
-        protected bool $actif,
-        protected string $etat,
-        protected string $idUtilisateur,
+        private string $id,
+        private string $titre,
+        private ?string $categorie,
+        private bool $actif,
+        private string $etat,
+        private string $idUtilisateur,
     ) {}
 
     public function getId(): string { return $this->id; }
