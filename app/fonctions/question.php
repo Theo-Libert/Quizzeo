@@ -31,6 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $saisie = $_POST['reponse'] ?? [];
     $index = 0;
     $nbSelectionnees = 0;
+    $nblibres = 0;
     for ($i = 1; $i <= MAX_REPONSES; $i++) {
         $r = $saisie[$i] ?? [];
         if (!isset($r['actif'])) {
@@ -51,6 +52,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($type === ReponseRepository::TYPE_LIBRE) {
             $bonne = true;
             $nbSelectionnees++;
+            $nblibres++;
         }
         $index++;
         $reponses[] = ['index' => $index, 'titre' => $titre, 'type' => $type, 'bonne' => $bonne];
@@ -58,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (count($erreur) === 0) {
         $nbBonnes = count(array_filter($reponses, fn($r) => $r['bonne']));
-        if(count($reponses) === 1){
+        if(count($reponses) === 1 && $nblibres !== 1){
             $erreur['global'] = 'Une question doit avoir au moins deux réponses.';
         }
         if (count($reponses) > 0 && $nbBonnes === 0) {
