@@ -36,33 +36,7 @@ class Utilisateur
             (bool) $ligne['compte_actif'],
         );
     }
-    //Créer un nouvel utilisateur avec un prepare pour éviter les injections, fais un hash du mdp et créer un id unique
-    public static function creer(string $nom, ?string $prenom, string $mail, string $mdp, string $role): Utilisateur
-    {
-        $id = uniqid('u_', true); 
-        $pdo = Database::getConnexion();
-        $stmt = $pdo->prepare(
-            'INSERT INTO utilisateur (id_utilisateur, mail, prenom, nom, mdp, role, compte_actif, date_creation_utilisateur, last_activity)
-             VALUES (:id, :mail, :prenom, :nom, :mdp, :role, 1, NOW(), NOW())'
-        );
-        $stmt->execute([
-            'id'     => $id,
-            'mail'   => $mail,
-            'prenom' => $prenom,
-            'nom'    => $nom,
-            'mdp'    => password_hash($mdp, PASSWORD_DEFAULT),
-            'role'   => $role,
-        ]);
 
-        return self::depuisLigne([
-            'id_utilisateur' => $id,
-            'nom'            => $nom,
-            'prenom'         => $prenom,
-            'mail'           => $mail,
-            'role'           => $role,
-            'compte_actif'   => 1,
-        ]);
-    }
     //Connexion d'un utilisateur -> vérifie si le mail et le mot de passe sont corrects et si le compte est actif
     public static function connecter(string $mail, string $mdp): ?Utilisateur
     {

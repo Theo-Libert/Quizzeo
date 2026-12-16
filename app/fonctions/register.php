@@ -41,10 +41,24 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt = $pdo->prepare('SELECT * FROM utilisateur WHERE mail = :mail');
             $stmt->execute(['mail' => $email]);
             $verifmail = $stmt->fetch();
-            if ($verifmail !== null) {
+            if ($verifmail !== false) {
                 $erreur['email'] = "Compte déjà créé";
-            } else {
-                Utilisateur::creer($nom, $prenom, $email, $mdp, $role);
+            } 
+            else {
+                $id = uniqid('u_', true); 
+                $pdo = Database::getConnexion();
+                $stmt = $pdo->prepare(
+                    'INSERT INTO utilisateur (id_utilisateur, mail, prenom, nom, mdp, role, compte_actif, date_creation_utilisateur, last_activity)
+                    VALUES (:id, :mail, :prenom, :nom, :mdp, :role, 1, NOW(), NOW())'
+                );
+                $stmt->execute([
+                    'id'     => $id,
+                    'mail'   => $email,
+                    'prenom' => $prenom,
+                    'nom'    => $nom,
+                    'mdp'    => password_hash($mdp, PASSWORD_DEFAULT),
+                    'role'   => $role,
+                ]);
                 header('Location: login.php');
                 exit;
             }
