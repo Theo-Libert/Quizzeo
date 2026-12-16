@@ -11,12 +11,11 @@ $page_quiz = (int) ($_GET['page'] ?? 1);
 $erreur = [];
 
 // Recherche du quiz demandé
-$quiz = false;
+$quiz = null;
 if ($id_quiz) {
     $pdo = Database::getConnexion();
-    $stmt = $pdo->prepare('SELECT * FROM quiz WHERE id_quiz = :id_quiz');
-    $stmt->execute(['id_quiz' => $id_quiz]);
-    $quiz = $stmt->fetch();
+    $quizRepository = new QuizRepository($pdo);
+    $quiz = $quizRepository->trouver($id_quiz);
 
     $erreur = ValiderQuiz($quiz);
 }

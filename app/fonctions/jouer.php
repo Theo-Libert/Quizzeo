@@ -4,19 +4,19 @@ function ValiderQuiz($quiz): array
 {
     $erreur = [];
 
-    if ($quiz === false) {
+    if ($quiz === null) {
         $erreur['quiz'] = 'Ce quiz n\'existe pas.';
         return $erreur;
     }
 
-    if ($quiz['etat_quiz'] === 'en_ecriture') {
+    if ($quiz->getEtat() === 'en_ecriture') {
         $erreur['quiz'] = 'Ce quiz est encore en cours d\'écriture.';
-    } elseif ($quiz['etat_quiz'] === 'termine') {
+    } elseif ($quiz->getEtat() === 'termine') {
         $erreur['quiz'] = 'Ce quiz est terminé, vous ne pouvez plus y répondre.';
-    } elseif ($quiz['etat_quiz'] !== 'lance') {
+    } elseif ($quiz->getEtat() !== 'lance') {
         $erreur['quiz'] = 'L\'état de ce quiz n\'a pas pu être déterminé.';
     }
-    if (!$quiz['quiz_actif']) {
+    if (!$quiz->estActif()) {
         $erreur['quiz'] = 'Ce quiz est désactivé.';
     }
 
