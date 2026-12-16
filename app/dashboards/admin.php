@@ -1,37 +1,14 @@
-<?php
-$mesQuiz = getMesQuiz($pdo, $_SESSION['utilisateur']['id']);
+<?php 
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    if (isset($_POST['toggle_user_id'])) {
+        toggleStatutUtilisateur($pdo, $_POST['toggle_user_id']);
+        header('Location: ' . $_SERVER['PHP_SELF']);
+        exit;
+    }
+    if (isset($_POST['toggle_quiz_id'])) {
+        toggleStatutQuiz($pdo, $_POST['toggle_quiz_id']);
+        header('Location: ' . $_SERVER['PHP_SELF']);
+        exit;
+    }
+}
 ?>
-
-
-<main class="dashboard-container">
-    <div class="dashboard-header">
-        <h1>Espace Admin |Q-U\I/Z\Z/E-O| Contrôle</h1>
-    </div>
-
-    <section class="quiz-grid">
-        <?php foreach ($mesQuiz as $quiz): ?>
-            <article class="quiz-card">
-                <h2><?= e($quiz['titre_quiz']) ?></h2>
-                <p>Statut : <strong><?= e($quiz['etat_quiz']) ?></strong></p>
-                <p>Nombre réponses : <strong><?= $quiz['nb_reponses'] ?></strong></p>
-
-                <?php if (!$quiz['quiz_actif']): ?>
-                    <p class="alerte-rouge">Quizz non actif</p>
-                <?php endif; ?>
-                <?php if ($quiz['etat_quiz'] === 'termine'): ?>
-                    <h3>Resultats des eleves :</h3>
-                    <?php $notes = getNotesEleves($pdo, $quiz['id_quiz']); ?>
-                    <ul>
-                        <?php foreach ($notes as $eleve): ?>
-                            <li>
-                                <?= e($eleve['nom'] . ' ' . $eleve['prenom']) ?> :
-                                <strong><?= $eleve['note_sur_20'] ?>/20</strong>
-                                (<?= $eleve['points_obtenus'] ?>/<?= $eleve['total_points'] ?> pts)
-                            </li>
-                        <?php endforeach; ?>
-                    </ul>
-                <?php endif; ?>
-            </article>
-        <?php endforeach; ?>
-    </section>
-</main>
