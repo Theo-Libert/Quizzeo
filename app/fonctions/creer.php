@@ -25,9 +25,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
     $_SESSION['erreurs'] = $erreur;
-    $_SESSION['anciennes_valeurs'] = [
-        'titre_quiz' => $titreQuiz
-    ];
+    $_SESSION['anciennes_valeurs'] = ['titre_quiz' => $titreQuiz];
+    header('Location: creer.php');
+    exit;
 }
     
 $erreur = $_SESSION['erreurs'] ?? [];
