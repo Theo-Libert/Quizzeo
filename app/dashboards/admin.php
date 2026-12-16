@@ -1,11 +1,12 @@
 <?php
+ob_start();
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['id'])){
     if ($_POST['action'] === 'user') {
         toggleStatutUtilisateur($pdo, $_POST['id']);
     } elseif ($_POST['action'] === 'quiz') {
         toggleStatutQuiz($pdo, $_POST['id']);
     }
-    echo '<script>window.location.href = "dashboard.php";</script>'; 
+    header('Location: dashboard.php');
     exit;
 }
 $listeUtilisateurs = getAllUtilisateurs($pdo);
