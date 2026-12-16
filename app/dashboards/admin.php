@@ -42,9 +42,12 @@ $listeQuiz = getAllQuiz($pdo);
                             <td><?= $user['compte_actif'] ? 'Actif' : 'Désactivé' ?></td>
                             <td>
                                 <?php if ($user['role'] !== 'admin'): ?>
-                                        <a href="dashboard.php?action=user&id=<?= e($user['id_utilisateur']) ?>" class="btn">
-                                        <?= $user['compte_actif'] ? 'Désactiver' : 'Activer' ?>
-                                    </a>
+                                    <form method="POST">
+                                        <input type="hidden" name="action" value="user">
+                                        <input type="hidden" name="id" value="<?= e($user['id_utilisateur']) ?>">
+                                        <input type="submit" class="btn" value="<?= $user['compte_actif'] ? 'Désactiver' : 'Activer' ?>">
+                                    </form>
+
                                 <?php endif; ?>
                             </td>
                         </tr>
@@ -75,9 +78,11 @@ $listeQuiz = getAllQuiz($pdo);
                             <td><?= e($quiz['etat_quiz']) ?></td>
                             <td><?= $quiz['quiz_actif'] ? 'Actif' : 'Désactivé' ?></td>
                             <td>
-                                <a href="dashboard.php?action=quiz&id=<?= e($quiz['id_quiz']) ?>" class="btn">
-                                    <?= $quiz['quiz_actif'] ? 'Désactiver' : 'Activer' ?>
-                                </a>
+                                <form method="POST">
+                                    <input type="hidden" name="action" value="quiz">
+                                    <input type="hidden" name="id" value="<?= e($quiz['id_quiz']) ?>">
+                                    <input type="submit" class="btn" value="<?= $quiz['quiz_actif'] ? 'Désactiver' : 'Activer' ?>">
+                                </form>
                             </td>
                         </tr>
                     <?php endforeach ?>
