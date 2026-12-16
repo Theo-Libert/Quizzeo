@@ -20,7 +20,7 @@ class ReponseRepository
         }
         return $res;
     }
-
+    //idem que dans QuestionRepository
     public function remplacer(int $idQuestion, array $reponses): void
     {
         $this->pdo->beginTransaction();
@@ -47,4 +47,25 @@ class ReponseRepository
             throw $e;
         }
     }
+
+    // public function remplacer(int $idQuestion, array $reponses): void
+    // {
+    //     $del = $this->pdo->prepare('DELETE FROM reponse WHERE id_question = :id');
+    //     $del->execute(['id' => $idQuestion]);
+
+    //     $ins = $this->pdo->prepare(
+    //         'INSERT INTO reponse (index_reponse, titre_reponse, bonne_reponse, type_reponse, id_question)
+    //         VALUES (:idx, :titre, :bonne, :type, :id)'
+    //     );
+    //     foreach ($reponses as $r) {
+    //         $ins->execute([
+    //             'idx'   => $r['index'],
+    //             'titre' => $r['titre'],
+    //             'bonne' => $r['bonne'] ? 1 : 0,
+    //             'type'  => $r['type'],
+    //             'id'    => $idQuestion,
+    //         ]);
+    //     }
+    // }
+
 }
