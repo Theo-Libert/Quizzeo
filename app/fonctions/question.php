@@ -44,7 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $erreur[$i] = 'Type de réponse invalide.';
             continue;
         }
-        if (mb_strlen($titre) === 0 || mb_strlen($titre) > 255) {
+        if ($type !== ReponseRepository::TYPE_LIBRE && (mb_strlen($titre) === 0 || mb_strlen($titre) > 255)) {
             $erreur[$i] = 'La réponse doit être comprise entre 1 et 255 caractères.';
             continue;
         }
