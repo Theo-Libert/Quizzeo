@@ -11,4 +11,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 }
+$AllUtilisateur = getAllUtilisateurs($pdo);
+$AllQuizz = getAllquiz($pdo);
+
 ?>
