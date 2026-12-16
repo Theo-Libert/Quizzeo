@@ -4,6 +4,7 @@ $mesQuiz = getMesQuiz($pdo, $_SESSION['utilisateur']['id']);
 
 
 <main class="dashboard-container">
+   <script src="<?= $base ?>assets/js/copier-lien.js" defer></script>
     <div class="dashboard-header">
         <h1>Espace École |Q-U\I/Z\Z/E-O| Mes Évaluations</h1>
         <a href="quiz/cree.php" class="btn btn-primary">+ Nouveau Quiz</a>
@@ -15,15 +16,10 @@ $mesQuiz = getMesQuiz($pdo, $_SESSION['utilisateur']['id']);
                 <h2><?= e($quiz['titre_quiz']) ?></h2>
                 <p>Statut : <strong><?= e($quiz['etat_quiz']) ?></strong></p>
                 <p>Nombre réponses : <strong><?= $quiz['nb_reponses'] ?></strong></p>
-
                 <?php if (!$quiz['quiz_actif']): ?>
                     <p class="alerte-rouge">Désactiver par l'administrateur</p>
                 <?php endif; ?>
-
-                <button type="button" class="btn-copy" data-lien="quiz/jouer.php?id=<?= e($quiz['id_quiz']) ?>">
-                    Copier le lien d'accès
-                </button>
-
+                    <button type="button" class="copier-lien" data-lien="./quiz/jouer.php?id=<?= $quiz['id_quiz'] ?>">Copier le lien</button>
                 <?php if ($quiz['etat_quiz'] === 'termine'): ?>
                     <h3>Resultats des eleves :</h3>
                     <?php $notes = getNotesEleves($pdo, $quiz['id_quiz']); ?>
