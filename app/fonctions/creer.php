@@ -18,8 +18,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $idQuiz = $quizRepository->creer($titreQuiz, $utilisateur['id']);
             header('Location: modifier.php?id=' . urlencode($idQuiz));
             exit;
-            header('Location: modifier.php');
-            exit;
         } 
         catch (PDOException $e) {
             error_log($e->getMessage());
@@ -27,9 +25,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
     $_SESSION['erreurs'] = $erreur;
-    $_SESSION['anciennes_valeurs'] = [
-        'titre_quiz' => $titreQuiz
-    ];
+    $_SESSION['anciennes_valeurs'] = ['titre_quiz' => $titreQuiz];
+    header('Location: cree.php');
+    exit;
 }
     
 $erreur = $_SESSION['erreurs'] ?? [];

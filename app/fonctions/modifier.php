@@ -28,6 +28,20 @@ if ($quiz === null
 $adresse = 'modifier.php?id=' . urlencode($quiz->getId());
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+    if (($_POST['action'] ?? '') === 'supprimer') {
+        $idQuestion = filter_var($_POST['id_question'] ?? '', FILTER_VALIDATE_INT);
+        if ($idQuestion !== false) {
+            try {
+                $questionRepository->supprimer($idQuestion, $quiz->getId());
+            } catch (PDOException $e) {
+                error_log($e->getMessage());
+            }
+        }
+        header('Location: ' . $adresse);
+        exit;
+    }
+    
     $erreur = [];
 
     $titreQuestion = trim($_POST['titre_question'] ?? '');
@@ -68,7 +82,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
-// --- Données pour l'affichage ---
 $erreur = $_SESSION['erreurs'] ?? [];
 $old    = $_SESSION['anciennes_valeurs'] ?? [];
 unset($_SESSION['erreurs'], $_SESSION['anciennes_valeurs']);
