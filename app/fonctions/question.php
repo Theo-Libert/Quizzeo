@@ -68,7 +68,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (count($erreur) === 0) {
-        $nbBonnes = count(array_filter($reponses, fn($r) => $r['bonne']));
+        $nbBonnes = 0;
+        foreach ($reponses as $r) {
+            if ($r['bonne']) {
+                $nbBonnes++;
+            }
+        }
         if(count($reponses) === 1 && $nblibres !== 1){
             $erreur['global'] = 'Une question doit avoir au moins deux réponses.';
         }
