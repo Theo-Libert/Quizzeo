@@ -30,7 +30,7 @@ $role->getRole($utilisateur['role']);
                 <label for="titre_<?= $i ?>">Contenu de la réponse</label>
                 <input type="text" id="titre_<?= $i ?>" name="reponse[<?= $i ?>][titre]"
                        maxlength="255" value="<?= e($l['titre']) ?>">
-                <?php if($utilisateur['role'] === 'entreprise'): ?>
+                <?php if($role === 'entreprise'): ?>
                     <label for="type_<?= $i ?>">Type de réponse</label>
                     <select id="type_<?= $i ?>" name="reponse[<?= $i ?>][type]">
                         <option value="<?= ReponseRepository::TYPE_CHOIX ?>"
