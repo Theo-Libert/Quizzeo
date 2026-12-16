@@ -1,6 +1,4 @@
 <?php
-require_once __DIR__ . '/commun.php';
-
 const MAX_QUESTIONS = 50;
 
 $utilisateur = $_SESSION['utilisateur'] ?? null;
