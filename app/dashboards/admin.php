@@ -1,7 +1,5 @@
 <?php
-require_once __DIR__ . '/../classes/Ecole.php';
-$ecoleObjet = new Ecole($pdo);
-$mesQuiz = $ecoleObjet->getMesQuiz($_SESSION['id_utilisateur']);
+$mesQuiz = getMesQuiz($pdo, $_SESSION['id_utilisateur']);
 ?>
 
 
@@ -22,7 +20,7 @@ $mesQuiz = $ecoleObjet->getMesQuiz($_SESSION['id_utilisateur']);
                 <?php endif; ?>
                 <?php if ($quiz['etat_quiz'] === 'termine'): ?>
                     <h3>Resultats des eleves :</h3>
-                    <?php $notes = $ecoleObjet->getNotesEleves($quiz['id_quiz']); ?>
+                    <?php $notes = getNotesEleves($pdo, $quiz['id_quiz']); ?>
                     <ul>
                         <?php foreach ($notes as $eleve): ?>
                             <li>

@@ -1,8 +1,5 @@
 <?php
-require_once __DIR__ . '/../classes/Utilisateur.php';
-
-$utilisateurObjet = new Utilisateur($pdo);
-$mesParticipant = $utilisateurObjet->getQuizRepondus($_SESSION['id_utilisateur']);
+$mesParticipant = getQuizRepondus($pdo, $_SESSION['id_utilisateur']);
 ?>
 
 <main>

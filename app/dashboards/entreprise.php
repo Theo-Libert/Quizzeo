@@ -1,7 +1,5 @@
 <?php
-require_once __DIR__ . '/../classes/Entreprise.php';
-$entrepriseObjet = new Entreprise($pdo);
-$mesQuiz = $entrepriseObjet->getMesQuiz($_SESSION['id_utilisateur']);
+$mesQuiz = getMesQuiz($pdo, $_SESSION['id_utilisateur']);
 ?>
 <main class="dashboard-container">
     <div class="dashboard-header">
@@ -25,7 +23,7 @@ $mesQuiz = $entrepriseObjet->getMesQuiz($_SESSION['id_utilisateur']);
 
                 <?php if ($quiz['etat_quiz'] === 'termine'): ?>
                     <h3>Participants :</h3>
-                    <?php $participants = $entrepriseObjet->getParticipants($quiz['id_quiz']); ?>
+                    <?php $participants = getParticipants($pdo, $quiz['id_quiz']); ?>
                     <p>
                         <?php foreach ($participants as $p): ?>
                             <span><?= htmlspecialchars($p['nom'] . ' ' . $p['prenom']) ?></span>, 
@@ -33,7 +31,7 @@ $mesQuiz = $entrepriseObjet->getMesQuiz($_SESSION['id_utilisateur']);
                     </p>
 
                     <h3>Statistiques des réponses (QCM) :</h3>
-                    <?php $stats = $entrepriseObjet->getPourcentagesReponses($quiz['id_quiz']); ?>
+                    <?php $stats = getPourcentagesReponses($pdo, $quiz['id_quiz']); ?>
                     <ul>
                         <?php foreach ($stats as $s): ?>
                             <li>
