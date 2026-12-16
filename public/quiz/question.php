@@ -2,10 +2,8 @@
 $base = '../';
 require_once __DIR__ . '/../../app/fonctions/commun.php';
 require_once __DIR__ . '/../../app/classes/ReponseRepository.php';
-require_once __DIR__ . '/../../app/classes/Utilisateur.php';
 require_once __DIR__ . '/../../app/fonctions/question.php';
 require_once __DIR__ . '/../../app/templates/header.php';
-$role->getRole($utilisateur['role']);
 ?>
 <main>
     <p><a href="modifier.php?id=<?= urlencode($quiz->getId()) ?>">&larr; Retour au quiz</a></p>
@@ -30,7 +28,7 @@ $role->getRole($utilisateur['role']);
                 <label for="titre_<?= $i ?>">Contenu de la réponse</label>
                 <input type="text" id="titre_<?= $i ?>" name="reponse[<?= $i ?>][titre]"
                        maxlength="255" value="<?= e($l['titre']) ?>">
-                <?php if($role === 'entreprise'): ?>
+                <?php if(utilisateur['role'] === 'entreprise'): ?>
                     <label for="type_<?= $i ?>">Type de réponse</label>
                     <select id="type_<?= $i ?>" name="reponse[<?= $i ?>][type]">
                         <option value="<?= ReponseRepository::TYPE_CHOIX ?>"
