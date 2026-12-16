@@ -109,3 +109,30 @@ function getQuizRepondus(PDO $pdo, string $idUtilisateur): array
     $stmt->execute(['id_utilisateur' => $idUtilisateur]);
     return $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
+// Admin : récupérer tous les utilisateurs
+function getAllUtilisateurs(PDO $pdo): array
+{
+    $stmt = $pdo->query("SELECT * FROM utilisateur ORDER BY nom ASC");
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+// Admin : récupérer tous les quiz
+function getAllQuiz(PDO $pdo): array
+{
+    $stmt = $pdo->query("SELECT * FROM quiz ORDER BY date_creation_quiz DESC");
+    return $stmt->fetchAll(PDO::FETCH_ASSOC);
+}
+
+// Admin : activer / désactiver un utilisateur
+function toggleStatutUtilisateur(PDO $pdo, string $idUtilisateur): void
+{
+    $stmt = $pdo->prepare("UPDATE utilisateur SET compte_actif = NOT compte_actif WHERE id_utilisateur = :id");
+    $stmt->execute(['id' => $idUtilisateur]);
+}
+
+// Admin : activer / désactiver un quiz
+function toggleStatutQuiz(PDO $pdo, string $idQuiz): void
+{
+    $stmt = $pdo->prepare("UPDATE quiz SET quiz_actif = NOT quiz_actif WHERE id_quiz = :id");
+    $stmt->execute(['id' => $idQuiz]);
+}
