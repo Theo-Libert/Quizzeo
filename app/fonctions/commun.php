@@ -13,3 +13,10 @@ require_once __DIR__ . '/../classes/Quiz.php';
 require_once __DIR__ . '/../classes/Question.php';
 require_once __DIR__ . '/../classes/QuizRepository.php';
 require_once __DIR__ . '/../classes/QuestionRepository.php';
+
+// Toutes les pages demandent la connexion, sauf celles qui mettent
+// $pagePublique = true; avant de require_once ce fichier.
+if (!isset($pagePublique) && !isset($_SESSION['utilisateur'])) {
+    header('Location: ' . ($base ?? '') . 'compte/login.php');
+    exit();
+}

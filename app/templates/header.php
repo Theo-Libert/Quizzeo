@@ -18,8 +18,12 @@
             <div class="menu-utilisateur">
                 <img id="boutonProfil" class="image-utilisateur" src="<?= $base ?>assets/img/user.png" alt="Profil utilisateur" width="30" height="30">
                 <ul id="menuDeroulant" class="menu-deroulant">
-                    <li><a class="inscription" href="<?= $base ?>compte/register.php">Inscription</a></li>
-                    <li><a class="connexion" href="<?= $base ?>compte/login.php">Connexion</a></li>
+                    <?php if (!isset($_SESSION['utilisateur'])): ?>
+                        <li><a class="inscription" href="<?= $base ?>compte/register.php">Inscription</a></li>
+                        <li><a class="connexion" href="<?= $base ?>compte/login.php">Connexion</a></li>
+                    <?php else: ?>
+                        <li><a class="deconnexion" href="<?= $base ?>compte/logout.php">Déconnexion</a></li>
+                    <?php endif; ?>
                 </ul>
             </div>
         </header>
