@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreur['captcha'] = "Le code de vérification est incorrect";
     }
     unset($_SESSION['captcha']);
-    if (count($erreur) === 0) {
+    if (empty($erreur)) {
     try {
         $pdo = Database::getConnexion();
         $stmt = $pdo->prepare('SELECT * FROM utilisateur WHERE mail = :mail');
