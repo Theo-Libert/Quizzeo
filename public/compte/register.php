@@ -1,6 +1,6 @@
 <?php
 $base = '../';
-require_once __DIR__ . '/../../app/register_fonctions.php';
+require_once __DIR__ . '/../../app/fonctions/register.php';
 $a = random_int(1, 9);
 $b = random_int(1, 9);
 $_SESSION['captcha'] = $a + $b;
@@ -14,7 +14,7 @@ require_once __DIR__ . '/../../app/templates/header.php';
     <?php endif; ?>
 
     <label for="prenom">Prenom :</label>
-    <input type="text" id="prenom" name="prenom" value="<?= e($old['prenom'] ?? '') ?>" required minlength="3" maxlength="50"><br>
+    <input type="text" id="prenom" name="prenom" value="<?= e($old['prenom'] ?? '') ?>" minlength="3" maxlength="50"><br>
     <?php if(isset($erreur['prenom'])): ?>
         <p class="erreur"><?= $erreur['prenom'] ?></p>
     <?php endif; ?>
@@ -60,4 +60,5 @@ require_once __DIR__ . '/../../app/templates/header.php';
     <?php endif; ?>
 
 </form>
+<p>Vous avez déjà un compte ? <a href="login.php">Connectez-vous ici.</a></p>
 <?php require_once __DIR__ . '/../../app/templates/footer.php'; ?>
