@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             continue;
         }
         $titre = trim((string) ($r['titre'] ?? ''));
-        $type  = (int) ($r['type'] ?? 0);
+        $type  = (int) ($r['type'] ?? ReponseRepository::TYPE_CHOIX);
         $bonne = isset($r['bonne']);
 
         if ($type !== ReponseRepository::TYPE_CHOIX && $type !== ReponseRepository::TYPE_LIBRE) {
