@@ -1,5 +1,7 @@
 <?php
 $base = '../';
+$pagePublique = true;
+require_once __DIR__ . '/../../app/fonctions/commun.php';
 require_once __DIR__ . '/../../app/fonctions/login.php';
 
 $a = random_int(1, 9);
