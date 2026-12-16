@@ -15,10 +15,13 @@ require_once __DIR__ . '/../../app/templates/header.php';
         <ol>
             <?php foreach ($questions as $question): ?>
                 <li>
-                    <a href="question.php?id=<?= $question->getId() ?>">
-                        <?= e($question->getTitre()) ?>
-                    </a>
+                    <a href="question.php?id=<?= $question->getId() ?>"><?= e($question->getTitre()) ?></a>
                     (<?= $question->getPoints() ?> pt)
+                    <form method="POST" onsubmit="return confirm('Supprimer cette question et ses réponses ?');">
+                        <input type="hidden" name="action" value="supprimer">
+                        <input type="hidden" name="id_question" value="<?= $question->getId() ?>">
+                        <button type="submit">Retirer</button>
+                    </form>
                 </li>
             <?php endforeach; ?>
         </ol>
