@@ -9,11 +9,6 @@ require_once __DIR__ . '/../app/fonctions/dashboard.php';
 
 $pdo = Database::getConnexion();
 
-if (!isset($_SESSION['utilisateur'])) {
-    header('Location: compte/login.php');
-    exit();
-}
-
 require_once __DIR__ . '/../app/templates/header.php';
 
 switch ($_SESSION['utilisateur']['role']) {
