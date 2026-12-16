@@ -64,4 +64,43 @@ class QuestionRepository
         return new Question((int) $ligne['id_question'], $ligne['titre_question'],
             (int) $ligne['index_question'], (int) $ligne['points'], $ligne['id_quiz']);
     }
+
+    public function supprimer(int $idQuestion, string $idQuiz): void
+{
+    $this->pdo->beginTransaction();
+        try {
+            $stmt = $this->pdo->prepare(
+                'SELECT index_question FROM question
+                WHERE id_question = :id AND id_quiz = :id_quiz'
+            );
+            $stmt->execute(['id' => $idQuestion, 'id_quiz' => $idQuiz]);
+            $index = $stmt->fetchColumn();
+
+            if ($index === false) {
+                $this->pdo->rollBack();
+                return;
+            }
+
+            $this->pdo->prepare(
+                'DELETE FROM repondre WHERE id_reponse IN
+                (SELECT id_reponse FROM reponse WHERE id_question = :id)'
+            )->execute(['id' => $idQuestion]);
+
+            $this->pdo->prepare('DELETE FROM reponse WHERE id_question = :id')
+                    ->execute(['id' => $idQuestion]);
+
+            $this->pdo->prepare('DELETE FROM question WHERE id_question = :id')
+                    ->execute(['id' => $idQuestion]);
+
+            $this->pdo->prepare(
+                'UPDATE question SET index_question = index_question - 1
+                WHERE id_quiz = :id_quiz AND index_question > :idx'
+            )->execute(['id_quiz' => $idQuiz, 'idx' => (int) $index]);
+
+            $this->pdo->commit();
+        } catch (PDOException $e) {
+            $this->pdo->rollBack();
+            throw $e;
+        }
+    }
 }
