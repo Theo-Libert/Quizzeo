@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/fonctions.php';
+require_once __DIR__ . '/commun.php';
 
 if($_SERVER['REQUEST_METHOD'] === 'POST') {
     $erreur = [];
@@ -10,8 +10,8 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreur['nom'] = "Le nom doit contenir entre 2 et 50 caractères";
     }
     $prenom = trim($_POST['prenom']);
-    $longueur = strlen($prenom);
-    if($longueur < 3 || $longueur > 50) {
+    $longueur = mb_strlen($prenom);
+    if($longueur !== 0 && ($longueur < 3 || $longueur > 50)) {
        $erreur['prenom'] = "Le prénom doit contenir entre 3 et 50 caractères";
     }
     $email = trim($_POST['email']);
@@ -35,27 +35,35 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreur['captcha'] = "Le code de vérification est incorrect";
     }
     unset($_SESSION['captcha']);
-    if(count($erreur) === 0){
-        $mdp = password_hash($mdp, PASSWORD_BCRYPT);
-        $newuser = match($role){
-            'ecole' => "ecole",
-            'entreprise' => "entreprise",
-            'user' => "user",
-            default => throw new ValueError('Type de compte invalide')
-        };
-        try{
+    if (empty($erreur)) {
+        try {
             $pdo = Database::getConnexion();
-            $stmt = $pdo->prepare('INSERT INTO users (nom, prenom, email, role) VALUES (:nom, :prenom, :email, :role)');
-            $stmt->execute([
-                'nom' => $nom,
-                'prenom' => $prenom,
-                'email' => $email,
-                'role' => $newuser
-            ]);
-            header('Location: ../index.php');
-            exit();
-        }
-        catch (PDOException $e){
+            $stmt = $pdo->prepare('SELECT * FROM utilisateur WHERE mail = :mail');
+            $stmt->execute(['mail' => $email]);
+            $verifmail = $stmt->fetch();
+            if ($verifmail !== false) {
+                $erreur['email'] = "Compte déjà créé";
+            } 
+            else {
+                $id = uniqid('u_', true); 
+                $pdo = Database::getConnexion();
+                $stmt = $pdo->prepare(
+                    'INSERT INTO utilisateur (id_utilisateur, mail, prenom, nom, mdp, role, compte_actif, date_creation_utilisateur, last_activity)
+                    VALUES (:id, :mail, :prenom, :nom, :mdp, :role, 1, NOW(), NOW())'
+                );
+                $stmt->execute([
+                    'id'     => $id,
+                    'mail'   => $email,
+                    'prenom' => $prenom,
+                    'nom'    => $nom,
+                    'mdp'    => password_hash($mdp, PASSWORD_DEFAULT),
+                    'role'   => $role,
+                ]);
+                header('Location: login.php');
+                exit;
+            }
+        } 
+        catch (PDOException $e) {
             error_log($e->getMessage());
             $erreur['insertion'] = "Une erreur est survenue lors de l'insertion";
         }
