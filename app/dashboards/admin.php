@@ -81,7 +81,7 @@ $listeQuiz = getAllQuiz($pdo);
                                 <form method="POST">
                                     <input type="hidden" name="action" value="quiz">
                                     <input type="hidden" name="id" value="<?= e($quiz['id_quiz']) ?>">
-                                    <input type="submit" class="btn" value="<?= $quiz['quiz_actif'] ? 'Désactiver' : 'Activer' ?>">
+                                    <input type="submit" class="btn" value="<?= e($quiz['quiz_actif']) ? 'Désactiver' : 'Activer' ?>">
                                 </form>
                             </td>
                         </tr>
