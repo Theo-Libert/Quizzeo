@@ -17,7 +17,7 @@ $mesQuiz = getMesQuiz($pdo, $_SESSION['utilisateur']['id']);
                     <p class="alerte-rouge">Désactivé par l'administrateur</p>
                 <?php endif; ?>
 
-                <button type="button" class="btn-copy" data-lien="quiz/jouer.php?id=<?= $quiz['id_quiz'] ?>">
+                <button type="button" class="btn-copy" data-lien="quiz/jouer.php?id=<?= e($quiz['id_quiz']) ?>">
                     Copier le lien d'accès
                 </button>
 
