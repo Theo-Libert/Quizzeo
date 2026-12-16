@@ -33,6 +33,26 @@ class Entreprise {
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
     public function getPourcentagesReponses($id_quiz) {
+       $sql = "SELECT question.id_question, question.titre_question, r.titre_reponse,
+                       COUNT(repondre.id_utilisateur) AS nb_choix,
+                       (SELECT COUNT(*) FROM repondre rep1 
+                        INNER JOIN reponse r2 ON rep1.id_reponse = r2.id_reponse 
+                        WHERE r2.id_question = question.id_question) AS total_question
+                FROM question
+                INNER JOIN reponse r ON question.id_question = r.id_question
+                LEFT JOIN repondre ON r.id_reponse = repondre.id_reponse
+                WHERE question.id_quiz = :id_quiz AND r.type_reponse = 0
+                GROUP BY question.id_question, question.titre_question, r.id_reponse, r.titre_reponse";
         
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['id_quiz' => $id_quiz]);
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        foreach ($rows as &$row) {
+            $row['pourcentage'] = ($row['total_question'] > 0) 
+                ? round(($row['nb_choix'] / $row['total_question']) * 100, 1) 
+                : 0;
+        }
+        return $rows; 
     }
 }
