@@ -1,6 +1,3 @@
 <?php
 
-class Entreprise extends Utilisateur
-{
-    public function quizAvecPoints(): bool { return false; }
-}
+class Entreprise extends Utilisateur{}
