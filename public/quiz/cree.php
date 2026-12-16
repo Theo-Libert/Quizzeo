@@ -10,7 +10,7 @@ require_once __DIR__ . '/../../app/templates/header.php';
 
 <form method="POST">
     <label for="titre_quiz">Titre du quiz</label>
-    <input type="text" id="titre_quiz" name="titre_quiz" value="<?= e($old['nom'] ?? '') ?>" required>
+    <input type="text" id="titre_quiz" name="titre_quiz" value="<?= e($old['titre_quiz'] ?? '') ?>" required>
     <?php if(isset($erreur['titre_quiz'])): ?>
         <p class="erreur"><?= $erreur['titre_quiz'] ?></p>
     <?php endif; ?>
