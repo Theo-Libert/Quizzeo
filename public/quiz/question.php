@@ -25,11 +25,11 @@ require_once __DIR__ . '/../../app/templates/header.php';
                     Utiliser cette réponse
                 </label>
 
-                <label for="titre_<?= $i ?>">Texte</label>
+                <label for="titre_<?= $i ?>">Contenu de la réponse</label>
                 <input type="text" id="titre_<?= $i ?>" name="reponse[<?= $i ?>][titre]"
                        maxlength="255" value="<?= e($l['titre']) ?>">
 
-                <label for="type_<?= $i ?>">Type</label>
+                <label for="type_<?= $i ?>">Type de réponse</label>
                 <select id="type_<?= $i ?>" name="reponse[<?= $i ?>][type]">
                     <option value="<?= ReponseRepository::TYPE_CHOIX ?>"
                         <?= $l['type'] === ReponseRepository::TYPE_CHOIX ? 'selected' : '' ?>>Case à cocher</option>

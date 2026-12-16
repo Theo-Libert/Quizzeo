@@ -58,6 +58,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if (count($erreur) === 0) {
         $nbBonnes = count(array_filter($reponses, fn($r) => $r['bonne']));
+        if(count($reponses === 1)){
+            $erreur['global'] = 'Une question doit avoir au moins deux réponses.';
+        }
         if (count($reponses) > 0 && $nbBonnes === 0) {
             $erreur['global'] = 'Cochez au moins une bonne réponse.';
         }

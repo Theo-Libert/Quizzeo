@@ -20,7 +20,7 @@ require_once __DIR__ . '/../../app/templates/header.php';
                     <form method="POST" onsubmit="return confirm('Supprimer cette question et ses réponses ?');">
                         <input type="hidden" name="action" value="supprimer">
                         <input type="hidden" name="id_question" value="<?= $question->getId() ?>">
-                        <button type="submit">Retirer</button>
+                        <button type="submit">Supprimer la question</button>
                     </form>
                 </li>
             <?php endforeach; ?>
