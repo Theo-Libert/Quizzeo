@@ -20,9 +20,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     if (count($erreur) === 0) {
         try {
-            $pdo = Database::getConnexion();
-            $id = uniqid('q_', true); 
-            $pdo = Database::getConnexion();
             $quizRepository = new QuizRepository(Database::getConnexion());
             $idQuiz = $quizRepository->creer($titreQuiz, $utilisateur['id']);
             header('Location: modifier.php?id=' . urlencode($idQuiz));
