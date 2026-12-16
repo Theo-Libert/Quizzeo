@@ -7,7 +7,7 @@ $mesQuiz = $ecoleObjet->getMesQuiz($_SESSION['id_utilisateur']);
 
 <main class="dashboard-container">
     <div class="dashboard-header">
-        <h1>Espace École - Mes Évaluations</h1>
+        <h1>Espace École |Q-U\I/Z\Z/E-O| Mes Évaluations</h1>
         <a href="quiz/cree.php" class="btn btn-primary">+ Nouveau Quiz</a>
     </div>
 
