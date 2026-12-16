@@ -36,22 +36,4 @@ class Utilisateur
             (bool) $ligne['compte_actif'],
         );
     }
-
-    //Connexion d'un utilisateur -> vérifie si le mail et le mot de passe sont corrects et si le compte est actif
-    public static function connecter(string $mail, string $mdp): ?Utilisateur
-    {
-        $pdo = Database::getConnexion();
-        $stmt = $pdo->prepare('SELECT * FROM utilisateur WHERE mail = :mail');
-        $stmt->execute(['mail' => $mail]);
-        $ligne = $stmt->fetch();
-
-        if (!$ligne || !password_verify($mdp, $ligne['mdp']) || !$ligne['compte_actif']) {
-            return null;
-        }
-
-        $stmt = $pdo->prepare('UPDATE utilisateur SET last_activity = NOW() WHERE id_utilisateur = :id');
-        $stmt->execute(['id' => $ligne['id_utilisateur']]);
-
-        return self::depuisLigne($ligne);
-    }
 }

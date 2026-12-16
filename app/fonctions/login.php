@@ -21,16 +21,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     unset($_SESSION['captcha']);
     if (count($erreur) === 0) {
     try {
-        $utilisateur = Utilisateur::connecter($email, $mdp);
+        $pdo = Database::getConnexion();
+        $stmt = $pdo->prepare('SELECT * FROM utilisateur WHERE mail = :mail');
+        $stmt->execute(['mail' => $email]);
+        $utilisateur = $stmt->fetch();
 
-        if ($utilisateur === null) {
+        if (
+            $utilisateur === false
+            || !password_verify($mdp, $utilisateur['mdp'])
+            || !$utilisateur['compte_actif']
+        ) {
             $erreur['connexion'] = "Email ou mot de passe incorrect, ou compte désactivé";
         } else {
+            $stmt = $pdo->prepare('UPDATE utilisateur SET last_activity = NOW() WHERE id_utilisateur = :id');
+            $stmt->execute(['id' => $utilisateur['id_utilisateur']]);
+
             session_regenerate_id(true);
             $_SESSION['utilisateur'] = [
-                'id'   => $utilisateur->getId(),
-                'nom'  => $utilisateur->getNom(),
-                'role' => $utilisateur->getRole(),
+                'id'   => $utilisateur['id_utilisateur'],
+                'nom'  => $utilisateur['nom'],
+                'role' => $utilisateur['role'],
             ];
             header('Location: ../dashboard.php');
             exit;
