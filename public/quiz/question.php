@@ -28,14 +28,15 @@ require_once __DIR__ . '/../../app/templates/header.php';
                 <label for="titre_<?= $i ?>">Contenu de la réponse</label>
                 <input type="text" id="titre_<?= $i ?>" name="reponse[<?= $i ?>][titre]"
                        maxlength="255" value="<?= e($l['titre']) ?>">
-
-                <label for="type_<?= $i ?>">Type de réponse</label>
-                <select id="type_<?= $i ?>" name="reponse[<?= $i ?>][type]">
-                    <option value="<?= ReponseRepository::TYPE_CHOIX ?>"
-                        <?= $l['type'] === ReponseRepository::TYPE_CHOIX ? 'selected' : '' ?>>Case à cocher</option>
-                    <option value="<?= ReponseRepository::TYPE_LIBRE ?>"
-                        <?= $l['type'] === ReponseRepository::TYPE_LIBRE ? 'selected' : '' ?>>Réponse libre</option>
-                </select>
+                <?php if($utilisateur['role'] === 'entreprise'): ?>
+                    <label for="type_<?= $i ?>">Type de réponse</label>
+                    <select id="type_<?= $i ?>" name="reponse[<?= $i ?>][type]">
+                        <option value="<?= ReponseRepository::TYPE_CHOIX ?>"
+                            <?= $l['type'] === ReponseRepository::TYPE_CHOIX ? 'selected' : '' ?>>Case à cocher</option>
+                        <option value="<?= ReponseRepository::TYPE_LIBRE ?>"
+                            <?= $l['type'] === ReponseRepository::TYPE_LIBRE ? 'selected' : '' ?>>Réponse libre</option>
+                    </select>
+                <?php endif; ?>
 
                 <label>
                     <input type="checkbox" name="reponse[<?= $i ?>][bonne]" value="1"
