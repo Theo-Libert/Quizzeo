@@ -22,3 +22,16 @@ function ValiderQuiz($quiz): array
 
     return $erreur;
 }
+
+function getReponses(PDO $pdo, int $id_question): array
+{
+    $stmt = $pdo->prepare(
+        'SELECT id_reponse, titre_reponse, type_reponse
+         FROM reponse
+         WHERE id_question = :id_question
+         ORDER BY index_reponse'
+    );
+    $stmt->execute(['id_question' => $id_question]);
+
+    return $stmt->fetchAll();
+}
