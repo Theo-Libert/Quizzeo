@@ -1,5 +1,4 @@
 <?php
-require_once __DIR__ . '/commun.php';
 $utilisateur = $_SESSION['utilisateur'] ?? null;
 
 if($utilisateur === null) {
