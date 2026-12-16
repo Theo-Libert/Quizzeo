@@ -31,42 +31,42 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Script `schema.sql` dans le dépôt                                     | Théo                 | ✅   |
 | Créer les tables dans phpMyAdmin avec `schema.sql`                    | Théo, Hugo, Aurélien |      |
 | Fichier de connexion à la base (sans vrai mot de passe)               | Aurélien             | ✅   |
-| Compte admin (mot de passe haché) + comptes de test par rôle          | Théo                     | ✅     |
+| Compte admin (mot de passe haché) + comptes de test par rôle          | Théo                 | ✅   |
 
 ### 1. Créer et partager un quiz
 
-| Tâche                                                                                                                                                           | Qui      | Fait |
-| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---- |
-| Formulaires d'inscription et de connexion (HTML de base)                                                                                                        | Hugo     | ✅   |
-| Page « Jouer » : champ pour rejoindre un quiz avec son lien ou son id                                                                                           | Aurélien | ✅   |
-| Inscription d'une école (`register.php`) : vérifier mot de passe = confirmation et email libre, hacher le mot de passe, enregistrer en base avec le rôle choisi | Hugo     | ✅     |
-| Inscription d'une école (`register.php`) : vérifier mot de passe = confirmation et email libre, hacher le mot de passe, enregistrer en base avec le rôle choisi | Hugo     | ✅     |
-| Captcha à l'inscription et à la connexion                                                                                                                       | Hugo     | ✅   |
-| Connexion (`login.php`) : vérifier le captcha, l'email et le mot de passe, ouvrir la session, rediriger selon le rôle                                           | Hugo, Aurélien         |      |
-| Pages protégées : connexion obligatoire sur tout le site, déconnexion                                                                                           | Théo         |      |
-| Dashboard école : liste de ses quiz et bouton « Nouveau quiz »                                                                                                  |          |      |
-| Créer un quiz en brouillon et le rouvrir (`cree.php`) : titre, catégorie facultative, état « en cours d'écriture », id non devinable                            |          |      |
-| Ajouter une question : QCM, points, bonne réponse, liste des questions déjà créées                                                                              | Hugo         |      |
-| Lancer le quiz (état « lancé ») et générer le lien de participation                                                                                             |          |      |
+| Tâche                                                                                                                                                           | Qui            | Fait |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ---- |
+| Formulaires d'inscription et de connexion (HTML de base)                                                                                                        | Hugo           | ✅   |
+| Page « Jouer » : champ pour rejoindre un quiz avec son lien ou son id                                                                                           | Aurélien       | ✅   |
+| Inscription d'une école (`register.php`) : vérifier mot de passe = confirmation et email libre, hacher le mot de passe, enregistrer en base avec le rôle choisi | Hugo           | ✅   |
+| Inscription d'une école (`register.php`) : vérifier mot de passe = confirmation et email libre, hacher le mot de passe, enregistrer en base avec le rôle choisi | Hugo           | ✅   |
+| Captcha à l'inscription et à la connexion                                                                                                                       | Hugo           | ✅   |
+| Connexion (`login.php`) : vérifier le captcha, l'email et le mot de passe, ouvrir la session, rediriger selon le rôle                                           | Hugo, Aurélien |      |
+| Pages protégées : connexion obligatoire sur tout le site, déconnexion                                                                                           | Théo           |      |
+| Dashboard école : liste de ses quiz et bouton « Nouveau quiz »                                                                                                  |                |      |
+| Créer un quiz en brouillon et le rouvrir (`cree.php`) : titre, catégorie facultative, état « en cours d'écriture », id non devinable                            |                |      |
+| Ajouter une question : QCM, points, bonne réponse, liste des questions déjà créées                                                                              | Hugo           |      |
+| Lancer le quiz (état « lancé ») et générer le lien de participation                                                                                             |                |      |
 
 ### 2. Répondre et consulter les résultats
 
-| Tâche                                                                                                            | Qui | Fait |
-| ---------------------------------------------------------------------------------------------------------------- | --- | ---- |
-| Compte utilisateur simple : inscription et connexion, et retour au quiz après la connexion si on vient d'un lien |     |      |
-| Ouvrir le lien (`jouer.php`), répondre et enregistrer les réponses                                               |     |      |
-| Dashboard utilisateur : liste des quiz déjà répondus                                                             |     |      |
-| Dashboard école : état de chaque quiz et nombre de réponses                                                      |     |      |
-| Clôturer un quiz (état « terminé ») et voir les noms avec les notes                                              |     |      |
+| Tâche                                                                                                            | Qui      | Fait |
+| ---------------------------------------------------------------------------------------------------------------- | -------- | ---- |
+| Compte utilisateur simple : inscription et connexion, et retour au quiz après la connexion si on vient d'un lien |          |      |
+| Ouvrir le lien (`jouer.php`), répondre et enregistrer les réponses                                               |          |      |
+| Dashboard utilisateur : liste des quiz déjà répondus                                                             | Aurélien |      |
+| Dashboard école : état de chaque quiz et nombre de réponses                                                      | Aurélien |      |
+| Clôturer un quiz (état « terminé ») et voir les noms avec les notes                                              | Aurélien |      |
 
 ### 3. Compléter les autres fonctionnalités
 
-| Tâche                                                                                                                                 | Qui | Fait |
-| ------------------------------------------------------------------------------------------------------------------------------------- | --- | ---- |
-| Profil utilisateur : modifier nom, prénom, email, mot de passe                                                                        |     |      |
-| Entreprise : dashboard, créer un questionnaire QCM (sans points), voir les noms et le pourcentage par réponse                         | Aurélien    |      |
-| Admin : listes des utilisateurs et des quiz avec leur statut, activer / désactiver comptes et quiz                                    |     |      |
-| Compte désactivé : message de rejet à la connexion. Quiz désactivé : visible par son propriétaire, indisponible pour les utilisateurs | Hugo    |      |
+| Tâche                                                                                                                                 | Qui      | Fait |
+| ------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---- |
+| Profil utilisateur : modifier nom, prénom, email, mot de passe                                                                        | Aurélien |      |
+| Entreprise : dashboard, créer un questionnaire QCM (sans points), voir les noms et le pourcentage par réponse                         | Aurélien |      |
+| Admin : listes des utilisateurs et des quiz avec leur statut, activer / désactiver comptes et quiz                                    | Aurélien |      |
+| Compte désactivé : message de rejet à la connexion. Quiz désactivé : visible par son propriétaire, indisponible pour les utilisateurs | Hugo     |      |
 
 ### Tout au long du projet
 
@@ -91,11 +91,11 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 
 ## Nos idées
 
-| Idée                                                                                 | Qui  | Fait |
-| ------------------------------------------------------------------------------------ | ---- | ---- |
-| Regarder l'arborescence des fichiers et la remettre au propre                        | Théo | ✅   |
-| Héberger le site sur un LXC Proxmox avec un tunnel Cloudflare | Théo     | ✅     |
-| Si un compte type utilisateur simple est sélectionné, prénom obligatoire                                                              | Hugo         |       |
+| Idée                                                                     | Qui  | Fait |
+| ------------------------------------------------------------------------ | ---- | ---- |
+| Regarder l'arborescence des fichiers et la remettre au propre            | Théo | ✅   |
+| Héberger le site sur un LXC Proxmox avec un tunnel Cloudflare            | Théo | ✅   |
+| Si un compte type utilisateur simple est sélectionné, prénom obligatoire | Hugo |      |
 
 ## À demander
 
