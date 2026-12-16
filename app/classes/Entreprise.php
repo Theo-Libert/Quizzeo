@@ -20,4 +20,19 @@ class Entreprise {
         $stmt->execute(['id_entreprise' => $id_entreprise]);
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
+    
+    public function getParticipants($id_quiz) {
+        $sql = "SELECT DISTINCT utilisateur.nom, utilisateur.prenom
+        FROM repondre
+        INNER JOIN utilisateur ON repondre.id_utilisateur = utilisateur.id_utilisateur
+        INNER JOIN reponse ON repondre.id_reponse = reponse.id_reponse
+        INNER JOIN question ON reponse.id_question = question.id_question
+        WHERE question.id_quiz = :id_quiz";
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute(['id_quiz' => $id_quiz]);
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    }
+    public function getPourcentagesReponses($id_quiz) {
+        
+    }
 }
