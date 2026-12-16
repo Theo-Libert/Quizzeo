@@ -1,9 +1,9 @@
 <?php
-if (isset($_GET['action'], $_GET['id'])) {
-    if ($_GET['action'] === 'user') {
-        toggleStatutUtilisateur($pdo, $_GET['id']);
-    } elseif ($_GET['action'] === 'quiz') {
-        toggleStatutQuiz($pdo, $_GET['id']);
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['id'])){
+    if ($_POST['action'] === 'user') {
+        toggleStatutUtilisateur($pdo, $_POST['id']);
+    } elseif ($_POST['action'] === 'quiz') {
+        toggleStatutQuiz($pdo, $_POST['id']);
     }
     echo '<script>window.location.href = "dashboard.php";</script>'; 
     exit;
