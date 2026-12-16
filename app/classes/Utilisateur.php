@@ -36,16 +36,6 @@ class Utilisateur
             (bool) $ligne['compte_actif'],
         );
     }
-    //Recherche d'un utilisateur pour son mail -> vérifier si l'email est déjà utilisé (inscription)
-    public static function trouverParMail(string $mail): ?Utilisateur
-    {
-        $pdo = Database::getConnexion();
-        $stmt = $pdo->prepare('SELECT * FROM utilisateur WHERE mail = :mail');
-        $stmt->execute(['mail' => $mail]);
-        $ligne = $stmt->fetch();
-
-        return $ligne ? self::depuisLigne($ligne) : null;
-    }
     //Créer un nouvel utilisateur avec un prepare pour éviter les injections, fais un hash du mdp et créer un id unique
     public static function creer(string $nom, ?string $prenom, string $mail, string $mdp, string $role): Utilisateur
     {

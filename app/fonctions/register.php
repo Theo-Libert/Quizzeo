@@ -37,7 +37,11 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
     unset($_SESSION['captcha']);
     if (count($erreur) === 0) {
         try {
-            if (Utilisateur::trouverParMail($email) !== null) {
+            $pdo = Database::getConnexion();
+            $stmt = $pdo->prepare('SELECT * FROM utilisateur WHERE mail = :mail');
+            $stmt->execute(['mail' => $email]);
+            $verifmail = $stmt->fetch();
+            if ($verifmail !== null) {
                 $erreur['email'] = "Compte déjà créé";
             } else {
                 Utilisateur::creer($nom, $prenom, $email, $mdp, $role);
