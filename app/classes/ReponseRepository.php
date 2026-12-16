@@ -7,7 +7,6 @@ class ReponseRepository
 
     public function __construct(private PDO $pdo) {}
 
-    /** Retourne les réponses indexées par leur index (1 à 8). */
     public function listerParQuestion(int $idQuestion): array
     {
         $stmt = $this->pdo->prepare(
@@ -22,7 +21,6 @@ class ReponseRepository
         return $res;
     }
 
-    /** Remplace toutes les réponses de la question par celles données. */
     public function remplacer(int $idQuestion, array $reponses): void
     {
         $this->pdo->beginTransaction();
