@@ -1,5 +1,5 @@
 <?php
-$mesParticipant = getQuizRepondus($pdo, $_SESSION['id_utilisateur']);
+$mesParticipant = getQuizRepondus($pdo, $_SESSION['utilisateur']['id']);
 ?>
 
 <main>

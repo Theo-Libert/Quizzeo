@@ -2,21 +2,21 @@
 ini_set('display_errors', 1);
 error_reporting(E_ALL);
 
-session_start();
+$base = '';
 
-require_once __DIR__ . '/../app/classes/Database.php';
+require_once __DIR__ . '/../app/fonctions/commun.php';
 require_once __DIR__ . '/../app/fonctions/dashboard.php';
 
 $pdo = Database::getConnexion();
 
-if (!isset($_SESSION['id_utilisateur']) || !isset($_SESSION['role'])) {
+if (!isset($_SESSION['utilisateur'])) {
     header('Location: compte/login.php');
     exit();
 }
 
 require_once __DIR__ . '/../app/templates/header.php';
 
-switch ($_SESSION['role']) {
+switch ($_SESSION['utilisateur']['role']) {
     case 'admin':
         require_once __DIR__ . '/../app/dashboards/admin.php';
         break;

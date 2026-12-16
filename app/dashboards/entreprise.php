@@ -1,5 +1,5 @@
 <?php
-$mesQuiz = getMesQuiz($pdo, $_SESSION['id_utilisateur']);
+$mesQuiz = getMesQuiz($pdo, $_SESSION['utilisateur']['id']);
 ?>
 <main class="dashboard-container">
     <div class="dashboard-header">
