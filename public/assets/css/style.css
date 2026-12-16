@@ -68,3 +68,129 @@ footer {
   background-color: rgb(250, 204, 204);
   border-radius: 8px;
 }
+
+/* Partie IA Dash board */
+main,
+.dashboard-container {
+  max-width: 1000px;
+  margin: 40px auto 60px auto;
+  padding: 0 20px;
+  position: relative;
+}
+
+.dashboard-header h1 {
+  font-size: 22px;
+  font-weight: bold;
+  margin: 0 0 15px 10px;
+  color: #111111;
+}
+
+.dashboard-header .btn {
+  position: absolute;
+  bottom: -25px;
+  right: 10px;
+  background-color: #f8cecc;
+  color: #111111;
+  padding: 18px 28px;
+  border-radius: 18px;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: normal;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.historique,
+.quiz-grid {
+  background-color: #b5add2;
+  border: 18px solid #707070;
+  border-radius: 45px;
+  padding: 30px;
+  min-height: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.historique h2 {
+  margin-top: 0;
+  font-size: 18px;
+  color: #111111;
+}
+
+.historique table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #111111;
+}
+
+.historique th {
+  border-top: 2px solid #222222;
+  border-bottom: 2px solid #222222;
+  padding: 12px 15px;
+  text-align: left;
+  font-weight: normal;
+  font-size: 16px;
+}
+
+.historique td {
+  padding: 14px 15px;
+  vertical-align: middle;
+}
+
+.historique th:not(:last-child),
+.historique td:not(:last-child) {
+  border-right: 2px solid #222222;
+}
+
+.quiz-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 15px 10px;
+  border-bottom: 2px solid #222222;
+  color: #111111;
+}
+
+.quiz-card h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: normal;
+  min-width: 180px;
+}
+
+.quiz-card p {
+  margin: 0;
+}
+
+.quiz-card h3,
+.quiz-card ul {
+  width: 100%;
+  margin: 5px 0 0 0;
+}
+
+.btn-copy,
+.quiz-card .btn {
+  background-color: #f8cecc;
+  color: #111111;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: none;
+  text-decoration: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.btn-copy:hover,
+.dashboard-header .btn:hover {
+  background-color: #f3b8b5;
+}
+
+.alerte-rouge {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 4px 10px;
+  border-radius: 8px;
+}
