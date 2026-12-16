@@ -25,4 +25,3 @@
         </header>
     </div>
     <script src="<?= $base ?>assets/js/menu-login-script.js"></script>
-    <main>
