@@ -5,11 +5,10 @@ require_once __DIR__ . '/../../app/fonctions/login.php';
 $a = random_int(1, 9);
 $b = random_int(1, 9);
 $_SESSION['captcha'] = $a + $b;
-
-require_once __DIR__ . '/../../app/templates/header.php';
 ?>
 
 <?php require_once __DIR__ . '/../../app/templates/header.php'; ?>
+<main>
 <form action="login.php" method="post">
     <label for="email">Email :</label>
     <input type="email" id="email" name="email" value="<?= e($email) ?>" required><br>
@@ -35,4 +34,5 @@ require_once __DIR__ . '/../../app/templates/header.php';
     <button type="submit">Se connecter</button>
 </form>
 <p>Vous n'avez pas de compte ? <a href="register.php">Inscrivez-vous ici.</a>.</p>
+</main>
 <?php require_once __DIR__ . '/../../app/templates/footer.php'; ?>

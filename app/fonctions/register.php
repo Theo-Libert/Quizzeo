@@ -10,7 +10,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreur['nom'] = "Le nom doit contenir entre 2 et 50 caractères";
     }
     $prenom = trim($_POST['prenom']);
-    $longueur = strlen($prenom);
+    $longueur = mb_strlen($prenom);
     if($longueur !== 0 && ($longueur < 3 || $longueur > 50)) {
        $erreur['prenom'] = "Le prénom doit contenir entre 3 et 50 caractères";
     }
@@ -35,12 +35,30 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreur['captcha'] = "Le code de vérification est incorrect";
     }
     unset($_SESSION['captcha']);
-    if (count($erreur) === 0) {
+    if (empty($erreur)) {
         try {
-            if (Utilisateur::trouverParMail($email) !== null) {
+            $pdo = Database::getConnexion();
+            $stmt = $pdo->prepare('SELECT * FROM utilisateur WHERE mail = :mail');
+            $stmt->execute(['mail' => $email]);
+            $verifmail = $stmt->fetch();
+            if ($verifmail !== false) {
                 $erreur['email'] = "Compte déjà créé";
-            } else {
-                Utilisateur::creer($nom, $prenom, $email, $mdp, $role);
+            } 
+            else {
+                $id = uniqid('u_', true); 
+                $pdo = Database::getConnexion();
+                $stmt = $pdo->prepare(
+                    'INSERT INTO utilisateur (id_utilisateur, mail, prenom, nom, mdp, role, compte_actif, date_creation_utilisateur, last_activity)
+                    VALUES (:id, :mail, :prenom, :nom, :mdp, :role, 1, NOW(), NOW())'
+                );
+                $stmt->execute([
+                    'id'     => $id,
+                    'mail'   => $email,
+                    'prenom' => $prenom,
+                    'nom'    => $nom,
+                    'mdp'    => password_hash($mdp, PASSWORD_DEFAULT),
+                    'role'   => $role,
+                ]);
                 header('Location: login.php');
                 exit;
             }

@@ -6,6 +6,7 @@ $b = random_int(1, 9);
 $_SESSION['captcha'] = $a + $b;
 require_once __DIR__ . '/../../app/templates/header.php';
 ?>
+<main>
 <form method="post">
     <label for="nom">Nom :</label>
     <input type="text" id="nom" name="nom" value="<?= e($old['nom'] ?? '') ?>" required minlength="2" maxlength="50"><br>
@@ -61,4 +62,5 @@ require_once __DIR__ . '/../../app/templates/header.php';
 
 </form>
 <p>Vous avez déjà un compte ? <a href="login.php">Connectez-vous ici.</a></p>
+</main>
 <?php require_once __DIR__ . '/../../app/templates/footer.php'; ?>

@@ -2,6 +2,7 @@
 $base = '../';
 require_once __DIR__ . '/../../app/templates/header.php';
 ?>
+<main>
 
 <!-- Code HTML -->
 <h1>Jouer</h1>
@@ -10,6 +11,7 @@ require_once __DIR__ . '/../../app/templates/header.php';
     <button>Rejoindre</button>
 </form>
 <script src="<?= $base ?>assets/js/lien-quizz.js"></script>
+</main>
 <?php
 
 require_once __DIR__ . '/../../app/templates/footer.php';
