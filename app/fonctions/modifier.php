@@ -3,10 +3,6 @@ const MAX_QUESTIONS = 50;
 
 $utilisateur = $_SESSION['utilisateur'] ?? null;
 
-if ($utilisateur === null) {
-    header('Location: ../compte/login.php');
-    exit;
-}
 if ($utilisateur['role'] !== 'ecole' && $utilisateur['role'] !== 'entreprise') {
     header('Location: ../index.php');
     exit;
