@@ -27,11 +27,8 @@ class QuestionRepository
         return $questions;
     }
 
-    public function compter(string $idQuiz): int
-    {
-        $stmt = $this->pdo->prepare('SELECT COUNT(*) FROM question WHERE id_quiz = :id_quiz');
-        $stmt->execute(['id_quiz' => $idQuiz]);
-        return (int) $stmt->fetchColumn();
+    public function compter(string $idQuiz): int{
+        return count($this->listerParQuiz($idQuiz));
     }
 
     public function ajouter(string $idQuiz, string $titre, int $points): void
