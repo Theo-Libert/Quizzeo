@@ -66,6 +66,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (count($reponses) > 0 && $nbBonnes === 0) {
             $erreur['global'] = 'Cochez au moins une bonne réponse.';
         }
+        if(nblibres > 1){
+            $erreur['global'] = 'Une question ne peut pas avoir plusieurs réponses libres.';
+        }
     }
 
     if (count($erreur) === 0) {
