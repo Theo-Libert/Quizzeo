@@ -23,15 +23,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo = Database::getConnexion();
             $id = uniqid('q_', true); 
             $pdo = Database::getConnexion();
-            $stmt = $pdo->prepare(
-                'INSERT INTO quiz (id_quiz, titre_quiz, quiz_actif, etat_quiz, date_creation_quiz, id_utilisateur)
-                VALUES (:id_quiz, :titre_quiz, 1, \'en_ecriture\', NOW(), :id_utilisateur)'
-            );
-            $stmt->execute([
-                'id_quiz'        => $id,
-                'titre_quiz'     => $titreQuiz,
-                'id_utilisateur' => $utilisateur['id'],
-            ]);
+            $quizRepository = new QuizRepository(Database::getConnexion());
+            $idQuiz = $quizRepository->creer($titreQuiz, $utilisateur['id']);
+            header('Location: modifier.php?id=' . urlencode($idQuiz));
+            exit;
             header('Location: modifier.php');
             exit;
         } 
