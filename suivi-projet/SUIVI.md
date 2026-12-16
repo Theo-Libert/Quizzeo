@@ -29,7 +29,7 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Changements du schéma appliqués dans Looping                          | Théo, Hugo           | ✅   |
 | Captures E/A et MLD dans le dépôt                                     | Théo                 | ✅   |
 | Script `schema.sql` dans le dépôt                                     | Théo                 | ✅   |
-| Créer les tables dans phpMyAdmin avec `schema.sql`                    | Théo, Hugo, Aurélien | ✅     |
+| Créer les tables dans phpMyAdmin avec `schema.sql`                    | Théo, Hugo, Aurélien | ✅   |
 | Fichier de connexion à la base (sans vrai mot de passe)               | Aurélien             | ✅   |
 | Compte admin (mot de passe haché) + comptes de test par rôle          | Théo                 | ✅   |
 
@@ -42,7 +42,7 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Inscription d'une école (`register.php`) : vérifier mot de passe = confirmation et email libre, hacher le mot de passe, enregistrer en base avec le rôle choisi | Hugo           | ✅   |
 | Inscription d'une école (`register.php`) : vérifier mot de passe = confirmation et email libre, hacher le mot de passe, enregistrer en base avec le rôle choisi | Hugo           | ✅   |
 | Captcha à l'inscription et à la connexion                                                                                                                       | Hugo           | ✅   |
-| Connexion (`login.php`) : vérifier le captcha, l'email et le mot de passe, ouvrir la session, rediriger selon le rôle                                           | Hugo, Aurélien | ✅     |
+| Connexion (`login.php`) : vérifier le captcha, l'email et le mot de passe, ouvrir la session, rediriger selon le rôle                                           | Hugo, Aurélien | ✅   |
 | Pages protégées : connexion obligatoire sur tout le site, déconnexion                                                                                           | Théo           |      |
 | Dashboard école : liste de ses quiz et bouton « Nouveau quiz »                                                                                                  |                |      |
 | Créer un quiz en brouillon et le rouvrir (`cree.php`) : titre, catégorie facultative, état « en cours d'écriture », id non devinable                            |                |      |
@@ -55,18 +55,18 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | ---------------------------------------------------------------------------------------------------------------- | -------- | ---- |
 | Compte utilisateur simple : inscription et connexion, et retour au quiz après la connexion si on vient d'un lien |          |      |
 | Ouvrir le lien (`jouer.php`), répondre et enregistrer les réponses                                               |          |      |
-| Dashboard utilisateur : liste des quiz déjà répondus                                                             | Aurélien | ✅     |
-| Dashboard école : état de chaque quiz et nombre de réponses                                                      | Aurélien | ✅     |
-| Clôturer un quiz (état « terminé ») et voir les noms avec les notes                                              | Aurélien | ✅     |
+| Dashboard utilisateur : liste des quiz déjà répondus                                                             | Aurélien | ✅   |
+| Dashboard école : état de chaque quiz et nombre de réponses                                                      | Aurélien | ✅   |
+| Clôturer un quiz (état « terminé ») et voir les noms avec les notes                                              | Aurélien | ✅   |
 
 ### 3. Compléter les autres fonctionnalités
 
-| Tâche                                                                                                                                 | Qui      | Fait |
-| ------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---- |
-| Profil utilisateur : modifier nom, prénom, email, mot de passe                                                                        | Aurélien |      |
-| Entreprise : dashboard, créer un questionnaire QCM (sans points), voir les noms et le pourcentage par réponse                         | Aurélien |      |
-| Admin : listes des utilisateurs et des quiz avec leur statut, activer / désactiver comptes et quiz                                    | Aurélien |      |
-| Compte désactivé : message de rejet à la connexion. Quiz désactivé : visible par son propriétaire, indisponible pour les utilisateurs | Hugo, Aurélien     |      |
+| Tâche                                                                                                                                 | Qui            | Fait |
+| ------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ---- |
+| Profil utilisateur : modifier nom, prénom, email, mot de passe                                                                        | Aurélien       |      |
+| Entreprise : dashboard, créer un questionnaire QCM (sans points), voir les noms et le pourcentage par réponse                         | Aurélien       |      |
+| Admin : listes des utilisateurs et des quiz avec leur statut, activer / désactiver comptes et quiz                                    | Aurélien       |      |
+| Compte désactivé : message de rejet à la connexion. Quiz désactivé : visible par son propriétaire, indisponible pour les utilisateurs | Hugo, Aurélien |      |
 
 ### Tout au long du projet
 
