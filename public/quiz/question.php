@@ -2,8 +2,10 @@
 $base = '../';
 require_once __DIR__ . '/../../app/fonctions/commun.php';
 require_once __DIR__ . '/../../app/classes/ReponseRepository.php';
+require_once __DIR__ . '/../../app/classes/Utilisateur.php';
 require_once __DIR__ . '/../../app/fonctions/question.php';
 require_once __DIR__ . '/../../app/templates/header.php';
+$role->getRole($utilisateur['role']);
 ?>
 <main>
     <p><a href="modifier.php?id=<?= urlencode($quiz->getId()) ?>">&larr; Retour au quiz</a></p>
