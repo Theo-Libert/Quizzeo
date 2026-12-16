@@ -1,11 +1,6 @@
 <?php
 $utilisateur = $_SESSION['utilisateur'] ?? null;
 
-if($utilisateur === null) {
-    header('Location: ../index.php');
-    exit;
-}
-
 if($utilisateur['role'] !== 'ecole' && $utilisateur['role'] !== 'entreprise') {
     header('Location: ../index.php');
     exit;
