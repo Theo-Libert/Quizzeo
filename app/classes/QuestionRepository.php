@@ -15,13 +15,13 @@ class QuestionRepository
         $stmt->execute(['id_quiz' => $idQuiz]);
 
         $questions = [];
-        foreach ($stmt->fetchAll() as $ligneigne) {
+        foreach ($stmt->fetchAll() as $ligne) {
             $questions[] = new Question(
-                (int) $ligneigne['id_question'],
-                $ligneigne['titre_question'],
-                (int) $ligneigne['index_question'],
-                (int) $ligneigne['points'],
-                $ligneigne['id_quiz'],
+                (int) $ligne['id_question'],
+                $ligne['titre_question'],
+                (int) $ligne['index_question'],
+                (int) $ligne['points'],
+                $ligne['id_quiz'],
             );
         }
         return $questions;
