@@ -2,8 +2,8 @@
 
 class ReponseRepository
 {
-    public const TYPE_CHOIX = 1;  // case à cocher
-    public const TYPE_LIBRE = 2;  // réponse libre
+    public const TYPE_CHOIX = 0;  // case à cocher
+    public const TYPE_LIBRE = 1;  // réponse libre
 
     public function __construct(private PDO $pdo) {}
 
