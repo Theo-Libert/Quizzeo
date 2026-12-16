@@ -1,7 +1,7 @@
 <?php 
 class Utilisateur{
     private $pdo;
-    public function __construc($pdo){
+    public function __construct($pdo){
         $this->pdo = $pdo;
     }
     public function getQuizRepondus($id_utilisateur){

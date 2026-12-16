@@ -20,7 +20,7 @@ $mesParticipant = $utilisateurObjet->getQuizRepondus($_SESSION['id_utilisateur']
                 <tr>
                     <th>Titre Quizz</th>
                     <th>Date réponse</th>
-                    <th>Note</th>
+                    <th>Statut</th>
                 </tr>
             </thead>
             <tbody>
