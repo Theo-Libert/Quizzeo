@@ -68,7 +68,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     exit;
 }
 
-// --- Données pour l'affichage ---
 $erreur = $_SESSION['erreurs'] ?? [];
 $old    = $_SESSION['anciennes_valeurs'] ?? [];
 unset($_SESSION['erreurs'], $_SESSION['anciennes_valeurs']);
