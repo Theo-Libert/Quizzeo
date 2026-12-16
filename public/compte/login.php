@@ -5,8 +5,6 @@ require_once __DIR__ . '/../../app/fonctions/login.php';
 $a = random_int(1, 9);
 $b = random_int(1, 9);
 $_SESSION['captcha'] = $a + $b;
-
-require_once __DIR__ . '/../../app/templates/header.php';
 ?>
 
 <?php require_once __DIR__ . '/../../app/templates/header.php'; ?>
