@@ -57,12 +57,24 @@ footer {
   background-color: #f0f0f0;
 }
 .connexion {
+  padding: 3px;
+  margin: 2px;
   text-decoration: none;
   color: black;
   background-color: rgb(250, 204, 204);
   border-radius: 8px;
 }
 .inscription {
+  padding: 3px;
+  margin: 2px;
+  text-decoration: none;
+  color: black;
+  background-color: rgb(250, 204, 204);
+  border-radius: 8px;
+}
+.deconnexion {
+  padding: 3px;
+  margin: 2px;
   text-decoration: none;
   color: black;
   background-color: rgb(250, 204, 204);
