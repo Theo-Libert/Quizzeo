@@ -28,6 +28,7 @@ $adresse = 'question.php?id=' . $question->getId();
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $erreur = [];
     $reponses = [];
+    $titresVus = [];
     $saisie = $_POST['reponse'] ?? [];
     $index = 0;
     $nbSelectionnees = 0;
@@ -54,6 +55,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $nbSelectionnees++;
             $nblibres++;
         }
+        if ($titre !== '') {
+            $cle = mb_strtolower($titre);
+            if (isset($titresVus[$cle])) {
+                $erreur[$i] = 'Cette réponse est identique à la réponse ' . $titresVus[$cle] . '.';
+                continue;
+            }
+            $titresVus[$cle] = $i;
+        }
         $index++;
         $reponses[] = ['index' => $index, 'titre' => $titre, 'type' => $type, 'bonne' => $bonne];
     }
@@ -66,7 +75,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if (count($reponses) > 0 && $nbBonnes === 0) {
             $erreur['global'] = 'Cochez au moins une bonne réponse.';
         }
-        if(nblibres > 1){
+        if($nblibres > 1){
             $erreur['global'] = 'Une question ne peut pas avoir plusieurs réponses libres.';
         }
     }
