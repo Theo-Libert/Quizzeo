@@ -42,7 +42,7 @@ $listeQuiz = getAllQuiz($pdo);
                             <td><?= $user['compte_actif'] ? 'Actif' : 'Désactivé' ?></td>
                             <td>
                                 <?php if ($user['role'] !== 'admin'): ?>
-                                    <a href="dashboard.php?action=user&id=<?= e($user['id']) ?>" class="btn">
+                                        <a href="dashboard.php?action=user&id=<?= e($user['id_utilisateur']) ?>" class="btn">
                                         <?= $user['compte_actif'] ? 'Désactiver' : 'Activer' ?>
                                     </a>
                                 <?php endif; ?>
