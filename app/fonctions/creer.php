@@ -24,12 +24,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $id = uniqid('q_', true); 
             $pdo = Database::getConnexion();
             $stmt = $pdo->prepare(
-                'INSERT INTO quiz (id_quiz, titre_quiz)
-                VALUES (:id, :titre_quiz)'
+                'INSERT INTO quiz (id_quiz, titre_quiz, quiz_actif, etat_quiz, date_creation_quiz, id_utilisateur)
+                VALUES (:id_quiz, :titre_quiz, 1, \'en_ecriture\', NOW(), :id_utilisateur)'
             );
             $stmt->execute([
-                'id_quiz'     => $id,
-                'titre_quiz' => $titreQuiz,
+                'id_quiz'        => $id,
+                'titre_quiz'     => $titreQuiz,
+                'id_utilisateur' => $utilisateur['id'],
             ]);
             header('Location: modifier.php');
             exit;
