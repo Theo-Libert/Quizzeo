@@ -86,6 +86,7 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Faire en sorte que le titre de la page affiche le nom de la page a laquelle elle correspond<br>(En gros dans le header a la balise <title> faut metre une variable et les définir dans chaque fichier php)<br>(Voir pour metre une valeur par défaut, genre Quizzeo) |      |      |
 | Voir si le `$pdo = Database::getConnexion();` peut etre centralisé dans le fichier de fonction commun plutot que de le définir sur chaque page où on en as besoin                                                                                                    |      |      |
 | Un joueur ne participe qu'une fois à un quiz : s'il quitte en cours de route, il reprend à la première question sans réponse                                                                                                                                         | Théo | ✅   |
+| Voir pour mettre au propre le css avant le rendu                                                                                                                                                                                                                                                                     |      |     |
 
 ## Bonus demandés par le projet
 
