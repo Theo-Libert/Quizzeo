@@ -53,7 +53,7 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 
 | Tâche                                                                                                            | Qui      | Fait |
 | ---------------------------------------------------------------------------------------------------------------- | -------- | ---- |
-| Compte utilisateur simple : inscription et connexion, et retour au quiz après la connexion si on vient d'un lien | Théo     |      |
+| Compte utilisateur simple : inscription et connexion, et retour au quiz après la connexion si on vient d'un lien | Théo     | ✅     |
 | Ouvrir le lien (`jouer.php`), répondre et enregistrer les réponses                                               | Théo     | ✅   |
 | Dashboard utilisateur : liste des quiz déjà répondus                                                             | Aurélien | ✅   |
 | Dashboard école : état de chaque quiz et nombre de réponses                                                      | Aurélien | ✅   |
