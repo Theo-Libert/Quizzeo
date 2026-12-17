@@ -56,3 +56,16 @@ function getQuestionsRepondues(PDO $pdo, string $id_utilisateur, string $id_quiz
 
     return $ids;
 }
+
+function enregistrerReponse(PDO $pdo, string $id_utilisateur, int $id_reponse, ?string $reponse_libre): void
+{
+    $stmt = $pdo->prepare(
+        'INSERT INTO repondre (id_utilisateur, id_reponse, date_reponse, reponse_libre)
+         VALUES (:id_utilisateur, :id_reponse, NOW(), :reponse_libre)'
+    );
+    $stmt->execute([
+        'id_utilisateur' => $id_utilisateur,
+        'id_reponse' => $id_reponse,
+        'reponse_libre' => $reponse_libre,
+    ]);
+}
