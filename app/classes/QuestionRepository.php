@@ -102,8 +102,8 @@ class QuestionRepository
     }
 
      public function listerSansReponse(string $idQuiz): array{
-        $stmt = $this->pdo->prepare('SELECT question.index_questionFROM questionWHERE question.id_quiz = :id_quiz
-        AND NOT EXISTS (SELECT 1 FROM reponseWHERE reponse.id_question = question.id_question)
+        $stmt = $this->pdo->prepare('SELECT question.index_question FROM question WHERE question.id_quiz = :id_quiz
+        AND NOT EXISTS (SELECT 1 FROM reponse WHERE reponse.id_question = question.id_question)
             ORDER BY question.index_question'
         );
         $stmt->execute(['id_quiz' => $idQuiz]);
