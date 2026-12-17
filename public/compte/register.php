@@ -45,7 +45,7 @@ require_once __DIR__ . '/../../app/templates/header.php';
         <option value="" disabled selected>Choisissez un type de compte</option>
         <option value="ecole" <?= ($old['role'] ?? '') === 'ecole' ? 'selected' : '' ?>>École</option>
         <option value="entreprise" <?= ($old['role'] ?? '') === 'entreprise' ? 'selected' : '' ?>>Entreprise</option>
-        <option value="user" <?= ($old['role'] ?? '') === 'user' ? 'selected' : '' ?>>Autre</option>
+        <option value="user" <?= ($old['role'] ?? '') === 'user' ? 'selected' : '' ?>>Utilisateur</option>
     </select><br>
     <?php if(isset($erreur['role'])): ?>
         <p class="erreur"><?= $erreur['role'] ?></p>

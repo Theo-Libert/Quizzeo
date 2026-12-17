@@ -28,6 +28,9 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
     if($role !== 'ecole' && $role !== 'entreprise' && $role !== 'user'){
         $erreur['role'] = "Le type de compte n'est pas valide";
     }
+    if($longueur === 0 && $role === 'user'){
+        $erreur['prenom'] = "Le nom de l'utilisateur est obligatoire";
+    }
     if (!isset($_SESSION['captcha']) || (int) ($_POST['captcha'] ?? 0) !== $_SESSION['captcha']) {
         unset($_SESSION['captcha']);
         $erreur['captcha'] = "Le code de vérification est incorrect";
