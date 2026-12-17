@@ -40,4 +40,28 @@ class QuizRepository
             $ligne['id_utilisateur'],
         );
     }
+
+    private const ETAT_SUIVANT = [
+        'en_ecriture' => 'lance',
+        'lance'       => 'termine',
+    ];
+
+    public function passerEtatSuivant(Quiz $quiz): bool{
+        $etatSuivant = self::ETAT_SUIVANT[$quiz->getEtat()] ?? null;
+        if ($etatSuivant === null) {
+            return false;
+        }
+
+        $stmt = $this->pdo->prepare(
+            'UPDATE quiz SET etat_quiz = :etat_suivant
+            WHERE id_quiz = :id_quiz AND etat_quiz = :etat_actuel'
+        );
+        $stmt->execute([
+            'etat_suivant' => $etatSuivant,
+            'id_quiz'      => $quiz->getId(),
+            'etat_actuel'  => $quiz->getEtat(),
+        ]);
+
+        return $stmt->rowCount() === 1;
+    }
 }

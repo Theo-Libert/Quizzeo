@@ -40,7 +40,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'nom'  => $utilisateur['nom'],
                 'role' => $utilisateur['role'],
             ];
-            header('Location: ../dashboard.php');
+            // Retour à la page d'où on vient, sinon dashboard
+            $retour = $_SESSION['retour'] ?? '../dashboard.php';
+            unset($_SESSION['retour']);
+            header('Location: ' . $retour);
             exit;
         }
     } catch (PDOException $e) {
