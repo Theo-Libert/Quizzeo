@@ -25,7 +25,7 @@ require_once __DIR__ . '/../../app/templates/header.php';
         <h1>Résultats : <?= e($quiz['titre_quiz'] ?? 'Quiz') ?></h1>
         <div>
             <a href="../dashboard.php" class="btn">Retour au tableau de bord</a>
-            <a href="cree.php?id=<?= e($idQuiz) ?>" class="btn">Modifier question</a>
+            <a href="modifier.php?id=<?= e($idQuiz) ?>" class="btn">Modifier question</a>
         </div>
     </div>
 
@@ -49,7 +49,7 @@ require_once __DIR__ . '/../../app/templates/header.php';
                         <?php foreach ($notes as $eleve): ?>
                             <tr>
                                 <td><?= e($eleve['nom']) ?></td>
-                                <td><?= e($eleve['prenom']) ?></td>
+                                <td><?= e($eleve['prenom'] ?? '') ?></td>
                                 <td><?= $eleve['points_obtenus'] ?> / <?= $eleve['total_points'] ?></td>
                                 <td><strong><?= $eleve['note_sur_20'] ?> / 20</strong></td>
                             </tr>
@@ -77,7 +77,7 @@ require_once __DIR__ . '/../../app/templates/header.php';
                         <?php foreach ($participants as $p): ?>
                             <tr>
                                 <td><?= e($p['nom']) ?></td>
-                                <td><?= e($p['prenom']) ?></td>
+                                <td><?= e($p['prenom'] ?? '') ?></td>
                             </tr>
                         <?php endforeach ?>
                     </tbody>

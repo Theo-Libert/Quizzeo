@@ -21,7 +21,7 @@ $mesQuiz = getMesQuiz($pdo, $_SESSION['utilisateur']['id']);
                 <?php endif; ?>
                     <button type="button" class="copier-lien" data-lien="./quiz/jouer.php?id=<?= e($quiz['id_quiz']) ?>">Copier le lien</button>
                     <a href="quiz/resultats.php?id=<?= e($quiz['id_quiz']) ?>" class="btn">List perso</a>
-                    <a href="quiz/cree.php?id=<?= e($quiz['id_quiz']) ?>" class="btn">List question</a>
+                    <a href="quiz/modifier.php?id=<?= e($quiz['id_quiz']) ?>" class="btn">Modifier quiz</a>
                 <?php if ($quiz['etat_quiz'] === 'termine'): ?>
                     <h3>Resultats des eleves :</h3>
                     <?php $notes = getNotesEleves($pdo, $quiz['id_quiz']); ?>
