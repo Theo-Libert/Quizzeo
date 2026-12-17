@@ -1,0 +1,42 @@
+/* ===== Variables du site : couleurs du logo et réglages du thème =====
+   Pour changer une couleur partout, on modifie seulement la ligne ici. */
+:root {
+  --violet: rgb(179, 168, 203);
+  --rouge: rgb(241, 109, 110);
+  --orange: rgb(251, 182, 65);
+  --rose: #f8cecc;
+  --rose-fonce: #f5b9b6;
+  --rose-pale: #fff3f2;
+
+  --fond: #f3f0f8;
+  --texte: #2b2833;
+  --titre: #2b2833;
+  --lien: #c9434a;
+
+  --header-fond: white;
+  --header-bordure: 3px solid var(--violet);
+  --header-lien: var(--rouge);
+  --header-lien-survol: var(--rose-pale);
+  --footer-fond: var(--violet);
+  --footer-texte: #2b2833;
+
+  --principal: var(--orange);
+  --principal-texte: #2b2833;
+  --principal-survol: #f6a82a;
+  --btn-bordure: 2px solid #2b2833;
+  --btn-ombre: 3px 3px 0 var(--rouge);
+
+  --panneau-fond: white;
+  --panneau-bordure: 3px solid var(--violet);
+  --rayon-panneau: 28px;
+  --carte-fond: white;
+  --carte-bordure: 2px solid #2b2833;
+  --ombre: 5px 5px 0 var(--rose);
+  --rayon: 18px;
+
+  --th-fond: var(--violet);
+  --th-texte: #2b2833;
+  --ligne-1: #fcd9d9;
+  --ligne-2: #fee6bd;
+  --champ-bordure: #c9c0de;
+}

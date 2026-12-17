@@ -9,7 +9,7 @@ $_SESSION['captcha'] = $a + $b;
 require_once __DIR__ . '/../../app/templates/header.php';
 ?>
 <main>
-<form method="post">
+<form class="formulaire" method="post">
     <label for="nom">Nom :</label>
     <input type="text" id="nom" name="nom" value="<?= e($old['nom'] ?? '') ?>" required minlength="2" maxlength="50"><br>
     <?php if(isset($erreur['nom'])): ?>

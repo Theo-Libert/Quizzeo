@@ -11,7 +11,7 @@ $_SESSION['captcha'] = $a + $b;
 
 <?php require_once __DIR__ . '/../../app/templates/header.php'; ?>
 <main>
-<form action="login.php" method="post">
+<form class="formulaire" action="login.php" method="post">
     <label for="email">Email :</label>
     <input type="email" id="email" name="email" value="<?= e($email) ?>" required><br>
     <?php if (isset($erreur['email'])): ?>
