@@ -29,7 +29,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erreur['role'] = "Le type de compte n'est pas valide";
     }
     if($longueur === 0 && $role === 'user'){
-        $erreur['prenom'] = "Le nom de l'utilisateur est obligatoire";
+        $erreur['prenom'] = "Le prénom est obligatoire";
     }
     if (!isset($_SESSION['captcha']) || (int) ($_POST['captcha'] ?? 0) !== $_SESSION['captcha']) {
         unset($_SESSION['captcha']);

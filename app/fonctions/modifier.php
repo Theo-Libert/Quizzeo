@@ -31,7 +31,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($action === 'changer_etat') {
         if ($enEcriture) {
             if ($questionRepository->compter($quiz->getId()) === 0) {
-                $_SESSION['erreurs'] = ['etat' => 'Ajoute au moins une question avant de lancer le quiz.'];
+                $_SESSION['erreurs'] = ['etat' => 'Ajoutez au moins une question avant de lancer le quiz.'];
                 header('Location: ' . $adresse);
                 exit;
             }

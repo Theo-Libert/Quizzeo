@@ -121,7 +121,7 @@ require_once __DIR__ . '/../../app/templates/header.php';
         <h1>Jouer</h1>
 
         <form class="barre-quizz" id="formQuizz">
-            <input type="text" id="champ-lien-quizz" required>
+            <input type="text" id="champ-lien-quizz" placeholder="Collez le lien ou l'identifiant du quiz" required>
             <?php if (isset($erreur['quiz'])): ?>
                 <p class="erreur"><?= e($erreur['quiz']) ?></p>
             <?php endif; ?>

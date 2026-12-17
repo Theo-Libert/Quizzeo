@@ -27,7 +27,7 @@ require_once __DIR__ . '/../../app/templates/header.php';
             <p class="erreur"><?= e($erreur['prenom']) ?></p>
         <?php endif; ?>
 
-        <label for="email">Adresse mail :</label>
+        <label for="email">Email :</label>
         <input type="email" id="email" name="email" value="<?= e($old['email'] ?? $utilisateur['mail']) ?>" required><br>
         <?php if (isset($erreur['email'])): ?>
             <p class="erreur"><?= e($erreur['email']) ?></p>

@@ -31,7 +31,7 @@ require_once __DIR__ . '/../../app/templates/header.php';
         <h1>Résultats : <?= e($quiz['titre_quiz'] ?? 'Quiz') ?></h1>
         <div>
             <a href="../dashboard.php" class="btn">Retour au tableau de bord</a>
-            <a href="modifier.php?id=<?= e($idQuiz) ?>" class="btn">Modifier question</a>
+            <a href="modifier.php?id=<?= e($idQuiz) ?>" class="btn">Modifier le quiz</a>
         </div>
     </div>
 
