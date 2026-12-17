@@ -62,6 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
 
                 $_SESSION['utilisateur']['nom'] = $nom;
+                $_SESSION['utilisateur']['prenom'] = $prenom;
                 $_SESSION['succes_profil'] = "Profil mis à jour avec succès !";
                 header('Location: profil.php');
                 exit;
