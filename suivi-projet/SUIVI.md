@@ -16,7 +16,7 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Première répartition des tâches                                                                                     | Théo, Hugo | ✅   |
 | Lister les pages nécessaires                                                                                        | Théo       | ✅   |
 | Lister les formulaires qui déclenchent des actions (inscription, connexion, création de quiz)                       | Théo       | ✅   |
-| Réfléchir à la façon de répondre à un quiz : formulaire ? quelles balises HTML pour les questions et les réponses ? | Théo       | ✅    |
+| Réfléchir à la façon de répondre à un quiz : formulaire ? quelles balises HTML pour les questions et les réponses ? | Théo       | ✅   |
 
 ### Base de données
 
@@ -42,18 +42,18 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Inscription d'une école (`register.php`) : vérifier mot de passe = confirmation et email libre, hacher le mot de passe, enregistrer en base avec le rôle choisi | Hugo           | ✅   |
 | Captcha à l'inscription et à la connexion                                                                                                                       | Hugo           | ✅   |
 | Connexion (`login.php`) : vérifier le captcha, l'email et le mot de passe, ouvrir la session, rediriger selon le rôle                                           | Hugo, Aurélien | ✅   |
-| Pages protégées : connexion obligatoire sur tout le site, déconnexion                                                                                           | Théo           | ✅     |
-| Dashboard école : liste de ses quiz et bouton « Nouveau quiz »                                                                                                  | Hugo, Aurélien               | ✅     |
-| Créer un quiz en brouillon et le rouvrir (`cree.php`) : titre, catégorie facultative, état « en cours d'écriture », id non devinable                            | Hugo, Aurélien               |      |
-| Ajouter une question : QCM, points, bonne réponse, liste des questions déjà créées                                                                              | Hugo           | ✅     |
-| Lancer le quiz (état « lancé ») et générer le lien de participation                                                                                             | Hugo                   |      |
+| Pages protégées : connexion obligatoire sur tout le site, déconnexion                                                                                           | Théo           | ✅   |
+| Dashboard école : liste de ses quiz et bouton « Nouveau quiz »                                                                                                  | Hugo, Aurélien | ✅   |
+| Créer un quiz en brouillon et le rouvrir (`cree.php`) : titre, catégorie facultative, état « en cours d'écriture », id non devinable                            | Hugo, Aurélien |      |
+| Ajouter une question : QCM, points, bonne réponse, liste des questions déjà créées                                                                              | Hugo           | ✅   |
+| Lancer le quiz (état « lancé ») et générer le lien de participation                                                                                             | Hugo           |      |
 
 ### 2. Répondre et consulter les résultats
 
 | Tâche                                                                                                            | Qui      | Fait |
 | ---------------------------------------------------------------------------------------------------------------- | -------- | ---- |
-| Compte utilisateur simple : inscription et connexion, et retour au quiz après la connexion si on vient d'un lien |          |      |
-| Ouvrir le lien (`jouer.php`), répondre et enregistrer les réponses                                               | Théo         | ✅    |
+| Compte utilisateur simple : inscription et connexion, et retour au quiz après la connexion si on vient d'un lien | Théo     |      |
+| Ouvrir le lien (`jouer.php`), répondre et enregistrer les réponses                                               | Théo     | ✅   |
 | Dashboard utilisateur : liste des quiz déjà répondus                                                             | Aurélien | ✅   |
 | Dashboard école : état de chaque quiz et nombre de réponses                                                      | Aurélien | ✅   |
 | Clôturer un quiz (état « terminé ») et voir les noms avec les notes                                              | Aurélien | ✅   |
@@ -64,51 +64,50 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | ------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ---- |
 | Profil utilisateur : modifier nom, prénom, email, mot de passe                                                                        | Aurélien       |      |
 | Entreprise : dashboard, créer un questionnaire QCM (sans points), voir les noms et le pourcentage par réponse                         | Aurélien       |      |
-| Admin : listes des utilisateurs et des quiz avec leur statut, activer / désactiver comptes et quiz                                    | Aurélien       | ✅    |
+| Admin : listes des utilisateurs et des quiz avec leur statut, activer / désactiver comptes et quiz                                    | Aurélien       | ✅   |
 | Compte désactivé : message de rejet à la connexion. Quiz désactivé : visible par son propriétaire, indisponible pour les utilisateurs | Hugo, Aurélien |      |
 
 ### Tout au long du projet
 
-| Tâche                             | Qui      | Fait |
-| --------------------------------- | -------- | ---- |
-| Templates header, footer, index   | Théo     | ✅   |
-| Header, footer, logo, CSS de base | Aurélien | ✅   |
-| Mentions légales                  | Aurélien | ✅   |
-| Style cohérent avec le logo       | Aurélien |      |
-| HTML et CSS de toutes les pages   | Aurélien |      |
-| Menu selon le rôle                |          |      |
-| Test complet, un compte par rôle  |          |      |
+| Tâche                             | Qui                  | Fait |
+| --------------------------------- | -------------------- | ---- |
+| Templates header, footer, index   | Théo                 | ✅   |
+| Header, footer, logo, CSS de base | Aurélien             | ✅   |
+| Mentions légales                  | Aurélien             | ✅   |
+| Style cohérent avec le logo       | Aurélien             |      |
+| HTML et CSS de toutes les pages   | Aurélien             |      |
+| Menu selon le rôle                | Théo                 |      |
+| Test complet, un compte par rôle  | Théo, Hugo, Aurélien |      |
 
 ## Notes
-| Note                                                     | Qui | Fait |
-| --------------------------------------------------------- | --- | ---- |
-| Faire en sorte que le titre de la page affiche le nom de la page a laquelle elle correspond<br>(En gros dans le header a la balise <title> faut metre une variable et les définir dans chaque fichier php)<br>(Voir pour metre une valeur par défaut, genre Quizzeo)                                                           |     |      |
-| Voir si le `$pdo = Database::getConnexion();` peut etre centralisé dans le fichier de fonction commun plutot que de le définir sur chaque page où on en as besoin                                                                                                                                                                                                                                                                                                                               |     |      |
-| Un joueur ne participe qu'une fois à un quiz : s'il quitte en cours de route, il reprend à la première question sans réponse | Théo | ✅ |
+
+| Note                                                                                                                                                                                                                                                                 | Qui  | Fait |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---- | ---- |
+| Faire en sorte que le titre de la page affiche le nom de la page a laquelle elle correspond<br>(En gros dans le header a la balise <title> faut metre une variable et les définir dans chaque fichier php)<br>(Voir pour metre une valeur par défaut, genre Quizzeo) |      |      |
+| Voir si le `$pdo = Database::getConnexion();` peut etre centralisé dans le fichier de fonction commun plutot que de le définir sur chaque page où on en as besoin                                                                                                    |      |      |
+| Un joueur ne participe qu'une fois à un quiz : s'il quitte en cours de route, il reprend à la première question sans réponse                                                                                                                                         | Théo | ✅   |
 
 ## Bonus demandés par le projet
 
-| Bonus                                                     | Qui | Fait |
-| --------------------------------------------------------- | --- | ---- |
-| Petites animations (demandées, pas obligatoires)          |     |      |
-| Liste des utilisateurs connectés côté admin (optionnelle) |     |      |
-| Entreprise : réponse libre en plus du QCM                 | Hugo    | ✅     |
-| Réserver le quiz à certains utilisateurs                  |     |      |
+| Bonus                                                     | Qui  | Fait |
+| --------------------------------------------------------- | ---- | ---- |
+| Petites animations (demandées, pas obligatoires)          |      |      |
+| Liste des utilisateurs connectés côté admin (optionnelle) |      |      |
+| Entreprise : réponse libre en plus du QCM                 | Hugo | ✅   |
+| Réserver le quiz à certains utilisateurs                  |      |      |
 
 ## Nos idées
 
-| Idée                                                                     | Qui  | Fait |
-| ------------------------------------------------------------------------ | ---- | ---- |
-| Regarder l'arborescence des fichiers et la remettre au propre            | Théo | ✅   |
-| Héberger le site sur un LXC Proxmox avec un tunnel Cloudflare            | Théo | ✅   |
-| Si un compte type utilisateur simple est sélectionné, prénom obligatoire | Hugo |      |
-| Avec js faire en sorte d'afficher plus ou moins de questions dans la modif du quiz                                                                         |      |      |
+| Idée                                                                               | Qui  | Fait |
+| ---------------------------------------------------------------------------------- | ---- | ---- |
+| Regarder l'arborescence des fichiers et la remettre au propre                      | Théo | ✅   |
+| Héberger le site sur un LXC Proxmox avec un tunnel Cloudflare                      | Théo | ✅   |
+| Si un compte type utilisateur simple est sélectionné, prénom obligatoire           | Hugo |      |
+| Avec js faire en sorte d'afficher plus ou moins de questions dans la modif du quiz |      |      |
 
 ## À demander
 
 - PDF, partie Entreprise : « rôle école », coquille ?
-- Calcul de la note d'une école ?
-- Type de captcha ?
 
 ## Blocages
 
