@@ -12,6 +12,9 @@ require_once __DIR__ . '/../../app/templates/header.php';
         <form method="POST">
             <input type="hidden" name="action" value="changer_etat">
             <button type="submit">Lancer le quiz</button>
+            <?php if (isset($erreur['etat'])): ?>
+                <p class="erreur"><?= e($erreur['etat']) ?></p>
+            <?php endif; ?>
         </form>
     <?php elseif ($quiz->getEtat() === 'lance'): ?>
         <form method="POST" onsubmit="return confirm('Clôturer le quiz ? Cette action est définitive.');">
