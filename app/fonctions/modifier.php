@@ -25,7 +25,6 @@ if ($quiz === null || $quiz->getIdUtilisateur() !== $utilisateur['id']) {
 
 $enEcriture = $quiz->getEtat() === 'en_ecriture';
 $adresse = 'modifier.php?id=' . urlencode($quiz->getId());
-$adresse = 'modifier.php?id=' . urlencode($quiz->getId());
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';

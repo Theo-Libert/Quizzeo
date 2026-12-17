@@ -9,7 +9,7 @@ require_once __DIR__ . '/../../app/templates/header.php';
 
     <h2>Questions (<?= $nbQuestions ?>/<?= MAX_QUESTIONS ?>)</h2>
     <?php if ($quiz->getEtat() === 'en_ecriture'): ?>
-        <form method="POST">
+        <form method="POST" onsubmit="return confirm('Lancer le quiz ? Cette action est définitive.');">
             <input type="hidden" name="action" value="changer_etat">
             <button type="submit">Lancer le quiz</button>
             <?php if (isset($erreur['etat'])): ?>
