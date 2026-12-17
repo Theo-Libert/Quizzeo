@@ -35,3 +35,24 @@ function getReponses(PDO $pdo, int $id_question): array
 
     return $stmt->fetchAll();
 }
+
+function getQuestionsRepondues(PDO $pdo, string $id_utilisateur, string $id_quiz): array
+{
+    $stmt = $pdo->prepare(
+        'SELECT DISTINCT question.id_question
+         FROM repondre
+         JOIN reponse ON repondre.id_reponse = reponse.id_reponse
+         JOIN question ON reponse.id_question = question.id_question
+         WHERE repondre.id_utilisateur = :id_utilisateur
+         AND question.id_quiz = :id_quiz'
+    );
+    $stmt->execute(['id_utilisateur' => $id_utilisateur, 'id_quiz' => $id_quiz]);
+    $lignes = $stmt->fetchAll();
+
+    $ids = [];
+    foreach ($lignes as $ligne) {
+        $ids[] = (int) $ligne['id_question'];
+    }
+
+    return $ids;
+}
