@@ -21,54 +21,63 @@ require_once __DIR__ . '/../../app/templates/header.php';
     <?php else: ?>
         <p>Quiz clôturé</p>
     <?php endif; ?>
+
     <?php if ($nbQuestions === 0): ?>
         <p>Aucune question pour le moment.</p>
     <?php else: ?>
         <ol>
             <?php foreach ($questions as $question): ?>
                 <li>
-                    <a href="question.php?id=<?= $question->getId() ?>"><?= e($question->getTitre()) ?></a>
+                    <?php if ($enEcriture): ?>
+                        <a href="question.php?id=<?= $question->getId() ?>"><?= e($question->getTitre()) ?></a>
+                    <?php else: ?>
+                        <?= e($question->getTitre()) ?>
+                    <?php endif; ?>
                     (<?= $question->getPoints() ?> pt)
-                    <form method="POST" onsubmit="return confirm('Supprimer cette question et ses réponses ?');">
-                        <input type="hidden" name="action" value="supprimer">
-                        <input type="hidden" name="id_question" value="<?= $question->getId() ?>">
-                        <button type="submit">Supprimer la question</button>
-                    </form>
+                    <?php if ($enEcriture): ?>
+                        <form method="POST" onsubmit="return confirm('Supprimer cette question et ses réponses ?');">
+                            <input type="hidden" name="action" value="supprimer">
+                            <input type="hidden" name="id_question" value="<?= $question->getId() ?>">
+                            <button type="submit">Supprimer la question</button>
+                        </form>
+                    <?php endif; ?>
                 </li>
             <?php endforeach; ?>
         </ol>
     <?php endif; ?>
 
-    <?php if (isset($erreur['limite'])): ?>
-        <p class="erreur"><?= e($erreur['limite']) ?></p>
-    <?php endif; ?>
-    <?php if (isset($erreur['insertion'])): ?>
-        <p class="erreur"><?= e($erreur['insertion']) ?></p>
-    <?php endif; ?>
+    <?php if ($enEcriture): ?>
+        <?php if (isset($erreur['limite'])): ?>
+            <p class="erreur"><?= e($erreur['limite']) ?></p>
+        <?php endif; ?>
+        <?php if (isset($erreur['insertion'])): ?>
+            <p class="erreur"><?= e($erreur['insertion']) ?></p>
+        <?php endif; ?>
 
-    <?php if ($nbQuestions < MAX_QUESTIONS): ?>
-        <h2>Ajouter une question</h2>
-        <form method="POST">
-            <label for="titre_question">Question</label>
-            <input type="text" id="titre_question" name="titre_question" maxlength="255"
-                   value="<?= e($old['titre_question'] ?? '') ?>" required>
-            <?php if (isset($erreur['titre_question'])): ?>
-                <p class="erreur"><?= e($erreur['titre_question']) ?></p>
-            <?php endif; ?>
-
-            <?php if ($utilisateur['role'] === 'ecole'): ?>
-                <label for="points">Points</label>
-                <input type="number" id="points" name="points" min="1"
-                       value="<?= e((string) ($old['points'] ?? 1)) ?>" required>
-                <?php if (isset($erreur['points'])): ?>
-                    <p class="erreur"><?= e($erreur['points']) ?></p>
+        <?php if ($nbQuestions < MAX_QUESTIONS): ?>
+            <h2>Ajouter une question</h2>
+            <form method="POST">
+                <label for="titre_question">Question</label>
+                <input type="text" id="titre_question" name="titre_question" maxlength="255"
+                    value="<?= e($old['titre_question'] ?? '') ?>" required>
+                <?php if (isset($erreur['titre_question'])): ?>
+                    <p class="erreur"><?= e($erreur['titre_question']) ?></p>
                 <?php endif; ?>
-            <?php endif; ?>
 
-            <button type="submit">Ajouter la question</button>
-        </form>
-    <?php else: ?>
-        <p>Limite de <?= MAX_QUESTIONS ?> questions atteinte.</p>
+                <?php if ($utilisateur['role'] === 'ecole'): ?>
+                    <label for="points">Points</label>
+                    <input type="number" id="points" name="points" min="1"
+                        value="<?= e((string) ($old['points'] ?? 1)) ?>" required>
+                    <?php if (isset($erreur['points'])): ?>
+                        <p class="erreur"><?= e($erreur['points']) ?></p>
+                    <?php endif; ?>
+                <?php endif; ?>
+
+                <button type="submit">Ajouter la question</button>
+            </form>
+        <?php else: ?>
+            <p>Limite de <?= MAX_QUESTIONS ?> questions atteinte.</p>
+        <?php endif; ?>
     <?php endif; ?>
 </main>
 <?php
