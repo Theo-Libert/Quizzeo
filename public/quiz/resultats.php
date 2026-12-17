@@ -13,9 +13,15 @@ $idQuiz = $_GET['id'];
 $role = $_SESSION['utilisateur']['role'];
 
 // Récupération du titre du quiz
-$stmt = $pdo->prepare("SELECT titre_quiz, etat_quiz FROM quiz WHERE id_quiz = :id");
+$stmt = $pdo->prepare("SELECT titre_quiz, etat_quiz, id_utilisateur FROM quiz WHERE id_quiz = :id");
 $stmt->execute(['id' => $idQuiz]);
 $quiz = $stmt->fetch(PDO::FETCH_ASSOC);
+
+// Seul le créateur du quiz peut voir ses résultats
+if ($quiz === false || $quiz['id_utilisateur'] !== $_SESSION['utilisateur']['id']) {
+    header('Location: ../dashboard.php');
+    exit;
+}
 
 require_once __DIR__ . '/../../app/templates/header.php';
 ?>
