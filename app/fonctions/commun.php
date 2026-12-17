@@ -18,6 +18,8 @@ require_once __DIR__ . '/../classes/ReponseRepository.php';
 // Toutes les pages demandent la connexion, sauf celles qui mettent
 // $pagePublique = true; avant de require_once ce fichier.
 if (!isset($pagePublique) && !isset($_SESSION['utilisateur'])) {
+    // On retient la page demandée pour y revenir après la connexion
+    $_SESSION['retour'] = $_SERVER['REQUEST_URI'];
     header('Location: ' . ($base ?? '') . 'compte/login.php');
     exit();
 }
