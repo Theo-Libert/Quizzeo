@@ -1,12 +1,6 @@
 <?php
 $base = '../';
 require_once __DIR__ . '/../../app/fonctions/commun.php';
-
-if (!isset($_SESSION['utilisateur'])) {
-    header('Location: login.php');
-    exit;
-}
-
 require_once __DIR__ . '/../../app/fonctions/profil.php';
 require_once __DIR__ . '/../../app/templates/header.php';
 ?>
