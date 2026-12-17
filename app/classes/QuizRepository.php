@@ -64,4 +64,15 @@ class QuizRepository
 
         return $stmt->rowCount() === 1;
     }
+
+    public function listerSansReponse(string $idQuiz): array
+    {
+        $stmt = $this->pdo->prepare('SELECT question.index_questionFROM questionWHERE question.id_quiz = :id_quiz
+        AND NOT EXISTS (SELECT 1 FROM reponseWHERE reponse.id_question = question.id_question)
+            ORDER BY question.index_question'
+        );
+        $stmt->execute(['id_quiz' => $idQuiz]);
+
+        return $stmt->fetchAll(PDO::FETCH_COLUMN);
+    }
 }

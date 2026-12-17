@@ -29,7 +29,22 @@ $adresse = 'modifier.php?id=' . urlencode($quiz->getId());
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = $_POST['action'] ?? '';
-    if($action === 'changer_etat'){
+    if ($action === 'changer_etat') {
+        if ($enEcriture) {
+            if ($questionRepository->compter($quiz->getId()) === 0) {
+                $_SESSION['erreurs'] = ['etat' => 'Ajoute au moins une question avant de lancer le quiz.'];
+                header('Location: ' . $adresse);
+                exit;
+            }
+
+            $sansReponse = $questionRepository->listerSansReponse($quiz->getId());
+            if (count($sansReponse) > 0) {
+                $_SESSION['erreurs'] = ['etat' => 'Des questions n\'ont aucune réponse : n° ' . implode(', ', $sansReponse) . '.'];
+                header('Location: ' . $adresse);
+                exit;
+            }
+        }
+
         try {
             $quizRepository->passerEtatSuivant($quiz);
         } catch (PDOException $e) {
