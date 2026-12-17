@@ -23,7 +23,10 @@ require_once __DIR__ . '/../../app/templates/header.php';
 <main>
     <div class="dashboard-header">
         <h1>Résultats : <?= e($quiz['titre_quiz'] ?? 'Quiz') ?></h1>
-        <a href="../dashboard.php" class="btn">Retour au tableau de bord</a>
+        <div>
+            <a href="../dashboard.php" class="btn">Retour au tableau de bord</a>
+            <a href="modifier.php?id=<?= e($idQuiz) ?>" class="btn">Modifier question</a>
+        </div>
     </div>
 
     <?php if ($role === 'ecole'): ?>
@@ -46,7 +49,7 @@ require_once __DIR__ . '/../../app/templates/header.php';
                         <?php foreach ($notes as $eleve): ?>
                             <tr>
                                 <td><?= e($eleve['nom']) ?></td>
-                                <td><?= e($eleve['prenom']) ?></td>
+                                <td><?= e($eleve['prenom'] ?? '') ?></td>
                                 <td><?= $eleve['points_obtenus'] ?> / <?= $eleve['total_points'] ?></td>
                                 <td><strong><?= $eleve['note_sur_20'] ?> / 20</strong></td>
                             </tr>
@@ -74,7 +77,7 @@ require_once __DIR__ . '/../../app/templates/header.php';
                         <?php foreach ($participants as $p): ?>
                             <tr>
                                 <td><?= e($p['nom']) ?></td>
-                                <td><?= e($p['prenom']) ?></td>
+                                <td><?= e($p['prenom'] ?? '') ?></td>
                             </tr>
                         <?php endforeach ?>
                     </tbody>
@@ -88,24 +91,20 @@ require_once __DIR__ . '/../../app/templates/header.php';
             <?php if (empty($stats)): ?>
                 <p>Aucune statistique disponible...</p>
             <?php else: ?>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Question</th>
-                            <th>Réponse</th>
-                            <th>Pourcentage</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <?php foreach ($stats as $s): ?>
-                            <tr>
-                                <td><?= e($s['titre_question']) ?></td>
-                                <td><?= e($s['titre_reponse']) ?></td>
-                                <td><strong><?= $s['pourcentage'] ?> %</strong></td>
-                            </tr>
-                        <?php endforeach ?>
-                    </tbody>
-                </table>
+                <?php $questionActuelle = ''; ?>
+                    <?php foreach ($stats as $s): ?>
+                        <?php if ($questionActuelle !== $s['titre_question']): ?>
+                            <?php if ($questionActuelle !== '') echo '</ul></div>'; ?>
+                            <?php $questionActuelle = $s['titre_question']; ?>
+                            <div class="bloc-question">
+                                <h3><?= e($questionActuelle) ?></h3>
+                                <ul>
+                        <?php endif; ?>
+                            <li>
+                                <?= e($s['titre_reponse']) ?> : <strong><?= $s['pourcentage'] ?> %</strong>
+                            </li>
+                    <?php endforeach; ?>
+                    <?php if ($questionActuelle !== '') echo '</ul></div>'; ?>
             <?php endif; ?>
         </section>
     <?php endif; ?>
