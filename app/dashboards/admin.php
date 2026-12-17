@@ -1,5 +1,4 @@
 <?php
-ob_start();
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['id'])){
     if ($_POST['action'] === 'user') {
         toggleStatutUtilisateur($pdo, $_POST['id']);
