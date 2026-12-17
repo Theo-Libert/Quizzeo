@@ -18,18 +18,45 @@ if (!is_string($idQuiz)) {
 }
 $quiz = $quizRepository->trouver($idQuiz);
 
-if ($quiz === null
-    || $quiz->getIdUtilisateur() !== $utilisateur['id']
-    || $quiz->getEtat() !== 'en_ecriture') {
+if ($quiz === null || $quiz->getIdUtilisateur() !== $utilisateur['id']) {
     header('Location: ../dashboard.php');
     exit;
 }
 
+$enEcriture = $quiz->getEtat() === 'en_ecriture';
 $adresse = 'modifier.php?id=' . urlencode($quiz->getId());
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $action = $_POST['action'] ?? '';
+    if ($action === 'changer_etat') {
+        if ($enEcriture) {
+            if ($questionRepository->compter($quiz->getId()) === 0) {
+                $_SESSION['erreurs'] = ['etat' => 'Ajoute au moins une question avant de lancer le quiz.'];
+                header('Location: ' . $adresse);
+                exit;
+            }
 
-    if (($_POST['action'] ?? '') === 'supprimer') {
+            $sansReponse = $questionRepository->listerSansReponse($quiz->getId());
+            if (count($sansReponse) > 0) {
+                $_SESSION['erreurs'] = ['etat' => 'Des questions n\'ont aucune réponse : n° ' . implode(', ', $sansReponse) . '.'];
+                header('Location: ' . $adresse);
+                exit;
+            }
+        }
+
+        try {
+            $quizRepository->passerEtatSuivant($quiz);
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+        }
+        header('Location: ' . $adresse);
+        exit;
+    }
+    if (!$enEcriture) {
+        header('Location: ' . $adresse);
+        exit;
+    }
+    if ($action === 'supprimer') {
         $idQuestion = filter_var($_POST['id_question'] ?? '', FILTER_VALIDATE_INT);
         if ($idQuestion !== false) {
             try {
