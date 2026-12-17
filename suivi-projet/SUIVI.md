@@ -45,7 +45,7 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Connexion (`login.php`) : vérifier le captcha, l'email et le mot de passe, ouvrir la session, rediriger selon le rôle                                           | Hugo, Aurélien | ✅   |
 | Pages protégées : connexion obligatoire sur tout le site, déconnexion                                                                                           | Théo           | ✅     |
 | Dashboard école : liste de ses quiz et bouton « Nouveau quiz »                                                                                                  | Hugo, Aurélien               | ✅     |
-| Créer un quiz en brouillon et le rouvrir (`cree.php`) : titre, catégorie facultative, état « en cours d'écriture », id non devinable                            | Hugo               |      |
+| Créer un quiz en brouillon et le rouvrir (`cree.php`) : titre, catégorie facultative, état « en cours d'écriture », id non devinable                            | Hugo, Aurélien               |      |
 | Ajouter une question : QCM, points, bonne réponse, liste des questions déjà créées                                                                              | Hugo           | ✅     |
 | Lancer le quiz (état « lancé ») et générer le lien de participation                                                                                             | Aurélien               |      |
 
@@ -102,6 +102,7 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Regarder l'arborescence des fichiers et la remettre au propre            | Théo | ✅   |
 | Héberger le site sur un LXC Proxmox avec un tunnel Cloudflare            | Théo | ✅   |
 | Si un compte type utilisateur simple est sélectionné, prénom obligatoire | Hugo |      |
+| Avec js faire en sorte d'afficher plus ou moins de questions dans la modif du quiz                                                                         |      |      |
 
 ## À demander
 
