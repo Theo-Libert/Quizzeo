@@ -22,10 +22,10 @@ function getMesQuiz(PDO $pdo, string $idUtilisateur): array
 // École : la note sur 20 de chaque élève ayant répondu au quiz
 function getNotesEleves(PDO $pdo, string $idQuiz): array
 {
-    // 1. Les questions du quiz : leurs points et leur nombre de bonnes réponses
+    // 1. Chaque question du quiz : ses points et son nombre de bonnes réponses
     $stmt = $pdo->prepare("SELECT question.id_question, question.points, SUM(reponse.bonne_reponse) AS nb_bonnes
                            FROM question
-                           LEFT JOIN reponse ON reponse.id_question = question.id_question
+                           INNER JOIN reponse ON reponse.id_question = question.id_question
                            WHERE question.id_quiz = :id_quiz
                            GROUP BY question.id_question, question.points");
     $stmt->execute(['id_quiz' => $idQuiz]);
@@ -33,59 +33,42 @@ function getNotesEleves(PDO $pdo, string $idQuiz): array
     $totalPoints = 0;
     foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $question) {
         $questions[$question['id_question']] = $question;
-        $totalPoints += (int) $question['points'];
-    }
-    if ($totalPoints === 0) {
-        $totalPoints = 1;
+        $totalPoints += $question['points'];
     }
 
-    // 2. Les cases cochées par chaque élève
-    $stmt = $pdo->prepare("SELECT utilisateur.id_utilisateur, utilisateur.nom, utilisateur.prenom,
-                                  reponse.id_question, reponse.bonne_reponse
+    // 2. Chaque élève, pour chaque question : nombre de cases cochées et de bonnes cases cochées
+    $stmt = $pdo->prepare("SELECT utilisateur.id_utilisateur, utilisateur.nom, utilisateur.prenom, reponse.id_question,
+                                  COUNT(*) AS nb_cochees, SUM(reponse.bonne_reponse) AS nb_bonnes_cochees
                            FROM repondre
                            INNER JOIN utilisateur ON repondre.id_utilisateur = utilisateur.id_utilisateur
                            INNER JOIN reponse ON repondre.id_reponse = reponse.id_reponse
                            INNER JOIN question ON reponse.id_question = question.id_question
-                           WHERE question.id_quiz = :id_quiz");
+                           WHERE question.id_quiz = :id_quiz
+                           GROUP BY utilisateur.id_utilisateur, utilisateur.nom, utilisateur.prenom, reponse.id_question");
     $stmt->execute(['id_quiz' => $idQuiz]);
 
-    // On compte, par élève et par question, les bonnes et les mauvaises cases cochées
+    // 3. Points de chaque élève : une question rapporte ses points si elle est réussie
     $eleves = [];
     foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $ligne) {
-        $idEleve = $ligne['id_utilisateur'];
-        $idQuestion = $ligne['id_question'];
-        if (!isset($eleves[$idEleve])) {
-            $eleves[$idEleve] = ['nom' => $ligne['nom'], 'prenom' => $ligne['prenom'], 'cases' => []];
+        $id = $ligne['id_utilisateur'];
+        $question = $questions[$ligne['id_question']];
+        if (!isset($eleves[$id])) {
+            $eleves[$id] = ['nom' => $ligne['nom'], 'prenom' => $ligne['prenom'], 'points_obtenus' => 0];
         }
-        if (!isset($eleves[$idEleve]['cases'][$idQuestion])) {
-            $eleves[$idEleve]['cases'][$idQuestion] = ['bonnes' => 0, 'mauvaises' => 0];
-        }
-        if ($ligne['bonne_reponse']) {
-            $eleves[$idEleve]['cases'][$idQuestion]['bonnes']++;
-        } else {
-            $eleves[$idEleve]['cases'][$idQuestion]['mauvaises']++;
+
+        $toutesLesBonnes = $ligne['nb_bonnes_cochees'] == $question['nb_bonnes'];
+        $aucuneFausse = $ligne['nb_cochees'] == $ligne['nb_bonnes_cochees'];
+        if ($toutesLesBonnes && $aucuneFausse) {
+            $eleves[$id]['points_obtenus'] += $question['points'];
         }
     }
 
-    // 3. Une question rapporte ses points si l'élève a coché toutes les bonnes cases et aucune mauvaise
-    $resultats = [];
-    foreach ($eleves as $eleve) {
-        $points = 0;
-        foreach ($eleve['cases'] as $idQuestion => $cases) {
-            $question = $questions[$idQuestion];
-            if ($cases['mauvaises'] === 0 && $cases['bonnes'] === (int) $question['nb_bonnes']) {
-                $points += (int) $question['points'];
-            }
-        }
-        $resultats[] = [
-            'nom'            => $eleve['nom'],
-            'prenom'         => $eleve['prenom'],
-            'points_obtenus' => $points,
-            'total_points'   => $totalPoints,
-            'note_sur_20'    => round(($points / $totalPoints) * 20, 2),
-        ];
+    // 4. Note sur 20
+    foreach ($eleves as $id => $eleve) {
+        $eleves[$id]['total_points'] = $totalPoints;
+        $eleves[$id]['note_sur_20'] = round($eleve['points_obtenus'] / $totalPoints * 20, 2);
     }
-    return $resultats;
+    return $eleves;
 }
 
 // Entreprise : les personnes qui ont répondu au quiz
