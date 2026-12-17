@@ -8,14 +8,14 @@ $mesParticipant = getQuizRepondus($pdo, $_SESSION['utilisateur']['id']);
         <a href="compte/profil.php" class="btn">Mon profil</a>
     </div>
     <section class="historique">
-        <h2>Quizz dejà repondu</h2>
+        <h2>Quiz déjà répondus</h2>
         <?php if (empty($mesParticipant)): ?>
-            <p>Vous n'avez repondu a aucun questionnaire pour l'instant...</p>
+            <p>Vous n'avez répondu à aucun questionnaire pour l'instant...</p>
         <?php else: ?>
             <table>
                 <thead>
                     <tr>
-                        <th>Titre Quizz</th>
+                        <th>Titre Quiz</th>
                         <th>Date réponse</th>
                         <th>Statut</th>
                     </tr>

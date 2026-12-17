@@ -12,7 +12,7 @@ $mesQuiz = getMesQuiz($pdo, $_SESSION['utilisateur']['id']);
             <article class="quiz-card">
                 <h2><?= e($quiz['titre_quiz']) ?></h2>
                 <p>Statut : <strong><?= e($quiz['etat_quiz']) ?></strong></p>
-                <p>Nombre reponses : <strong><?= $quiz['nb_reponses'] ?></strong></p>
+                <p>Nombre réponses : <strong><?= $quiz['nb_reponses'] ?></strong></p>
 
                 <?php if (!$quiz['quiz_actif']): ?>
                     <p class="alerte-rouge">Désactivé par l'administrateur</p>

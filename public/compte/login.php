@@ -35,6 +35,6 @@ $_SESSION['captcha'] = $a + $b;
     <?php endif; ?>
     <button type="submit">Se connecter</button>
 </form>
-<p>Vous n'avez pas de compte ? <a href="register.php">Inscrivez-vous ici.</a>.</p>
+<p>Vous n'avez pas de compte ? <a href="register.php">Inscrivez-vous ici.</a></p>
 </main>
 <?php require_once __DIR__ . '/../../app/templates/footer.php'; ?>

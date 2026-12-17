@@ -14,7 +14,7 @@ L'ensemble des éléments figurant sur ce site (textes, images, logos, icônes, 
 Ce site est un projet fictif / de démonstration. Aucune donnée personnelle n'est collectée à des fins commerciales, revendue ou transmise à des tiers. Conformément au Règlement Général sur la Protection des Données (RGPD) </p>
 
 <p class="legal-2">2.1. Données personnelles<br>
-Qu'est ce que vous faites là ? J'espère que vous n'avez pas mis vos données personnelles.</p>
+Qu'est-ce que vous faites là ? J'espère que vous n'avez pas mis vos données personnelles.</p>
 </main>
 <?php
 require_once __DIR__ . '/../app/templates/footer.php';

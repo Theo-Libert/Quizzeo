@@ -65,7 +65,7 @@ $listeQuiz = getAllQuiz($pdo);
             <table>
                 <thead>
                     <tr>
-                        <th>Titre Quizz</th>
+                        <th>Titre Quiz</th>
                         <th>Statut</th>
                         <th>État</th>
                         <th>Action</th>
