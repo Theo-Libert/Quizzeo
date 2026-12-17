@@ -38,6 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $_SESSION['utilisateur'] = [
                 'id'   => $utilisateur['id_utilisateur'],
                 'nom'  => $utilisateur['nom'],
+                'prenom' => $utilisateur['prenom'],
                 'role' => $utilisateur['role'],
             ];
             // Retour à la page d'où on vient, sinon dashboard

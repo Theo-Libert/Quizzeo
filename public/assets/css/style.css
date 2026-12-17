@@ -97,6 +97,13 @@ header {
 .ouvert {
   display: block;
 }
+/* Nom de l'utilisateur connecté, en haut du menu */
+.menu-nom {
+  padding: 4px 12px 8px;
+  font-weight: bold;
+  color: var(--titre);
+  border-bottom: 1px solid var(--champ-bordure);
+}
 .connexion, .inscription, .deconnexion {
   display: block;
   margin: 4px 0;
