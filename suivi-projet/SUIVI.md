@@ -44,9 +44,10 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Connexion (`login.php`) : vérifier le captcha, l'email et le mot de passe, ouvrir la session, rediriger selon le rôle                                           | Hugo, Aurélien | ✅   |
 | Pages protégées : connexion obligatoire sur tout le site, déconnexion                                                                                           | Théo           | ✅   |
 | Dashboard école : liste de ses quiz et bouton « Nouveau quiz »                                                                                                  | Hugo, Aurélien | ✅   |
-| Créer un quiz en brouillon et le rouvrir (`cree.php`) : titre, catégorie facultative, état « en cours d'écriture », id non devinable                            | Hugo, Aurélien |      |
+| Créer un quiz en brouillon et le rouvrir (`cree.php`) : titre, catégorie facultative, état « en cours d'écriture », id non devinable                            | Hugo, Aurélien | ✅   |
 | Ajouter une question : QCM, points, bonne réponse, liste des questions déjà créées                                                                              | Hugo           | ✅   |
-| Lancer le quiz (état « lancé ») et générer le lien de participation                                                                                             | Hugo           |      |
+| Lancer le quiz (état « lancé »)                                                                                                                                 | Hugo           | ✅   |
+| Générer le lien de participation                                                                                                                                | Aurélien       | ✅   |
 
 ### 2. Répondre et consulter les résultats
 
@@ -63,9 +64,9 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Tâche                                                                                                                                 | Qui            | Fait |
 | ------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ---- |
 | Profil utilisateur : modifier nom, prénom, email, mot de passe                                                                        | Aurélien       |      |
-| Entreprise : dashboard, créer un questionnaire QCM (sans points), voir les noms et le pourcentage par réponse                         | Aurélien       |      |
+| Entreprise : dashboard, créer un questionnaire QCM (sans points), voir les noms et le pourcentage par réponse                         | Aurélien       | ✅   |
 | Admin : listes des utilisateurs et des quiz avec leur statut, activer / désactiver comptes et quiz                                    | Aurélien       | ✅   |
-| Compte désactivé : message de rejet à la connexion. Quiz désactivé : visible par son propriétaire, indisponible pour les utilisateurs | Hugo, Aurélien |      |
+| Compte désactivé : message de rejet à la connexion. Quiz désactivé : visible par son propriétaire, indisponible pour les utilisateurs | Hugo, Aurélien | ✅   |
 
 ### Tout au long du projet
 
@@ -86,7 +87,7 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Faire en sorte que le titre de la page affiche le nom de la page a laquelle elle correspond<br>(En gros dans le header a la balise <title> faut metre une variable et les définir dans chaque fichier php)<br>(Voir pour metre une valeur par défaut, genre Quizzeo) |      |      |
 | Voir si le `$pdo = Database::getConnexion();` peut etre centralisé dans le fichier de fonction commun plutot que de le définir sur chaque page où on en as besoin                                                                                                    |      |      |
 | Un joueur ne participe qu'une fois à un quiz : s'il quitte en cours de route, il reprend à la première question sans réponse                                                                                                                                         | Théo | ✅   |
-| Voir pour mettre au propre le css avant le rendu                                                                                                                                                                                                                                                                     |      |     |
+| Voir pour mettre au propre le css avant le rendu                                                                                                                                                                                                                     |      |      |
 
 ## Bonus demandés par le projet
 
