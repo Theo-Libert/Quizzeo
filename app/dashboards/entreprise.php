@@ -21,6 +21,7 @@ $mesQuiz = getMesQuiz($pdo, $_SESSION['utilisateur']['id']);
                     Copier le lien d'accès
                 </button>
                 <a href="quiz/resultats.php?id=<?= e($quiz['id_quiz']) ?>" class="btn">List perso</a>
+                <a href="quiz/modifier.php?id=<?= e($quiz['id_quiz']) ?>" class="btn">Modifier quiz</a>
                 <?php if ($quiz['etat_quiz'] === 'termine'): ?>
                     <h3>Participants :</h3>
                     <?php $participants = getParticipants($pdo, $quiz['id_quiz']); ?>
