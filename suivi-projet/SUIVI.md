@@ -16,7 +16,7 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Première répartition des tâches                                                                                     | Théo, Hugo | ✅   |
 | Lister les pages nécessaires                                                                                        | Théo       | ✅   |
 | Lister les formulaires qui déclenchent des actions (inscription, connexion, création de quiz)                       | Théo       | ✅   |
-| Réfléchir à la façon de répondre à un quiz : formulaire ? quelles balises HTML pour les questions et les réponses ? |            |      |
+| Réfléchir à la façon de répondre à un quiz : formulaire ? quelles balises HTML pour les questions et les réponses ? | Théo       | ✅    |
 
 ### Base de données
 
@@ -40,21 +40,20 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Formulaires d'inscription et de connexion (HTML de base)                                                                                                        | Hugo           | ✅   |
 | Page « Jouer » : champ pour rejoindre un quiz avec son lien ou son id                                                                                           | Aurélien       | ✅   |
 | Inscription d'une école (`register.php`) : vérifier mot de passe = confirmation et email libre, hacher le mot de passe, enregistrer en base avec le rôle choisi | Hugo           | ✅   |
-| Inscription d'une école (`register.php`) : vérifier mot de passe = confirmation et email libre, hacher le mot de passe, enregistrer en base avec le rôle choisi | Hugo           | ✅   |
 | Captcha à l'inscription et à la connexion                                                                                                                       | Hugo           | ✅   |
 | Connexion (`login.php`) : vérifier le captcha, l'email et le mot de passe, ouvrir la session, rediriger selon le rôle                                           | Hugo, Aurélien | ✅   |
 | Pages protégées : connexion obligatoire sur tout le site, déconnexion                                                                                           | Théo           | ✅     |
 | Dashboard école : liste de ses quiz et bouton « Nouveau quiz »                                                                                                  | Hugo, Aurélien               | ✅     |
 | Créer un quiz en brouillon et le rouvrir (`cree.php`) : titre, catégorie facultative, état « en cours d'écriture », id non devinable                            | Hugo, Aurélien               |      |
 | Ajouter une question : QCM, points, bonne réponse, liste des questions déjà créées                                                                              | Hugo           | ✅     |
-| Lancer le quiz (état « lancé ») et générer le lien de participation                                                                                             | Aurélien               |      |
+| Lancer le quiz (état « lancé ») et générer le lien de participation                                                                                             | Hugo                   |      |
 
 ### 2. Répondre et consulter les résultats
 
 | Tâche                                                                                                            | Qui      | Fait |
 | ---------------------------------------------------------------------------------------------------------------- | -------- | ---- |
 | Compte utilisateur simple : inscription et connexion, et retour au quiz après la connexion si on vient d'un lien |          |      |
-| Ouvrir le lien (`jouer.php`), répondre et enregistrer les réponses                                               | Théo         |      |
+| Ouvrir le lien (`jouer.php`), répondre et enregistrer les réponses                                               | Théo         | ✅    |
 | Dashboard utilisateur : liste des quiz déjà répondus                                                             | Aurélien | ✅   |
 | Dashboard école : état de chaque quiz et nombre de réponses                                                      | Aurélien | ✅   |
 | Clôturer un quiz (état « terminé ») et voir les noms avec les notes                                              | Aurélien | ✅   |
@@ -65,7 +64,7 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | ------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ---- |
 | Profil utilisateur : modifier nom, prénom, email, mot de passe                                                                        | Aurélien       |      |
 | Entreprise : dashboard, créer un questionnaire QCM (sans points), voir les noms et le pourcentage par réponse                         | Aurélien       |      |
-| Admin : listes des utilisateurs et des quiz avec leur statut, activer / désactiver comptes et quiz                                    | Aurélien       |      |
+| Admin : listes des utilisateurs et des quiz avec leur statut, activer / désactiver comptes et quiz                                    | Aurélien       | ✅    |
 | Compte désactivé : message de rejet à la connexion. Quiz désactivé : visible par son propriétaire, indisponible pour les utilisateurs | Hugo, Aurélien |      |
 
 ### Tout au long du projet
@@ -85,6 +84,7 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | --------------------------------------------------------- | --- | ---- |
 | Faire en sorte que le titre de la page affiche le nom de la page a laquelle elle correspond<br>(En gros dans le header a la balise <title> faut metre une variable et les définir dans chaque fichier php)<br>(Voir pour metre une valeur par défaut, genre Quizzeo)                                                           |     |      |
 | Voir si le `$pdo = Database::getConnexion();` peut etre centralisé dans le fichier de fonction commun plutot que de le définir sur chaque page où on en as besoin                                                                                                                                                                                                                                                                                                                               |     |      |
+| Un joueur ne participe qu'une fois à un quiz : s'il quitte en cours de route, il reprend à la première question sans réponse | Théo | ✅ |
 
 ## Bonus demandés par le projet
 
@@ -107,7 +107,6 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 ## À demander
 
 - PDF, partie Entreprise : « rôle école », coquille ?
-- Répondre plusieurs fois au même quiz ?
 - Calcul de la note d'une école ?
 - Type de captcha ?
 
