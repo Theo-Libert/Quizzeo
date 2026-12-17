@@ -8,8 +8,6 @@ if ($utilisateur['role'] !== 'ecole' && $utilisateur['role'] !== 'entreprise') {
     exit;
 }
 
-$enEcriture = $quiz->getEtat() === 'en_ecriture';
-$adresse = 'modifier.php?id=' . urlencode($quiz->getId());
 $pdo = Database::getConnexion();
 $quizRepository     = new QuizRepository($pdo);
 $questionRepository = new QuestionRepository($pdo);
@@ -25,6 +23,8 @@ if ($quiz === null || $quiz->getIdUtilisateur() !== $utilisateur['id']) {
     exit;
 }
 
+$enEcriture = $quiz->getEtat() === 'en_ecriture';
+$adresse = 'modifier.php?id=' . urlencode($quiz->getId());
 $adresse = 'modifier.php?id=' . urlencode($quiz->getId());
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
