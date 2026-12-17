@@ -9,7 +9,7 @@ require_once __DIR__ . '/../../app/templates/header.php';
 <!-- Code HTML -->
 <h1>Créer un quiz</h1>
 
-<form method="POST">
+<form class="formulaire" method="POST">
     <label for="titre_quiz">Titre du quiz</label>
     <input type="text" id="titre_quiz" name="titre_quiz" value="<?= e($old['titre_quiz'] ?? '') ?>" required>
     <?php if(isset($erreur['titre_quiz'])): ?>

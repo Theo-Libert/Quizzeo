@@ -28,7 +28,7 @@ require_once __DIR__ . '/../../app/templates/header.php';
     <?php if ($nbQuestions === 0): ?>
         <p>Aucune question pour le moment.</p>
     <?php else: ?>
-        <ol>
+        <ol class="liste-questions">
             <?php foreach ($questions as $question): ?>
                 <li>
                     <?php if ($enEcriture): ?>
@@ -59,7 +59,7 @@ require_once __DIR__ . '/../../app/templates/header.php';
 
         <?php if ($nbQuestions < MAX_QUESTIONS): ?>
             <h2>Ajouter une question</h2>
-            <form method="POST">
+            <form class="formulaire" method="POST">
                 <label for="titre_question">Question</label>
                 <input type="text" id="titre_question" name="titre_question" maxlength="255"
                     value="<?= e($old['titre_question'] ?? '') ?>" required>

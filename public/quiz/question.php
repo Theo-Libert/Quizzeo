@@ -14,12 +14,12 @@ require_once __DIR__ . '/../../app/templates/header.php';
         <p class="erreur"><?= e($erreur['global']) ?></p>
     <?php endif; ?>
 
-    <form method="POST">
+    <form class="formulaire" method="POST">
         <?php foreach ($lignes as $i => $l): ?>
             <fieldset>
                 <legend>Réponse <?= $i ?></legend>
 
-                <label>
+                <label class="case">
                     <input type="checkbox" name="reponse[<?= $i ?>][actif]" value="1"
                            <?= $l['actif'] ? 'checked' : '' ?>>
                     Utiliser cette réponse
@@ -38,7 +38,7 @@ require_once __DIR__ . '/../../app/templates/header.php';
                     </select>
                 <?php endif; ?>
 
-                <label>
+                <label class="case">
                     <input type="checkbox" name="reponse[<?= $i ?>][bonne]" value="1"
                            <?= $l['bonne'] ? 'checked' : '' ?>>
                     Bonne réponse

@@ -9,14 +9,14 @@ $_SESSION['captcha'] = $a + $b;
 require_once __DIR__ . '/../../app/templates/header.php';
 ?>
 <main>
-<form method="post">
+<form class="formulaire" method="post">
     <label for="nom">Nom :</label>
     <input type="text" id="nom" name="nom" value="<?= e($old['nom'] ?? '') ?>" required minlength="2" maxlength="50"><br>
     <?php if(isset($erreur['nom'])): ?>
         <p class="erreur"><?= $erreur['nom'] ?></p>
     <?php endif; ?>
 
-    <label for="prenom">Prenom :</label>
+    <label for="prenom">Prénom :</label>
     <input type="text" id="prenom" name="prenom" value="<?= e($old['prenom'] ?? '') ?>" minlength="3" maxlength="50"><br>
     <?php if(isset($erreur['prenom'])): ?>
         <p class="erreur"><?= $erreur['prenom'] ?></p>
@@ -45,7 +45,7 @@ require_once __DIR__ . '/../../app/templates/header.php';
         <option value="" disabled selected>Choisissez un type de compte</option>
         <option value="ecole" <?= ($old['role'] ?? '') === 'ecole' ? 'selected' : '' ?>>École</option>
         <option value="entreprise" <?= ($old['role'] ?? '') === 'entreprise' ? 'selected' : '' ?>>Entreprise</option>
-        <option value="user" <?= ($old['role'] ?? '') === 'user' ? 'selected' : '' ?>>Autre</option>
+        <option value="user" <?= ($old['role'] ?? '') === 'user' ? 'selected' : '' ?>>Utilisateur</option>
     </select><br>
     <?php if(isset($erreur['role'])): ?>
         <p class="erreur"><?= $erreur['role'] ?></p>

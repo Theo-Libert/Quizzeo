@@ -102,14 +102,14 @@ require_once __DIR__ . '/../../app/templates/header.php';
                     <?php if ((int) $reponse['type_reponse'] === 1): ?>
                         <input type="text" name="libre[<?= $reponse['id_reponse'] ?>]" maxlength="1500">
                     <?php else: ?>
-                        <label>
+                        <label class="choix">
                             <input type="checkbox" name="reponses[]" value="<?= $reponse['id_reponse'] ?>">
                             <?= e($reponse['titre_reponse']) ?>
                         </label>
                     <?php endif; ?>
                 <?php endforeach; ?>
 
-                <button type="submit">Valider</button>
+                <button type="submit" class="btn-primary">Valider</button>
             </form>
         <?php endif; ?>
     </main>
@@ -121,12 +121,12 @@ require_once __DIR__ . '/../../app/templates/header.php';
         <h1>Jouer</h1>
 
         <form class="barre-quizz" id="formQuizz">
-            <input type="text" id="champ-lien-quizz" required>
+            <input type="text" id="champ-lien-quizz" placeholder="Collez le lien ou l'identifiant du quiz" required>
             <?php if (isset($erreur['quiz'])): ?>
                 <p class="erreur"><?= e($erreur['quiz']) ?></p>
             <?php endif; ?>
 
-            <button>Rejoindre</button>
+            <button class="btn-primary">Rejoindre</button>
         </form>
 
         <script src="<?= $base ?>assets/js/lien-quizz.js"></script>

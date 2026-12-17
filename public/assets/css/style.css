@@ -1,283 +1,467 @@
+/* ===== Style du site Quizzeo =====
+   Les couleurs sont dans variables.css (chargé avant ce fichier).
+   Repris du travail d'Aurélien : header et footer violets, cadre arrondi des panneaux,
+   boutons roses, lignes du tableau rouge / orange, alerte « désactivé ». */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--texte);
+  background-color: var(--fond);
+  /* Petits pois, comme le motif du logo */
+  background-image: radial-gradient(#ddd5ec 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
+}
+a {
+  color: var(--lien);
+}
+h1, h2, h3 {
+  color: var(--titre);
+}
+h1 {
+  font-size: 26px;
+  margin: 0 0 16px;
+}
+h2 {
+  font-size: 20px;
+  margin: 24px 0 12px;
+}
+h3 {
+  font-size: 17px;
+  margin: 12px 0 6px;
+}
+
+/* ----- Header ----- */
+.conteneur-profil {
+  padding: 12px 16px 0;
+}
 header {
-  background-color: rgb(179, 168, 203);
-  padding: 12px 20px;
-  border-radius: 12px;
+  max-width: 1100px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: 30px;
-}
-footer {
-  background-color: rgb(179, 168, 203);
-  padding: 8px;
-  border-radius: 12px;
-  color: rgb(56, 54, 49);
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--header-fond);
+  border: var(--header-bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
 }
 .logo_quizzeo {
-  border-radius: 24px;
   display: block;
+  border-radius: 12px;
+  margin-right: 16px;
 }
 .texte-entete {
-  text-align: center;
   text-decoration: none;
-  color: rgb(246, 208, 142);
-  font-size: 140%;
-  padding: 8px 16px;
+  color: var(--header-lien);
+  font-size: 18px;
+  font-weight: bold;
+  padding: 6px 14px;
+  border-radius: 20px;
+  transition: background-color 0.2s;
+}
+.texte-entete:hover {
+  background: var(--header-lien-survol);
 }
 .menu-utilisateur {
   position: relative;
   margin-left: auto;
 }
 .image-utilisateur {
-  cursor: pointer;
   display: block;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.image-utilisateur:hover {
+  transform: scale(1.1);
 }
 .menu-deroulant {
   display: none;
   position: absolute;
-  top: 45px;
+  top: 44px;
   right: 0;
-  background-color: white;
-  border-radius: 12px;
+  z-index: 20;
+  min-width: 160px;
+  margin: 0;
   padding: 8px;
   list-style: none;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  min-width: 140px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
 }
 .ouvert {
   display: block;
 }
-.lien-menu {
-  display: block;
-  text-decoration: none;
-  color: black;
-  padding: 8px 12px;
-  border-radius: 8px;
-}
-.lien-menu:hover {
-  background-color: #f0f0f0;
-}
-.connexion {
-  padding: 3px;
-  margin: 2px;
-  text-decoration: none;
-  color: black;
-  background-color: rgb(250, 204, 204);
-  border-radius: 8px;
-}
-.inscription {
-  padding: 3px;
-  margin: 2px;
-  text-decoration: none;
-  color: black;
-  background-color: rgb(250, 204, 204);
-  border-radius: 8px;
-}
-.deconnexion {
-  padding: 3px;
-  margin: 2px;
-  text-decoration: none;
-  color: black;
-  background-color: rgb(250, 204, 204);
-  border-radius: 8px;
-}
-
-main,
-.dashboard-container {
-  max-width: 1000px;
-  margin: 40px auto 60px auto;
-  padding: 0 20px;
-  position: relative;
-}
-
-.dashboard-header h1 {
-  font-size: 22px;
+/* Nom de l'utilisateur connecté, en haut du menu */
+.menu-nom {
+  padding: 4px 12px 8px;
   font-weight: bold;
-  margin: 0 0 15px 10px;
-  color: #111111;
+  color: var(--titre);
+  border-bottom: 1px solid var(--champ-bordure);
 }
-
-.dashboard-header .btn {
-  position: absolute;
-  bottom: -25px;
-  right: 10px;
-  background-color: #f8cecc;
-  color: #111111;
-  padding: 18px 28px;
-  border-radius: 18px;
+.connexion, .inscription, .deconnexion {
+  display: block;
+  margin: 4px 0;
+  padding: 8px 12px;
   text-decoration: none;
-  font-size: 16px;
-  font-weight: normal;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  z-index: 10;
+  color: var(--texte);
+  background: var(--rose);
+  border-radius: 8px;
+}
+.connexion:hover, .inscription:hover, .deconnexion:hover {
+  background: var(--rose-fonce);
 }
 
-.historique,
-.quiz-grid {
-  background-color: #b5add2;
-  border: 18px solid #707070;
-  border-radius: 45px;
-  padding: 30px;
-  min-height: 400px;
+/* ----- Contenu ----- */
+main, .dashboard-container {
+  max-width: 1000px;
+  margin: 32px auto 48px;
+  padding: 0 20px;
+}
+
+/* ----- Footer ----- */
+footer {
+  max-width: 1100px;
+  margin: 0 auto 16px;
+  padding: 14px 20px;
   display: flex;
-  flex-direction: column;
-  gap: 15px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  font-size: 14px;
+  color: var(--footer-texte);
+  background: var(--footer-fond);
+  border-radius: var(--rayon);
+}
+footer p {
+  margin: 0;
+}
+footer a {
+  color: var(--footer-texte);
+  font-weight: bold;
 }
 
-.historique h2 {
-  margin-top: 0;
-  font-size: 18px;
-  color: #111111;
+/* ----- Boutons ----- */
+.btn, button, input[type="submit"], .copier-lien {
+  display: inline-block;
+  padding: 8px 16px;
+  font-family: inherit;
+  font-size: 15px;
+  color: var(--texte);
+  text-decoration: none;
+  background: var(--rose);
+  border: var(--btn-bordure);
+  border-radius: 12px;
+  box-shadow: var(--btn-ombre);
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.15s;
+}
+.btn:hover, button:hover, input[type="submit"]:hover, .copier-lien:hover {
+  background: var(--rose-fonce);
+  transform: translateY(-1px);
+}
+/* Bouton principal : action importante (valider, créer, se connecter) */
+.btn-primary, .formulaire button {
+  color: var(--principal-texte);
+  background: var(--principal);
+  font-weight: bold;
+}
+.btn-primary:hover, .formulaire button:hover {
+  background: var(--principal-survol);
 }
 
-table {
-  width: 100%;
-  border-collapse: separate !important;
-  border-spacing: 0 !important;
-  border-radius: 16px;
-  overflow: hidden;
-  color: #111111;
-}
-
-table tr:first-child th:first-child,
-table tr:first-child td:first-child {
-  border-top-left-radius: 16px;
-}
-
-table tr:first-child th:last-child,
-table tr:first-child td:last-child {
-  border-top-right-radius: 16px;
-}
-
-table tr:last-child td:first-child {
-  border-bottom-left-radius: 16px;
-}
-
-table tr:last-child td:last-child {
-  border-bottom-right-radius: 16px;
-}
-
-.historique th {
-  border-top: 2px solid #222222;
-  border-bottom: 2px solid #222222;
-  padding: 12px 15px;
-  text-align: left;
-  font-weight: normal;
-  font-size: 16px;
-}
-
-.historique td {
-  padding: 14px 15px;
-  vertical-align: middle;
-}
-
-.historique th:not(:last-child),
-.historique td:not(:last-child) {
-  border-right: 2px solid #222222;
-}
-
-.quiz-card {
+/* ----- En-tête des dashboards ----- */
+.dashboard-header {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 15px;
-  padding: 15px 10px;
-  border-bottom: 2px solid #222222;
-  color: #111111;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.dashboard-header h1 {
+  margin: 0;
+}
+.dashboard-header .btn {
+  padding: 12px 24px;
+  font-size: 16px;
+  border-radius: 16px;
 }
 
+/* ----- Panneaux (cadre arrondi d'Aurélien) ----- */
+.historique, .quiz-grid {
+  margin-bottom: 24px;
+  padding: 24px;
+  background: var(--panneau-fond);
+  border: var(--panneau-bordure);
+  border-radius: var(--rayon-panneau);
+}
+.historique h2 {
+  margin-top: 0;
+}
+
+/* ----- Cartes de quiz ----- */
+.quiz-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.quiz-card {
+  width: 290px;
+  flex-grow: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: flex-start;
+  gap: 8px;
+  padding: 16px;
+  background: var(--carte-fond);
+  border: var(--carte-bordure);
+  border-radius: 16px;
+  box-shadow: var(--ombre);
+  transition: transform 0.2s;
+}
+.quiz-card:hover {
+  transform: translateY(-3px);
+}
 .quiz-card h2 {
   margin: 0;
-  font-size: 17px;
-  font-weight: normal;
-  min-width: 180px;
+  font-size: 18px;
 }
-
+.quiz-card h2, .quiz-card p, .quiz-card h3, .quiz-card ul {
+  width: 100%;
+}
 .quiz-card p {
   margin: 0;
 }
-
-.quiz-card h3,
 .quiz-card ul {
-  width: 100%;
-  margin: 5px 0 0 0;
+  margin: 0;
+  padding-left: 20px;
 }
 
-.btn-copy,
-.quiz-card .btn {
-  background-color: #f8cecc;
-  color: #111111;
-  padding: 8px 16px;
-  border-radius: 12px;
-  border: none;
-  text-decoration: none;
+/* ----- Tableaux (lignes rouge / orange d'Aurélien) ----- */
+table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 14px;
+  overflow: hidden;
+}
+th {
+  padding: 12px 14px;
+  text-align: left;
+  color: var(--th-texte);
+  background: var(--th-fond);
+}
+td {
+  padding: 12px 14px;
+}
+tbody tr:nth-child(odd) {
+  background: var(--ligne-1);
+}
+tbody tr:nth-child(even) {
+  background: var(--ligne-2);
+}
+td form {
+  display: inline-block;
+  margin: 0;
+}
+td input[type="submit"] {
+  padding: 6px 12px;
   font-size: 14px;
+}
+
+/* ----- Formulaires ----- */
+.formulaire {
+  max-width: 480px;
+  padding: 24px;
+  background: var(--carte-fond);
+  border: var(--carte-bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+}
+.formulaire br {
+  display: none;
+}
+label {
+  display: block;
+  margin: 12px 0 4px;
+  font-weight: bold;
+}
+input[type="text"], input[type="email"], input[type="password"], input[type="number"], select {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 16px;
+  color: var(--texte);
+  background: white;
+  border: 2px solid var(--champ-bordure);
+  border-radius: 10px;
+}
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--rouge);
+}
+.formulaire button {
+  margin-top: 18px;
+}
+fieldset {
+  margin: 0 0 16px;
+  padding: 16px;
+  background: white;
+  border: 2px solid var(--champ-bordure);
+  border-radius: 14px;
+}
+legend {
+  padding: 0 6px;
+  font-weight: bold;
+  color: var(--titre);
+}
+
+/* Cases à cocher (réponses d'un quiz) */
+.choix {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 10px;
+  padding: 12px 14px;
+  font-weight: normal;
+  background: white;
+  border: 2px solid var(--champ-bordure);
+  border-radius: 12px;
   cursor: pointer;
 }
-
-.btn-copy:hover,
-.dashboard-header .btn:hover {
-  background-color: #f3b8b5;
+.choix:hover {
+  border-color: var(--rouge);
+  background: var(--rose-pale);
+}
+.choix input {
+  width: 18px;
+  height: 18px;
 }
 
-.alerte-rouge {
-  background-color: #f8d7da;
-  color: #721c24;
-  padding: 4px 10px;
+/* Champ pour rejoindre un quiz */
+.barre-quizz {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.barre-quizz input {
+  flex: 1;
+  min-width: 220px;
+}
+
+/* ----- Messages ----- */
+.erreur, .alerte-rouge {
+  margin: 6px 0 0;
+  padding: 8px 12px;
+  font-size: 15px;
+  color: #8a1c24;
+  background: #fde2e3;
+  border-left: 4px solid var(--rouge);
   border-radius: 8px;
 }
-.copier-lien {
-  background-color: #f8cecc;
-  color: #111111;
-  padding: 8px 16px;
-  border-radius: 12px;
-  border: none;
-  text-decoration: none;
-  font-size: 14px;
-  cursor: pointer;
+.succes {
+  padding: 10px 14px;
+  color: #1e5b33;
+  background: #ddf3e4;
+  border-left: 4px solid #3aa36a;
+  border-radius: 8px;
 }
 
-.copier-lien:hover {
-  background-color: #f3b8b5;
+/* ----- Divers ----- */
+.legal-1, .legal-2 {
+  padding: 16px 20px;
+  background: var(--carte-fond);
+  border-radius: 14px;
 }
-.historique .btn {
-  background-color: #f8cecc;
-  color: #111111;
-  padding: 8px 16px;
-  border-radius: 12px;
-  border: none;
-  text-decoration: none;
-  font-size: 14px;
-  cursor: pointer;
-  display: inline-block;
+.bloc-question {
+  margin-bottom: 16px;
 }
 
-.historique .btn:hover {
-  background-color: #f3b8b5;
-}
-.historique input[type="submit"] {
-  background-color: #f8cecc;
-  color: #111111;
-  padding: 8px 16px;
-  border-radius: 12px;
-  border: none;
-  font-family: inherit;
-  font-size: 14px;
-  cursor: pointer;
+/* Cases « Utiliser cette réponse » et « Bonne réponse » (question.php) */
+.case {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: normal;
 }
 
-.historique input[type="submit"]:hover {
-  background-color: #f3b8b5;
+/* Liste des questions d'un quiz (modifier.php) */
+.liste-questions {
+  padding: 0;
+  list-style: none;
+}
+.liste-questions li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  padding: 12px 16px;
+  background: var(--carte-fond);
+  border: var(--carte-bordure);
+  border-radius: 14px;
+}
+.liste-questions form {
+  margin-left: auto;
 }
 
-.historique td form {
-  display: inline-block;
-  margin: 0 5px 0 0;
+/* ----- Page d'accueil (index.php) ----- */
+.accueil-intro {
+  margin-bottom: 32px;
+  padding: 32px 24px;
+  text-align: center;
+  background: var(--carte-fond);
+  border: var(--carte-bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
 }
-.historique table tr:nth-child(2n + 1) {
-  background-color: rgb(241, 109, 110);
+.accueil-intro img {
+  max-width: 100%;
+  height: auto;
+}
+.accueil-intro p {
+  max-width: 620px;
+  margin: 0 auto 20px;
+}
+.accueil-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.accueil-boutons .btn {
+  padding: 12px 24px;
+  font-size: 16px;
+}
+.accueil-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.accueil-etapes {
+  margin: 0;
+  padding-left: 24px;
+  font-size: 17px;
+}
+.accueil-etapes li {
+  margin-bottom: 8px;
 }
 
-.historique table tr:nth-child(2n) {
-  background-color: rgb(251, 182, 65);
+/* Écrans étroits (téléphone) */
+@media (max-width: 640px) {
+  header {
+    flex-wrap: wrap;
+  }
+  .logo_quizzeo {
+    width: 130px;
+    height: auto;
+  }
 }
