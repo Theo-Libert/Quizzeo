@@ -39,3 +39,12 @@
     - Si l'utilisateur est une école -> les questions sont automatiquement des cases à cocher
     - Si l'utilisateur est une entreprise -> pas de gestion de points par question
 
+## Jeudi 17 Décembre
+
+- Gestion de l'état du quiz de manière linéaire :
+  - Quiz créé -> état en cours -> modification possible
+  - Lancé -> modification impossible
+  - Terminé -> modification et réponse impossible
+  - Confirmation avant un changement d'état
+  - Si aucune question/réponses au questions/réponses insuffisantes aux questions -> changement vers lancé refusé
+- Prénom obligatoire si un utilisateur simple est sélectionné
