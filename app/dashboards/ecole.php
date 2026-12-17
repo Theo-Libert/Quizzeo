@@ -14,13 +14,13 @@ $mesQuiz = getMesQuiz($pdo, $_SESSION['utilisateur']['id']);
         <?php foreach ($mesQuiz as $quiz): ?>
             <article class="quiz-card">
                 <h2><?= e($quiz['titre_quiz']) ?></h2>
-                <p>Statut : <strong><?= e($quiz['etat_quiz']) ?></strong></p>
+                <p>Statut : <strong><?= e(libelleEtat($quiz['etat_quiz'])) ?></strong></p>
                 <p>Nombre réponses : <strong><?= $quiz['nb_reponses'] ?></strong></p>
                 <?php if (!$quiz['quiz_actif']): ?>
                     <p class="alerte-rouge">Désactivé par l'administrateur</p>
                 <?php endif; ?>
                     <button type="button" class="copier-lien" data-lien="./quiz/jouer.php?id=<?= e($quiz['id_quiz']) ?>">Copier le lien</button>
-                    <a href="quiz/resultats.php?id=<?= e($quiz['id_quiz']) ?>" class="btn">List perso</a>
+                    <a href="quiz/resultats.php?id=<?= e($quiz['id_quiz']) ?>" class="btn">Voir les résultats</a>
                     <a href="quiz/modifier.php?id=<?= e($quiz['id_quiz']) ?>" class="btn">Modifier quiz</a>
                 <?php if ($quiz['etat_quiz'] === 'termine'): ?>
                     <h3>Résultats des élèves :</h3>

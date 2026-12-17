@@ -25,7 +25,7 @@ $mesParticipant = getQuizRepondus($pdo, $_SESSION['utilisateur']['id']);
                         <tr>
                             <td><?= e($quiz['titre_quiz']) ?></td>
                             <td><?= e($quiz['date_participation']) ?></td>
-                            <td><?= e($quiz['etat_quiz']) ?></td>
+                            <td><?= e(libelleEtat($quiz['etat_quiz'])) ?></td>
                         </tr>
                     <?php endforeach ?>
                 </tbody>

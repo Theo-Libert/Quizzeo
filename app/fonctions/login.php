@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     } catch (PDOException $e) {
         error_log($e->getMessage());
-        $erreur['connexion'] = "Une erreur est survenue, réessaie plus tard";
+        $erreur['connexion'] = "Une erreur est survenue, réessayez plus tard";
     }
 }
 

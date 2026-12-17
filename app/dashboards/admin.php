@@ -26,7 +26,7 @@ $listeQuiz = getAllQuiz($pdo);
                     <tr>
                         <th>Nom</th>
                         <th>Prénom</th>
-                        <th>Mail</th>
+                        <th>Email</th>
                         <th>Rôle</th>
                         <th>État</th>
                         <th>Action</th>
@@ -66,7 +66,7 @@ $listeQuiz = getAllQuiz($pdo);
                 <thead>
                     <tr>
                         <th>Titre Quiz</th>
-                        <th>Statut</th>
+                        <th>Avancement</th>
                         <th>État</th>
                         <th>Action</th>
                     </tr>
@@ -75,7 +75,7 @@ $listeQuiz = getAllQuiz($pdo);
                     <?php foreach ($listeQuiz as $quiz): ?>
                         <tr>
                             <td><?= e($quiz['titre_quiz']) ?></td>
-                            <td><?= e($quiz['etat_quiz']) ?></td>
+                            <td><?= e(libelleEtat($quiz['etat_quiz'])) ?></td>
                             <td><?= $quiz['quiz_actif'] ? 'Actif' : 'Désactivé' ?></td>
                             <td>
                                 <form method="POST">

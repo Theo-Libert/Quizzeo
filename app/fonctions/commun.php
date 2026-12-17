@@ -5,6 +5,16 @@ function e(string $texteHtml): string {
     return htmlspecialchars($texteHtml, ENT_QUOTES, 'UTF-8');
 }
 
+// Texte affiché pour l'état d'un quiz (en_ecriture, lance, termine)
+function libelleEtat(string $etat): string {
+    $libelles = [
+        'en_ecriture' => "En cours d'écriture",
+        'lance'       => 'Lancé',
+        'termine'     => 'Terminé',
+    ];
+    return $libelles[$etat] ?? $etat;
+}
+
 require_once __DIR__ . '/../classes/Database.php';
 require_once __DIR__ . '/../classes/Utilisateur.php';
 require_once __DIR__ . '/../classes/Ecole.php';
