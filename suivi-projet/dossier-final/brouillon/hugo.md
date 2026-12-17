@@ -9,4 +9,21 @@
 
 ## Mardi 15 Décembre
 
--
+- Mise en place des fonctions login et register :
+  - Vérification du nom : non vide et inférieur à 255 caractères
+  - Vérification du mail : non vide, pas déjà dans la base de donnée pour register
+  - Vérification et confirmation du mot de passe : minimum 8 caractères
+  - Hashage du mot de passe
+  - Si prénom ajouté : max 255 caractères
+  - Vérification du role
+  - Vérification du mail et du mot de passe dans login
+- Ajout du captcha : simplifié pour ne pas se compliquer la tache avec un captcha externe
+- Ajout d'une proposition creer un compte/se connecter sur les pages login et register
+- Création des classes pour enregistrer les utilisateurs
+
+## Mercredi 16 Décembre
+
+- Suppression de fonctions inutiles dans Ecole et Entreprise
+- Suppression de la fonction pour créer un objet utilisateur dans la classe utilisateur
+- Ajout de la création de quiz :
+  - 3 fichiers créés pour créer un code plus simple, plus lisible, et avoir un visuel plus clean
