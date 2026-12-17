@@ -8,6 +8,8 @@ if ($utilisateur['role'] !== 'ecole' && $utilisateur['role'] !== 'entreprise') {
     exit;
 }
 
+$enEcriture = $quiz->getEtat() === 'en_ecriture';
+$adresse = 'modifier.php?id=' . urlencode($quiz->getId());
 $pdo = Database::getConnexion();
 $quizRepository     = new QuizRepository($pdo);
 $questionRepository = new QuestionRepository($pdo);
@@ -26,8 +28,22 @@ if ($quiz === null || $quiz->getIdUtilisateur() !== $utilisateur['id']) {
 $adresse = 'modifier.php?id=' . urlencode($quiz->getId());
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-
-    if (($_POST['action'] ?? '') === 'supprimer') {
+    $action = $_POST['action'] ?? '';
+    if($action === 'changer_etat'){
+        try {
+            $quizRepository->passerEtatSuivant($quiz);
+        } catch (PDOException $e) {
+            error_log($e->getMessage());
+        }
+        header('Location: ' . $adresse);
+        exit;
+    }
+    if (!$enEcriture) {
+        header('Location: ' . $adresse);
+        exit;
+    }
+    }
+    if ($action === 'supprimer') {
         $idQuestion = filter_var($_POST['id_question'] ?? '', FILTER_VALIDATE_INT);
         if ($idQuestion !== false) {
             try {
