@@ -61,7 +61,7 @@ class QuestionRepository
         return new Question((int) $ligne['id_question'], $ligne['titre_question'],
             (int) $ligne['index_question'], (int) $ligne['points'], $ligne['id_quiz']);
     }
-    // beginTransaction -> en cas d'erreur ça annule les modifications, sinon on peut faire la méthode en comm sous la fonction, mais y'a pas de rollback -> peut créer des problèmes
+
     public function supprimer(int $idQuestion, string $idQuiz): void
 {
     $this->pdo->beginTransaction();
@@ -101,33 +101,14 @@ class QuestionRepository
         }
     }
 
-    // public function supprimer(int $idQuestion, string $idQuiz): void
-    // {
-    //     $stmt = $this->pdo->prepare(
-    //         'SELECT index_question FROM question
-    //         WHERE id_question = :id AND id_quiz = :id_quiz'
-    //     );
-    //     $stmt->execute(['id' => $idQuestion, 'id_quiz' => $idQuiz]);
-    //     $index = $stmt->fetchColumn();
+     public function listerSansReponse(string $idQuiz): array{
+        $stmt = $this->pdo->prepare('SELECT question.index_questionFROM questionWHERE question.id_quiz = :id_quiz
+        AND NOT EXISTS (SELECT 1 FROM reponseWHERE reponse.id_question = question.id_question)
+            ORDER BY question.index_question'
+        );
+        $stmt->execute(['id_quiz' => $idQuiz]);
 
-    //     if ($index === false) {   // question absente ou d'un autre quiz
-    //         return;
-    //     }
+        return $stmt->fetchAll(PDO::FETCH_COLUMN);
+    }
 
-    //     $this->pdo->prepare(
-    //         'DELETE FROM repondre WHERE id_reponse IN
-    //         (SELECT id_reponse FROM reponse WHERE id_question = :id)'
-    //     )->execute(['id' => $idQuestion]);
-
-    //     $this->pdo->prepare('DELETE FROM reponse WHERE id_question = :id')
-    //             ->execute(['id' => $idQuestion]);
-
-    //     $this->pdo->prepare('DELETE FROM question WHERE id_question = :id')
-    //             ->execute(['id' => $idQuestion]);
-
-    //     $this->pdo->prepare(
-    //         'UPDATE question SET index_question = index_question - 1
-    //         WHERE id_quiz = :id_quiz AND index_question > :idx'
-    //     )->execute(['id_quiz' => $idQuiz, 'idx' => (int) $index]);
-    // }
 }
