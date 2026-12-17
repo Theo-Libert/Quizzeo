@@ -27,3 +27,15 @@
 - Suppression de la fonction pour créer un objet utilisateur dans la classe utilisateur
 - Ajout de la création de quiz :
   - 3 fichiers créés pour créer un code plus simple, plus lisible, et avoir un visuel plus clean
+  - Ajout des classes Quiz et Questions pour gérer leur connection avec la base de données
+  - Ajout des repository pour ces deux classes ainsi que celui pour les réponses afin de gérer toutes les fonctions qui leurs sont liées
+  - Mise en place de la visualisation des quizs(leurs questions) puis de la visualisation des réponses au questions -> Visuel plus simple pour l'utilisateur plutot que tout avoir sur la même page
+  - Ajout d'un bouton de suppression des questions
+  - Ajout d'un système de validation des réponses au questions : 
+    - Si la réponse libre est vide -> acceptée
+    - Une seule réponse libre autorisée par question
+    - Pas de doublons de titre
+    - Vérification du nombre de réponses sélectionnées : Si une seule réponse libre -> accepté / sinon refusé
+    - Si l'utilisateur est une école -> les questions sont automatiquement des cases à cocher
+    - Si l'utilisateur est une entreprise -> pas de gestion de points par question
+
