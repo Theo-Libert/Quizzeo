@@ -53,7 +53,7 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 
 | Tâche                                                                                                            | Qui      | Fait |
 | ---------------------------------------------------------------------------------------------------------------- | -------- | ---- |
-| Compte utilisateur simple : inscription et connexion, et retour au quiz après la connexion si on vient d'un lien | Théo     | ✅     |
+| Compte utilisateur simple : inscription et connexion, et retour au quiz après la connexion si on vient d'un lien | Théo     | ✅   |
 | Ouvrir le lien (`jouer.php`), répondre et enregistrer les réponses                                               | Théo     | ✅   |
 | Dashboard utilisateur : liste des quiz déjà répondus                                                             | Aurélien | ✅   |
 | Dashboard école : état de chaque quiz et nombre de réponses                                                      | Aurélien | ✅   |
@@ -63,7 +63,7 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 
 | Tâche                                                                                                                                 | Qui            | Fait |
 | ------------------------------------------------------------------------------------------------------------------------------------- | -------------- | ---- |
-| Profil utilisateur : modifier nom, prénom, email, mot de passe                                                                        | Aurélien       |      |
+| Profil utilisateur : modifier nom, prénom, email, mot de passe                                                                        | Aurélien       | ✅   |
 | Entreprise : dashboard, créer un questionnaire QCM (sans points), voir les noms et le pourcentage par réponse                         | Aurélien       | ✅   |
 | Admin : listes des utilisateurs et des quiz avec leur statut, activer / désactiver comptes et quiz                                    | Aurélien       | ✅   |
 | Compte désactivé : message de rejet à la connexion. Quiz désactivé : visible par son propriétaire, indisponible pour les utilisateurs | Hugo, Aurélien | ✅   |
@@ -75,8 +75,8 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Templates header, footer, index   | Théo                 | ✅   |
 | Header, footer, logo, CSS de base | Aurélien             | ✅   |
 | Mentions légales                  | Aurélien             | ✅   |
-| Style cohérent avec le logo       | Aurélien             |      |
-| HTML et CSS de toutes les pages   | Aurélien             |      |
+| Style cohérent avec le logo       | Aurélien             | ✅   |
+| HTML et CSS de toutes les pages   | Aurélien             | ✅   |
 | Menu selon le rôle                | Théo                 |      |
 | Test complet, un compte par rôle  | Théo, Hugo, Aurélien |      |
 
@@ -91,12 +91,12 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 
 ## Bonus demandés par le projet
 
-| Bonus                                                     | Qui  | Fait |
-| --------------------------------------------------------- | ---- | ---- |
-| Petites animations (demandées, pas obligatoires)          |      |      |
-| Liste des utilisateurs connectés côté admin (optionnelle) |      |      |
-| Entreprise : réponse libre en plus du QCM                 | Hugo | ✅   |
-| Réserver le quiz à certains utilisateurs                  |      |      |
+| Bonus                                                     | Qui      | Fait |
+| --------------------------------------------------------- | -------- | ---- |
+| Petites animations (demandées, pas obligatoires)          |          |      |
+| Liste des utilisateurs connectés côté admin (optionnelle) | Aurélien | ✅   |
+| Entreprise : réponse libre en plus du QCM                 | Hugo     | ✅   |
+| Réserver le quiz à certains utilisateurs                  |          |      |
 
 ## Nos idées
 
