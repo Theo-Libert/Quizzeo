@@ -2,6 +2,7 @@
 $mesQuiz = getMesQuiz($pdo, $_SESSION['utilisateur']['id']);
 ?>
 <main class="dashboard-container">
+    <script src="<?= $base ?>assets/js/copier-lien.js" defer></script>
     <div class="dashboard-header">
         <h1>Espace Entreprise |Q-U\I/Z\Z/E-O| Questionnaires de satisfaction</h1>
         <a href="quiz/cree.php" class="btn btn-primary">+ Nouveau Questionnaire</a>
@@ -16,11 +17,10 @@ $mesQuiz = getMesQuiz($pdo, $_SESSION['utilisateur']['id']);
                 <?php if (!$quiz['quiz_actif']): ?>
                     <p class="alerte-rouge">Désactivé par l'administrateur</p>
                 <?php endif; ?>
-
-                <button type="button" class="btn-copy" data-lien="quiz/jouer.php?id=<?= e($quiz['id_quiz']) ?>">
+                <button type="button" class="copier-lien" data-lien="./quiz/jouer.php?id=<?= e($quiz['id_quiz']) ?>">
                     Copier le lien d'accès
                 </button>
-
+                <a href="quiz/resultats.php?id=<?= e($quiz['id_quiz']) ?>" class="btn">List perso</a>
                 <?php if ($quiz['etat_quiz'] === 'termine'): ?>
                     <h3>Participants :</h3>
                     <?php $participants = getParticipants($pdo, $quiz['id_quiz']); ?>
