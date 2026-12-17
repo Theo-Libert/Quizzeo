@@ -82,12 +82,12 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 
 ### Corrections avant le rendu
 
-| Correction | Fait |
-| ------------------------------------------------------------------------------------------------------------------------------------- | --- |
-| Note de l'école : ne donner les points d'une question que si les cases cochées sont exactement les bonnes réponses | ✅ |
-| `resultats.php` : n'afficher les résultats qu'au propriétaire du quiz | ✅ |
-| Dashboard entreprise : bouton « Modifier quiz » pour pouvoir lancer et clôturer | ✅ |
-| Orthographe, boutons plus clairs, statuts lisibles, vouvoiement partout | ✅ |
+| Correction                                                                                                         | Fait |
+| ------------------------------------------------------------------------------------------------------------------ | ---- |
+| Note de l'école : ne donner les points d'une question que si les cases cochées sont exactement les bonnes réponses | ✅   |
+| `resultats.php` : n'afficher les résultats qu'au propriétaire du quiz                                              | ✅   |
+| Dashboard entreprise : bouton « Modifier quiz » pour pouvoir lancer et clôturer                                    | ✅   |
+| Orthographe, boutons plus clairs, statuts lisibles, vouvoiement partout                                            | ✅   |
 
 ## Notes
 
