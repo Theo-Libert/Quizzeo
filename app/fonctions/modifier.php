@@ -42,7 +42,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header('Location: ' . $adresse);
         exit;
     }
-    }
     if ($action === 'supprimer') {
         $idQuestion = filter_var($_POST['id_question'] ?? '', FILTER_VALIDATE_INT);
         if ($idQuestion !== false) {
