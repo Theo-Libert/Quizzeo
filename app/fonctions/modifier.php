@@ -18,9 +18,7 @@ if (!is_string($idQuiz)) {
 }
 $quiz = $quizRepository->trouver($idQuiz);
 
-if ($quiz === null
-    || $quiz->getIdUtilisateur() !== $utilisateur['id']
-    || $quiz->getEtat() !== 'en_ecriture') {
+if ($quiz === null || $quiz->getIdUtilisateur() !== $utilisateur['id']) {
     header('Location: ../dashboard.php');
     exit;
 }
