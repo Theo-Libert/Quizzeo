@@ -44,7 +44,7 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Connexion (`login.php`) : vérifier le captcha, l'email et le mot de passe, ouvrir la session, rediriger selon le rôle                                           | Hugo, Aurélien | ✅   |
 | Pages protégées : connexion obligatoire sur tout le site, déconnexion                                                                                           | Théo           | ✅   |
 | Dashboard école : liste de ses quiz et bouton « Nouveau quiz »                                                                                                  | Hugo, Aurélien | ✅   |
-| Créer un quiz en brouillon et le rouvrir (`cree.php`) : titre, catégorie facultative, état « en cours d'écriture », id non devinable                            | Hugo, Aurélien | ✅   |
+| Créer un quiz en brouillon et le rouvrir (`cree.php`) : titre, état « en cours d'écriture », id non devinable                                                   | Hugo, Aurélien | ✅   |
 | Ajouter une question : QCM, points, bonne réponse, liste des questions déjà créées                                                                              | Hugo           | ✅   |
 | Lancer le quiz (état « lancé »)                                                                                                                                 | Hugo           | ✅   |
 | Générer le lien de participation                                                                                                                                | Aurélien       | ✅   |
@@ -75,10 +75,19 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Templates header, footer, index   | Théo                 | ✅   |
 | Header, footer, logo, CSS de base | Aurélien             | ✅   |
 | Mentions légales                  | Aurélien             | ✅   |
-| Style cohérent avec le logo       | Aurélien             | ✅   |
-| HTML et CSS de toutes les pages   | Aurélien             | ✅   |
-| Menu selon le rôle                | Théo                 |      |
+| Style cohérent avec le logo       | Aurélien, Théo       | ✅   |
+| HTML et CSS de toutes les pages   | Aurélien, Théo       | ✅   |
+| Menu selon le rôle                | Théo                 | ✅   |
 | Test complet, un compte par rôle  | Théo, Hugo, Aurélien |      |
+
+### Corrections avant le rendu
+
+| Correction | Fait |
+| ------------------------------------------------------------------------------------------------------------------------------------- | --- |
+| Note de l'école : ne donner les points d'une question que si les cases cochées sont exactement les bonnes réponses | ✅ |
+| `resultats.php` : n'afficher les résultats qu'au propriétaire du quiz | ✅ |
+| Dashboard entreprise : bouton « Modifier quiz » pour pouvoir lancer et clôturer | ✅ |
+| Orthographe, boutons plus clairs, statuts lisibles, vouvoiement partout | ✅ |
 
 ## Notes
 
@@ -87,13 +96,13 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Faire en sorte que le titre de la page affiche le nom de la page a laquelle elle correspond<br>(En gros dans le header a la balise <title> faut metre une variable et les définir dans chaque fichier php)<br>(Voir pour metre une valeur par défaut, genre Quizzeo) |      |      |
 | Voir si le `$pdo = Database::getConnexion();` peut etre centralisé dans le fichier de fonction commun plutot que de le définir sur chaque page où on en as besoin                                                                                                    |      |      |
 | Un joueur ne participe qu'une fois à un quiz : s'il quitte en cours de route, il reprend à la première question sans réponse                                                                                                                                         | Théo | ✅   |
-| Voir pour mettre au propre le css avant le rendu                                                                                                                                                                                                                     |      |      |
+| Voir pour mettre au propre le css avant le rendu                                                                                                                                                                                                                     | Théo | ✅   |
 
 ## Bonus demandés par le projet
 
 | Bonus                                                     | Qui      | Fait |
 | --------------------------------------------------------- | -------- | ---- |
-| Petites animations (demandées, pas obligatoires)          |          |      |
+| Petites animations (demandées, pas obligatoires)          | Théo     | ✅   |
 | Liste des utilisateurs connectés côté admin (optionnelle) | Aurélien | ✅   |
 | Entreprise : réponse libre en plus du QCM                 | Hugo     | ✅   |
 | Réserver le quiz à certains utilisateurs                  |          |      |
@@ -104,14 +113,8 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | ---------------------------------------------------------------------------------- | ---- | ---- |
 | Regarder l'arborescence des fichiers et la remettre au propre                      | Théo | ✅   |
 | Héberger le site sur un LXC Proxmox avec un tunnel Cloudflare                      | Théo | ✅   |
-| Si un compte type utilisateur simple est sélectionné, prénom obligatoire           | Hugo |      |
+| Si un compte type utilisateur simple est sélectionné, prénom obligatoire           | Hugo | ✅   |
 | Avec js faire en sorte d'afficher plus ou moins de questions dans la modif du quiz |      |      |
-
-## À demander
-
-- PDF, partie Entreprise : « rôle école », coquille ?
-
-## Blocages
 
 ## À rendre
 
