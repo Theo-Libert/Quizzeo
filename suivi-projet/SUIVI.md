@@ -97,7 +97,7 @@ Les étapes 1, 2 et 3 se font dans l'ordre.
 | Voir si le `$pdo = Database::getConnexion();` peut etre centralisé dans le fichier de fonction commun plutot que de le définir sur chaque page où on en as besoin                                                                                                    |      |      |
 | Un joueur ne participe qu'une fois à un quiz : s'il quitte en cours de route, il reprend à la première question sans réponse                                                                                                                                         | Théo | ✅   |
 | Voir pour mettre au propre le css avant le rendu                                                                                                                                                                                                                     | Théo | ✅   |
-| Faire en sorte d'afficher les réponses en texte libre dans les dashboards des entreprises et ecoles                                                                                                                                                                                                                                                                     |      |     |
+| Faire en sorte d'afficher les réponses en texte libre dans les dashboards des entreprises                                                                                                                                                                                                                                                                     |      |     |
 
 ## Bonus demandés par le projet
 
