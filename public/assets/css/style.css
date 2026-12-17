@@ -405,6 +405,49 @@ legend {
   margin-left: auto;
 }
 
+/* ----- Page d'accueil (index.php) ----- */
+.accueil-intro {
+  margin-bottom: 32px;
+  padding: 32px 24px;
+  text-align: center;
+  background: var(--carte-fond);
+  border: var(--carte-bordure);
+  border-radius: var(--rayon);
+  box-shadow: var(--ombre);
+}
+.accueil-intro img {
+  max-width: 100%;
+  height: auto;
+}
+.accueil-intro p {
+  max-width: 620px;
+  margin: 0 auto 20px;
+}
+.accueil-boutons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+.accueil-boutons .btn {
+  padding: 12px 24px;
+  font-size: 16px;
+}
+.accueil-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.accueil-etapes {
+  margin: 0;
+  padding-left: 24px;
+  font-size: 17px;
+}
+.accueil-etapes li {
+  margin-bottom: 8px;
+}
+
 /* Écrans étroits (téléphone) */
 @media (max-width: 640px) {
   header {
