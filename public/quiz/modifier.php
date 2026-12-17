@@ -8,7 +8,19 @@ require_once __DIR__ . '/../../app/templates/header.php';
     <h1><?= e($quiz->getTitre()) ?></h1>
 
     <h2>Questions (<?= $nbQuestions ?>/<?= MAX_QUESTIONS ?>)</h2>
-
+    <?php if ($quiz->getEtat() === 'en_ecriture'): ?>
+        <form method="POST">
+            <input type="hidden" name="action" value="changer_etat">
+            <button type="submit">Lancer le quiz</button>
+        </form>
+    <?php elseif ($quiz->getEtat() === 'lance'): ?>
+        <form method="POST" onsubmit="return confirm('Clôturer le quiz ? Cette action est définitive.');">
+            <input type="hidden" name="action" value="changer_etat">
+            <button type="submit">Clôturer le quiz</button>
+        </form>
+    <?php else: ?>
+        <p>Quiz clôturé</p>
+    <?php endif; ?>
     <?php if ($nbQuestions === 0): ?>
         <p>Aucune question pour le moment.</p>
     <?php else: ?>
